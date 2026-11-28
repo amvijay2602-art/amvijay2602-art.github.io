@@ -1,6 +1,6 @@
 {
- "updated": "28 November 2026, 8:07pm",
- "updated_iso": "2026-11-28T20:07:07+00:00",
+ "updated": "28 November 2026, 8:17pm",
+ "updated_iso": "2026-11-28T20:17:21+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -16603,6 +16603,52 @@
     3.75
    ],
    "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15164",
+   "source": "till",
+   "title": "Es Energy PM149",
+   "deal": "Now \u00a31.00",
+   "normal": "\u00a31.49 each",
+   "end": "30 January 2027",
+   "end_iso": "2027-01-30T23:59:59+00:00",
+   "start_iso": "2026-11-28T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5020379174572.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5020379174572",
+   "barcodes": [
+    "5020379174572"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Es Energy",
+   "promo_name": "Now Only\u00a31 O/d",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.49",
+   "save": "0.49",
+   "lines": [
+    {
+     "name": "Es Energy PM149",
+     "barcode": "5020379174572",
+     "price": "1.49",
+     "size": "",
+     "picture": "img/5020379174572.jpg",
+     "photo": "pimg/5020379174572.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5020379174572.jpg"
+   ],
+   "picture_ratios": [
+    0.377
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-14465",
