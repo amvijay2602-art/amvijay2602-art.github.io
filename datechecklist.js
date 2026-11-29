@@ -36,18 +36,25 @@
     if (p && p.i && DATA && DATA.img_base) return "<img class='pimg' alt='' src='" + esc(DATA.img_base + p.i) + "' onerror=\"this.style.display='none'\">";
     return "<div class='pimg' style='display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:8px;background:#f0f4f1;font-size:11px;color:#5b6f64;flex:0 0 56px'>No pic</div>";
   }
+  function hiddenNF(p) { return window.BirkhillNotFound && p && BirkhillNotFound.isHidden({ id: p.id, b: p.b || [], nf: p.nf }); }
   function setData(j) {
     DATA = j; BYID = {}; BYBC = {}; DEPN = {}; SUBN = {};
     (j.departments || []).forEach(function (d) { DEPN[d.id] = d.n; (d.subs || []).forEach(function (s) { SUBN[d.id + ":" + s.id] = s.n; }); });
     (j.products || []).forEach(function (a) {
       var p = { id: a[0], n: a[1], s: a[2], b: a[3] || [], q: a[4], i: a[5], did: a[6], sid: a[7] };
+      if (hiddenNF(p)) return;
       BYID[p.id] = p;
       (p.b || []).forEach(function (b) { var k = bkey(b); if (k && !BYBC[k]) BYBC[k] = p; });
     });
   }
   function load() {
     if (DATA) return Promise.resolve(DATA);
-    return fetch("datecheck.json").then(function (r) { if (!r.ok) throw new Error("locked"); return r.json(); }).then(function (j) { setData(j); return j; });
+    var files = [fetch("datecheck.json").then(function (r) { if (!r.ok) throw new Error("locked"); return r.json(); }),
+      fetch("notfound.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })];
+    return Promise.all(files).then(function (res) {
+      if (res[1] && window.BirkhillNotFound) BirkhillNotFound.setServer(res[1].records);
+      setData(res[0]); return res[0];
+    });
   }
   function weekdayOf(iso) {
     var d = new Date(String(iso || D.today()) + "T12:00:00");

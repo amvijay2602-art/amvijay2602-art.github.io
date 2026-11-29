@@ -1,4 +1,4 @@
-const CACHE_NAME = "birkhill-camera-v12-gh";
+const CACHE_NAME = "birkhill-camera-v13-gh";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

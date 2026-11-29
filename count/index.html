@@ -120,6 +120,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
       <button class="btn o" id="startBtn">Start a count</button>
       <button class="btn ghost" id="prevBtn">Previous reports</button>
       <a class="btn ghost" id="discPageBtn" href="discontinued.html" style="display:block;text-align:center;text-decoration:none">Discontinued Items</a>
+      <a class="btn ghost" id="nfoundPageBtn" href="notfound.html" style="display:block;text-align:center;text-decoration:none;margin-top:8px">Not found items</a>
     </div>
     <div class="card"><h3>Settings</h3>
       <label class="f" for="soonDays">Warn "Due soon" when a date is within (days)</label>
@@ -252,6 +253,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
   <script src="../scanned-list.js"></script>
   <script src="../datecount.js?v=20261123sk"></script>
 <script src="../discontinue.js?v=20261125dc"></script>
+<script src="../notfound.js?v=20261129nf"></script>
 <script>
 (function () {
   "use strict";
@@ -312,15 +314,18 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
 
   // Discontinued Items (25 Nov 2026): discontinued products leave routine counts; pending ones are still counted.
   function pstat(it) { return window.BirkhillDiscontinue ? BirkhillDiscontinue.statusOf(it) : (it.st === "D" ? "discontinued" : it.st === "P" ? "pending" : "active"); }
-  function activeItems(d) { return d.items.filter(function (it) { return pstat(it) !== "discontinued"; }); }
+  function hiddenNF(it) { return (it && it.nf) || (window.BirkhillNotFound && BirkhillNotFound.isHidden(it)); }
+  function activeItems(d) { return d.items.filter(function (it) { return pstat(it) !== "discontinued" && !hiddenNF(it); }); }
   function dept(key) { if (!DATA) return null; for (var i = 0; i < DATA.departments.length; i++) if (DATA.departments[i].key === key) return DATA.departments[i]; return null; }
   Promise.all([
     fetch("stockcount.json").then(function (r) { if (!r.ok) throw new Error("locked"); return r.json(); }),
     fetch("sessions.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
-    fetch("discontinued.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    fetch("discontinued.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch("notfound.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (res) {
     DATA = res[0]; if (res[1]) SYNC = res[1];
     if (res[2] && window.BirkhillDiscontinue) BirkhillDiscontinue.setServer(res[2].records);
+    if (res[3] && window.BirkhillNotFound) BirkhillNotFound.setServer(res[3].records);
     DATA.departments.forEach(function (d) { d.items.forEach(function (it) { if (!it.t) it.t = d.key === "WINE-RECOUNT" ? "Wine" : d.name; it.b.forEach(function (b) { if (!BC[b]) BC[b] = it.n; }); }); });
     S = jget(K.sess, null);
     var v1 = jget("birkhill-count-session", null);
@@ -998,7 +1003,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
     r.scan = cur.scan || "skip"; r.code = cur.code || ""; r.dtype = r.status === "skip" ? "" : cur.dtype;
     r.batches = r.status === "skip" ? [] : cur.batches.filter(function (b) { return b.d; }).map(function (b) { return { d: b.d, q: b.q, u: b.u }; });
     r.till = Number(it.q) || 0; r.at = new Date().toISOString(); r.atText = londonTime(); r.staff = S.staff;
-    if (r.status === "counted" && r.count === 0) { r.stock = "Out of Stock"; r.dtype = "oos"; r.batches = []; }
+    if (r.status === "counted" && r.count === 0) { r.stock = "Out of Stock"; r.dtype = "oos"; r.batches = []; if (window.BirkhillNotFound) BirkhillNotFound.markLocal(it, { source: "stock count", staff: S.staff || "", silent: true }); }
     else r.stock = r.stock || "";
     if (prevR) S.hist.push({ id: it.id, was: prevR, at: r.at });
     S.res[it.id] = r; save();
