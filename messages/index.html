@@ -199,8 +199,14 @@
       lines.push("", m.body || "", "", "Sent " + pretty(m.at));
       return lines.join("\n");
     }
+    function alertTitle(a) {
+      if (a.t === "owner_pin_reset") return "Owner PIN reset";
+      if (a.t === "pin_change") return "PIN changed";
+      return a.title || "Alert";
+    }
+    function alertBody(a) { return a.text || a.body || a.message || ""; }
     function shareTextAlert(a) {
-      return ["Birkhill alert", a.title || "Alert", "", a.body || "", "", pretty(a.at)].join("\n");
+      return ["Birkhill alert", alertTitle(a), "", alertBody(a), "", pretty(a.at)].join("\n");
     }
 
     var sending = false;
@@ -510,8 +516,8 @@
       list.forEach(function (a) {
         var el = document.createElement("div"); el.className = "item";
         var bits = "";
-        if (a.urgent) bits += "<span class='pill p-urgent'>Urgent</span>";
-        el.innerHTML = "<div>" + bits + "</div><div class='who'>" + esc(a.title || "Alert") + "</div><div class='when'>" + esc(pretty(a.at)) + (a.staff ? (" · " + esc(a.staff)) : "") + "</div><div class='body'>" + esc(a.body || "") + "</div>";
+        if (a.urgent || a.t === "pin_change" || a.t === "owner_pin_reset") bits += "<span class='pill p-urgent'>Urgent</span>";
+        el.innerHTML = "<div>" + bits + "</div><div class='who'>" + esc(alertTitle(a)) + "</div><div class='when'>" + esc(pretty(a.at)) + (a.staff ? (" · " + esc(a.staff)) : "") + "</div><div class='body'>" + esc(alertBody(a)) + "</div>";
         var row = document.createElement("div"); row.className = "rowbtns";
         row.appendChild(waBtn(shareTextAlert(a)));
         el.appendChild(row);

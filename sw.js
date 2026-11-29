@@ -1,5 +1,5 @@
 /* Home shell service worker. Only handles the home page files; the sub-apps keep their own. */
-const CACHE = "birkhill-home-v7";
+const CACHE = "birkhill-home-v8";
 const SHELL = ["./", "index.html", "manifest.json", "master.html", "master-manifest.json", "icon-192.png", "icon-512.png", "secure-data.js", "login.js", "add-to-home.js", "paper-returns-job.js"];
 const SHELL_PATHS = new Set(SHELL.map(function (p) { return new URL(p, self.registration.scope).pathname; }));
 self.addEventListener("install", function (e) {
@@ -13,7 +13,7 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  const isShell = SHELL_PATHS.has(url.pathname) || url.pathname.endsWith("/reports.json.enc");
+  const isShell = SHELL_PATHS.has(url.pathname) || url.pathname.endsWith("/reports.json.enc") || url.pathname.endsWith("/messages.json.enc");
   if (!isShell) return; // sub-apps and their data: untouched
   e.respondWith(fetch(e.request).then(function (res) {
     if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }

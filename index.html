@@ -47,6 +47,7 @@
     .tile.shelf { background:linear-gradient(135deg,#c2551c,#E86B2A); }
     .tile.deliv { background:linear-gradient(135deg,#0f4a2e,#2f855a); }
     .tile.reports { background:linear-gradient(135deg,#18342A,#2c5545); }
+    .tile.msg { background:linear-gradient(135deg,#1e3a5f,#2563a8); }
     .quick { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
     .quick a { flex:1 1 44%; text-align:center; background:#eef5f0; color:var(--blue); border:1px solid #d5e3da; border-radius:12px; padding:11px 6px; font-weight:600; text-decoration:none; font-size:.92rem; }
     .lock { background:var(--redbg); color:var(--red); border:1px solid #f5b5b5; border-radius:12px; padding:12px; margin:0 0 14px; font-weight:600; display:none; }
@@ -148,6 +149,7 @@
         </div>
       </div>
       <div class="tiles">
+        <a class="tile msg" href="messages/" id="tileMessages"><span class="ico">&#128172;</span><span><span class="t">Messages</span><span class="d" style="display:block">Instructions, jobs and alerts</span></span></a>
         <a class="tile paper" href="paper/" id="tilePaper"><span class="ico">&#128240;</span><span><span class="t">Newspapers</span><span class="d" style="display:block">Delivery In, Returns, Stock Take</span></span></a>
         <a class="tile chiller" href="chiller/" id="tileChiller"><span class="ico">&#129482;</span><span><span class="t">Chiller</span><span class="d" style="display:block">Date, Gaps, Stock In, Waste</span></span></a>
         <a class="tile date" href="date/" id="tileDate"><span class="ico">&#128247;</span><span><span class="t">Date Check</span><span class="d" style="display:block">Camera date check</span></span></a>
@@ -457,6 +459,33 @@
       if (text) text.textContent = job.label === "Newspaper returns" ? "From 6pm, pack tonight's unsold newspapers." : job.label;
       if (link) link.setAttribute("href", job.href);
     }
+    var MSGS = null;
+    function loadMessages() {
+      fetch("messages.json").then(function (res) { if (!res.ok) throw new Error("m"); return res.json(); }).then(function (d) {
+        MSGS = d; if (typeof badges === "function") badges();
+      }).catch(function () {});
+    }
+    function unreadMessages() {
+      var staffName = "";
+      try { staffName = (window.BirkhillLogin && BirkhillLogin.name && BirkhillLogin.name()) || localStorage.getItem("birkhill-staff-name") || ""; } catch (e) {}
+      if (!staffName) return 0;
+      var loc = { messages: [], reads: [] };
+      try { loc = JSON.parse(localStorage.getItem("birkhill-messages-local-v1") || "{\"messages\":[],\"reads\":[]}"); } catch (e) {}
+      var by = {};
+      ((MSGS && MSGS.messages) || []).forEach(function (m) { if (m && m.id) by[m.id] = m; });
+      (loc.messages || []).forEach(function (m) { if (m && m.id && !by[m.id]) by[m.id] = m; });
+      var localReads = loc.reads || [];
+      var n = 0;
+      Object.keys(by).forEach(function (id) {
+        var m = by[id];
+        var to = String(m.to || "All").toLowerCase();
+        if (to !== "all" && to !== staffName.toLowerCase()) return;
+        var read = (m.reads || []).some(function (r) { return String(r.staff || "").toLowerCase() === staffName.toLowerCase(); });
+        if (!read) read = localReads.some(function (r) { return r.msg_id === m.id && String(r.staff || "").toLowerCase() === staffName.toLowerCase(); });
+        if (!read) n++;
+      });
+      return n;
+    }
     var SYNC = null;
     function badges() {
       var now = londonNow(), J = R && R.jobs && R.jobs.available ? R.jobs : null;
@@ -515,6 +544,8 @@
       }
       var seen = ls("birkhill-reports-seen") || "";
       setBadge("tileReports", R && R.generated_iso && R.generated_iso > seen ? 1 : 0, "New report to read");
+      var unread = unreadMessages();
+      setBadge("tileMessages", unread, unread === 1 ? "1 unread message" : unread + " unread messages");
     }
     window.__bkBadges = badges;
     fetch("count/sessions.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { SYNC = d; badges(); }).catch(function () { badges(); });
@@ -522,6 +553,7 @@
     document.addEventListener("visibilitychange", function () { if (!document.hidden) badges(); });
 
     loadReports();
+    loadMessages();
     if (location.hash === "#reports") showReports(true);
   })();
   </script>
