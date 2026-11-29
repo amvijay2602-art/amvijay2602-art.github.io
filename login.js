@@ -1,19 +1,19 @@
-/* Birkhill staff sign-in (28 Nov 2026, Forgot PIN asks Vijay 29 Nov 2026). ONE shared login for every Birkhill staff app.
-   Staff pick their name and tap a 4-digit PIN. The phone remembers the sign-in until "Sign out" or 12 hours.
-   The staff list and the salted PBKDF2 PIN hashes live in stafflogin.json.enc (encrypted with the same data key as the till data).
-   This is a simple convenience lock on a static website, NOT bank-grade security: a 4-digit PIN can be guessed and
-   anyone who controls their own phone can change what is stored on it. It stops accidents and stops staff using each other's names.
-   Needs secure-data.js loaded first (it decrypts stafflogin.json). */
+/* Birkhill staff sign-in (central auth 29 Nov 2026). ONE shared login for every Birkhill staff app.
+   Staff pick their name and tap a 4-digit PIN. The phone remembers the sign-in until Sign out, 12 hours, or Vijay resets the PIN.
+   PINs are checked by the central shop-apps auth API (not in the browser). A reset logs the person out on every app at once.
+   Only Vijay can set or reset a PIN. Staff cannot change their own.
+   Needs secure-data.js loaded first (Messages still decrypts stafflogin.json for signed instructions). */
 (function () {
   if (window.BirkhillLogin) return;
   var NAME_KEY = "birkhill-staff-name";
-  var SESSION_KEY = "birkhill-login-v1";
+  var SESSION_KEY = "birkhill-login-v2";
   var CACHE_KEY = "birkhill-stafflogin-cache-v1";
   var OVERRIDE_KEY = "birkhill-stafflogin-override-v1";
   var QUEUE_KEY = "birkhill-login-queue-v1";
   var TRIES_KEY = "birkhill-login-tries-v1";
   var CHECKED_KEYS = ["birkhill-paper-stockin-checked-by", "birkhill-pp-waste-checked-by", "birkhill-chiller-stockin-checked-by", "birkhill-chiller-wastage-checked-by"];
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
+  var AUTH_BASE = "https://rewards-club-staging-production.up.railway.app";
   var TTL = 12 * 3600 * 1000;
   var rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem, rawGet = Storage.prototype.getItem;
   var script = document.currentScript, BASE = script && script.src ? script.src.replace(/[^\/]*$/, "") : location.href.replace(/[^\/]*$/, "");
@@ -47,6 +47,43 @@
     return crypto.subtle.importKey("raw", unb64(keyB64), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]).then(function (k) {
       return crypto.subtle.sign("HMAC", k, new TextEncoder().encode(text));
     }).then(b64);
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "Accept": "application/json", "Content-Type": "application/json" };
+    if (opts.token) headers.Authorization = "Bearer " + opts.token;
+    return window.fetch(AUTH_BASE + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      cache: "no-cache",
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (txt) {
+        var body = {};
+        try { body = txt ? JSON.parse(txt) : {}; } catch (e) { body = {}; }
+        return { ok: r.ok, status: r.status, body: body };
+      });
+    });
+  }
+  function loadNames() {
+    return api("/api/shop-apps/names").then(function (r) {
+      if (!r.ok || !r.body || !Array.isArray(r.body.names)) throw new Error("no names");
+      staffState = { staff: r.body.names.map(function (n) { return { name: n, active: true }; }) };
+      return staffState;
+    });
+  }
+  function revalidateSession() {
+    var s = session();
+    if (!s) { if (current) signOut("session"); return Promise.resolve(false); }
+    if (!s.token) { signOut("session"); return Promise.resolve(false); }
+    return api("/api/shop-apps/session", { token: s.token }).then(function (r) {
+      if (!r.ok) { signOut("reset"); return false; }
+      return true;
+    }, function () {
+      // Network error: keep a still-valid local session and try again later.
+      return false;
+    });
   }
 
   // ---------- staff list (server copy + this phone's newer owner edits) ----------
@@ -97,7 +134,7 @@
   var nativeFetch = window.fetch;
 
   // ---------- session ----------
-  function session() { var s = jget(SESSION_KEY, null); return s && s.name && Number(s.exp) > Date.now() ? s : null; }
+  function session() { var s = jget(SESSION_KEY, null); return s && s.name && s.token && Number(s.exp) > Date.now() ? s : null; }
   function applyName(name) {
     current = name;
     set(NAME_KEY, name);
@@ -114,14 +151,18 @@
     return rawRemove.call(this, k);
   };
   function signOut(why) {
-    var who = current || (jget(SESSION_KEY, {}) || {}).name || "";
+    var sess = jget(SESSION_KEY, {}) || {};
+    var who = current || sess.name || "";
+    if (sess.token) { try { api("/api/shop-apps/logout", { method: "POST", token: sess.token }); } catch (e) {} }
     if (who) send({ t: "signout", staff: who, at: londonISO(), why: why || "button" });
     current = ""; del(SESSION_KEY); del(NAME_KEY); CHECKED_KEYS.forEach(del);
     location.reload();
   }
-  function signIn(name) {
+  function signIn(name, token, expiresAt) {
     applyName(name);
-    set(SESSION_KEY, JSON.stringify({ name: name, at: Date.now(), exp: Date.now() + TTL }));
+    var exp = expiresAt ? Date.parse(expiresAt) : (Date.now() + TTL);
+    if (!exp || isNaN(exp)) exp = Date.now() + TTL;
+    set(SESSION_KEY, JSON.stringify({ name: name, token: token || "", at: Date.now(), exp: exp }));
     send({ t: "signin", staff: name, at: londonISO() });
   }
 
@@ -190,7 +231,8 @@
       head("Tap your name");
       if (!list) { var m = document.createElement("div"); m.className = "msg"; m.textContent = "Loading names..."; inner.appendChild(m); return; }
       var names = activeNames(list);
-      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet, or this phone is not set up. Open the app once from the full link Vijay sent (it ends in #k=...), or ask Vijay."; inner.appendChild(m2); return; }
+      if (list && list.error) { var m3 = document.createElement("div"); m3.className = "msg"; m3.textContent = "Sign-in is unavailable right now. Check the shop connection and try again."; inner.appendChild(m3); var retry = document.createElement("button"); retry.className = "lnk"; retry.type = "button"; retry.textContent = "Try again"; retry.onclick = function () { loadNames().then(function (s) { list = s; pickScreen(); }, function () { list = { error: true, staff: [] }; pickScreen(); }); }; inner.appendChild(retry); return; }
+      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet. Ask Vijay to add you in Staff PIN Management."; inner.appendChild(m2); return; }
       if (typing) {
         var ti = document.createElement("input"); ti.className = "typed"; ti.placeholder = "Type your name"; ti.setAttribute("data-bk-free", "1"); ti.autocapitalize = "words"; ti.autocomplete = "off"; inner.appendChild(ti);
         var go = document.createElement("button"); go.className = "nm"; go.style.width = "100%"; go.textContent = "Next"; inner.appendChild(go);
@@ -216,7 +258,6 @@
       function paint() { var ds = dots.children; for (var j = 0; j < 4; j++) ds[j].className = "dot" + (j < pin.length ? " on" : ""); }
       function press(c) {
         if (busy) return;
-        var t = tries(); if (t.until > Date.now()) { msg.textContent = "Too many tries. Wait " + Math.ceil((t.until - Date.now()) / 1000) + " seconds."; return; }
         if (c === "<") { pin = pin.slice(0, -1); paint(); return; }
         if (pin.length >= 4) return; pin += c; paint(); msg.textContent = "";
         if (pin.length === 4) check();
@@ -231,15 +272,21 @@
       var hint = document.createElement("button"); hint.type = "button"; hint.className = "lnk"; hint.textContent = "Forgot PIN?"; hint.onclick = function () { forgotStart(); }; inner.appendChild(hint);
       window.__bkKey = function (e) { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("<"); };
       function check() {
-        busy = true; var p = findPerson(list, who);
-        if (!p) { busy = false; pickScreen("That name is not on the list any more."); return; }
-        pbkdf2(pin, p.salt, list.iter || 150000).then(function (h) {
+        busy = true;
+        api("/api/shop-apps/login", { method: "POST", body: { name: who, pin: pin } }).then(function (r) {
           busy = false;
-          if (h === p.hash) { set(TRIES_KEY, JSON.stringify({ n: 0, until: 0 })); signIn(p.name); root.remove(); window.__bkKey = null; onDone(); return; }
-          var t = tries(); t.n = (t.n || 0) + 1; if (t.n >= 5) { t.until = Date.now() + 30000; t.n = 0; } set(TRIES_KEY, JSON.stringify(t));
-          pin = ""; paint(); msg.textContent = t.until > Date.now() ? "Too many tries. Wait 30 seconds." : "Wrong PIN. Try again.";
+          if (r.ok && r.body && r.body.token) {
+            signIn(r.body.name || who, r.body.token, r.body.expiresAt);
+            root.remove(); window.__bkKey = null; onDone(); return;
+          }
+          pin = ""; paint();
+          msg.textContent = (r.body && r.body.error) ? r.body.error : (r.status === 0 ? "Sign-in is unavailable right now. Check the shop connection and try again." : "Wrong PIN. Try again.");
           dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake");
-        }, function () { busy = false; msg.textContent = "This phone can't check PINs here. Use the https link."; });
+        }, function () {
+          busy = false;
+          pin = ""; paint();
+          msg.textContent = "Sign-in is unavailable right now. Check the shop connection and try again.";
+        });
       }
     }
     function waPinResetLink(name) {
@@ -247,7 +294,7 @@
     }
     function forgotStart() {
       pin = "";
-      if (who && findPerson(list, who)) forgotHelp();
+      if (who) forgotHelp();
       else forgotNameScreen();
     }
     function forgotNameScreen(note) {
@@ -264,15 +311,14 @@
     }
     function forgotHelp() {
       pin = "";
-      head("Ask Vijay to reset your PIN", "Forgot PIN");
-      var note = document.createElement("p"); note.textContent = "Only Vijay can set or reset a PIN."; inner.appendChild(note);
+      head("Only Vijay can set or reset your PIN.", "Forgot PIN");
       var a = document.createElement("a"); a.className = "wa"; a.href = waPinResetLink(who); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Message Vijay on WhatsApp"; inner.appendChild(a);
       var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { pickScreen(); }; inner.appendChild(back);
       window.__bkKey = null;
     }
     document.addEventListener("keydown", function (e) { if (window.__bkKey) window.__bkKey(e); });
     pickScreen();
-    loadStaff().then(function (s) { list = s; if (!who) pickScreen(); });
+    loadNames().then(function (s) { list = s; if (!who) pickScreen(); }, function () { list = { error: true, staff: [] }; if (!who) pickScreen(); });
   }
 
   function showBar() {
@@ -292,15 +338,15 @@
     try { new MutationObserver(scheduleFill).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
     document.addEventListener("DOMContentLoaded", fillFields);
     window.addEventListener("load", function () { fillFields(); setTimeout(fillFields, 600); });
-    setInterval(function () { var s = session(); if (!s) signOut("12 hours"); }, 60000);
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && !session()) signOut("12 hours"); });
+    setInterval(function () { if (!session()) signOut("12 hours"); else revalidateSession(); }, 60000);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) return; if (!session()) signOut("12 hours"); else revalidateSession(); });
     window.dispatchEvent(new CustomEvent("birkhill-login", { detail: { name: current } }));
-    // still on the list? (Vijay may have removed this person since the phone signed in)
-    loadStaff().then(function (s) { if (s && Array.isArray(s.staff) && s.staff.length && !findPerson(s, current)) signOut("removed"); });
+    revalidateSession();
   }
 
-  window.BirkhillLogin = { name: function () { return current; }, signOut: signOut, pbkdf2: pbkdf2, makeCred: makeCred, hmac: hmac, loadStaff: loadStaff, send: send, sendAlert: sendAlert, pinAlertText: pinAlertText,
-    activeNames: activeNames, findPerson: findPerson, overrideKey: OVERRIDE_KEY, londonISO: londonISO, norm: norm, same: same, base: BASE };
+  window.BirkhillLogin = { name: function () { return current; }, signOut: signOut, pbkdf2: pbkdf2, makeCred: makeCred, hmac: hmac, loadStaff: loadStaff, loadNames: loadNames, send: send, sendAlert: sendAlert, pinAlertText: pinAlertText,
+    activeNames: activeNames, findPerson: findPerson, overrideKey: OVERRIDE_KEY, londonISO: londonISO, norm: norm, same: same, base: BASE, authBase: AUTH_BASE, api: api,
+    sessionToken: function () { var s = session(); return s && s.token ? s.token : ""; } };
 
   if (nogate) return;
   var s = session();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Staff sign-ins (owner)</title>
+<title>Staff PIN Management</title>
 <script src="sentry-init.js"></script>
 <script src="error-report.js"></script>
 <script src="secure-data.js"></script>
@@ -22,7 +22,7 @@
   .note{color:#4a6352;font-size:14px;margin:6px 0}
   .warn{background:#fff4d6;border:2px solid #e0a800;color:#5a4300}
   input.pin{font-size:30px;letter-spacing:12px;text-align:center;width:100%;padding:12px;border:2px solid #9bb8a3;border-radius:12px}
-  input.txt{font-size:18px;width:100%;padding:12px;border:2px solid #9bb8a3;border-radius:12px;margin:4px 0}
+  input.txt,select.txt{font-size:18px;width:100%;padding:12px;border:2px solid #9bb8a3;border-radius:12px;margin:4px 0;background:#fff}
   button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;background:#0b3d1e;color:#fff;margin:4px 4px 4px 0;min-height:46px}
   button.sec{background:#e3ece5;color:#0b3d1e}
   button.bad{background:#b3261e}
@@ -32,16 +32,16 @@
   .nm{font-size:20px;font-weight:700}
   .msg{min-height:22px;font-weight:600;margin:6px 0}
   .msg.err{color:#b3261e}.msg.ok{color:#136c2e}
-  .big{font-size:34px;font-weight:800;letter-spacing:10px;text-align:center;background:#e8f5e9;border-radius:12px;padding:12px;margin:8px 0}
   .hidden{display:none}
+  a.dash{color:#0b3d1e;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./">&larr; Home</a><h1>Staff sign-ins (owner)</h1></header>
+<header><a href="./">&larr; Home</a><h1>Staff PIN Management</h1></header>
 <main>
   <div id="lockCard" class="card">
     <h2>Owner PIN</h2>
-    <div class="note">Type the 4-digit owner PIN to add or remove staff and reset their PINs.</div>
+    <div class="note">Type the 4-digit owner PIN to manage staff PINs. Only Vijay can set or reset a staff PIN.</div>
     <input id="ownerPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1">
     <button id="unlock" type="button">Open</button>
     <div id="lockMsg" class="msg"></div>
@@ -60,21 +60,26 @@
     </div>
 
     <div class="card">
+      <h2>Set or reset a staff PIN</h2>
+      <div class="note">Select a staff member, enter a new 4-digit PIN, type it again to confirm, then save. The old PIN stops working at once on every staff app, and any login lockout is cleared.</div>
+      <select id="pinStaff" class="txt" data-bk-free="1"></select>
+      <input id="pinNew" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1" style="margin-top:8px">
+      <input id="pinConfirm" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1" style="margin-top:8px">
+      <button id="pinSave" type="button">Save PIN</button>
+      <div id="pinMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
       <h2>Staff</h2>
       <div id="staffList"></div>
       <div id="listMsg" class="msg"></div>
-      <div id="shown" class="hidden">
-        <div class="note" id="shownFor"></div>
-        <div class="big" id="shownPin"></div>
-        <div class="note">Tell this person their PIN, then close this. It is not saved anywhere readable.</div>
-        <button id="closeShown" class="sec" type="button">Close</button>
-      </div>
     </div>
 
     <div class="card">
       <h2>Add a staff member</h2>
       <input id="addName" class="txt" type="text" placeholder="Staff name" autocapitalize="words" autocomplete="off" data-bk-free="1">
-      <input id="addPin" class="txt" type="text" inputmode="numeric" maxlength="4" placeholder="4-digit PIN (leave empty for a random one)" autocomplete="off" data-bk-free="1">
+      <input id="addPin" class="txt" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" autocomplete="off" data-bk-free="1">
+      <input id="addPin2" class="txt" type="password" inputmode="numeric" maxlength="4" placeholder="Confirm PIN" autocomplete="off" data-bk-free="1">
       <button id="addBtn" type="button">Add</button>
     </div>
 
@@ -86,9 +91,7 @@
     </div>
 
     <div class="card">
-      <div class="note">Saved changes work on this phone straight away. Other phones pick them up within about 30 minutes, when the shop refresh runs.</div>
-      <div class="note" id="ver"></div>
-      <div class="note">This is a simple convenience lock, not bank-grade security.</div>
+      <div class="note">Saved changes apply immediately on every Birkhill staff app. Staff cannot reset or change their own PIN.</div>
       <button id="lockBtn" class="sec" type="button">Lock this page</button>
     </div>
   </div>
@@ -96,119 +99,129 @@
 <script>
 (function () {
   var L = window.BirkhillLogin, $ = function (id) { return document.getElementById(id); };
-  var state = null, ownerOk = false, tries = { n: 0, until: 0 };
+  var token = "", isDefault = false, staff = [];
   function say(id, t, cls) { var e = $(id); e.textContent = t || ""; e.className = "msg" + (cls ? " " + cls : ""); }
   function pinOk(p) { return /^[0-9]{4}$/.test(p); }
-  function randPin() { var a = new Uint32Array(1); crypto.getRandomValues(a); return String(1000 + (a[0] % 9000)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function auth(path, method, body) { return L.api(path, { method: method || "GET", token: token, body: body }); }
 
-  L.loadStaff().then(function (s) { state = s; if (!s) say("lockMsg", "The staff list isn't on this phone yet. Open the app once from the full link Vijay sent (it ends in #k=...).", "err"); });
-
-  $("unlock").onclick = function () {
-    if (!state) { say("lockMsg", "The staff list is still loading. Try again in a moment.", "err"); return; }
-    if (tries.until > Date.now()) { say("lockMsg", "Too many tries. Wait a minute.", "err"); return; }
-    var p = $("ownerPin").value.trim();
-    L.pbkdf2(p, state.owner.salt, state.iter || 150000).then(function (h) {
-      if (h === state.owner.hash) { ownerOk = true; $("ownerPin").value = ""; render(); return; }
-      tries.n++; if (tries.n >= 5) { tries.until = Date.now() + 60000; tries.n = 0; }
-      say("lockMsg", "Wrong owner PIN.", "err");
-    });
-  };
-  $("ownerPin").onkeydown = function (e) { if (e.key === "Enter") $("unlock").click(); };
-  $("lockBtn").onclick = function () { ownerOk = false; render(); };
-  $("closeShown").onclick = function () { $("shown").classList.add("hidden"); $("shownPin").textContent = ""; };
-
+  function showLocked() {
+    $("lockCard").classList.remove("hidden");
+    $("adminView").classList.add("hidden");
+  }
   function render() {
-    $("lockCard").classList.toggle("hidden", ownerOk); $("adminView").classList.toggle("hidden", !ownerOk);
-    if (!ownerOk) return;
-    $("defaultWarn").classList.toggle("hidden", !state.owner.default);
-    $("ver").textContent = "List version " + (state.v || 0) + (state.updated ? ", updated " + String(state.updated).replace("T", " ").slice(0, 16) : "");
+    $("lockCard").classList.toggle("hidden", !!token);
+    $("adminView").classList.toggle("hidden", !token);
+    if (!token) return;
+    $("defaultWarn").classList.toggle("hidden", !isDefault);
+    var sel = $("pinStaff"); var cur = sel.value;
+    sel.innerHTML = "";
+    var opt0 = document.createElement("option"); opt0.value = ""; opt0.textContent = "Select a staff member"; sel.appendChild(opt0);
+    staff.forEach(function (p) {
+      var o = document.createElement("option"); o.value = p.name; o.textContent = p.name; sel.appendChild(o);
+    });
+    if (cur) sel.value = cur;
     var box = $("staffList"); box.innerHTML = "";
-    state.staff.forEach(function (p, i) {
+    staff.forEach(function (p) {
       var r = document.createElement("div"); r.className = "row";
       r.innerHTML = "<span class='nm'>" + esc(p.name) + "</span>";
       var d = document.createElement("span");
-      var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Reset PIN"; b1.onclick = function () { setPin(i); };
-      var b2 = document.createElement("button"); b2.type = "button"; b2.className = "sec"; b2.textContent = "New random PIN"; b2.onclick = function () { reset(i, randPin(), true); };
-      var b3 = document.createElement("button"); b3.type = "button"; b3.className = "bad"; b3.textContent = "Remove"; b3.onclick = function () { remove(i); };
-      d.appendChild(b1); d.appendChild(b2); d.appendChild(b3); r.appendChild(d); box.appendChild(r);
+      var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Reset PIN"; b1.onclick = function () { $("pinStaff").value = p.name; $("pinNew").focus(); };
+      var b3 = document.createElement("button"); b3.type = "button"; b3.className = "bad"; b3.textContent = "Remove"; b3.onclick = function () { remove(p.name); };
+      d.appendChild(b1); d.appendChild(b3); r.appendChild(d); box.appendChild(r);
     });
-    if (!state.staff.length) box.innerHTML = "<div class='note'>No staff yet.</div>";
+    if (!staff.length) box.innerHTML = "<div class='note'>No staff yet.</div>";
+  }
+  function refresh() {
+    return auth("/api/shop-apps/owner/staff").then(function (r) {
+      if (!r.ok) {
+        if (r.status === 401) { token = ""; showLocked(); say("lockMsg", "Sign in again.", "err"); return; }
+        say("listMsg", (r.body && r.body.error) || "Could not load the staff list.", "err");
+        return;
+      }
+      staff = r.body.staff || [];
+      render();
+    }, function () { say("listMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
   }
 
-  // Save = new version number, kept on this phone now and sent to the sheet so the box can publish it to every phone.
-  // The message is signed with the OLD owner PIN hash, so only someone who knew the owner PIN can change the list.
-  function save(mutate, okText) {
-    var old = state;
-    var next = JSON.parse(JSON.stringify(old));
-    return Promise.resolve(mutate(next)).then(function () {
-      next.v = Number(old.v || 0) + 1; next.updated = L.londonISO();
-      var text = JSON.stringify(next), id = "SL" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      return L.hmac(old.owner.hash, id + "|" + next.v + "|" + text).then(function (proof) {
-        localStorage.setItem(L.overrideKey, JSON.stringify({ state: next }));
-        state = next;
-        L.send({ t: "staff_admin", id: id, v: next.v, at: next.updated, state: text, proof: proof });
-        render(); say("listMsg", okText || "Saved.", "ok");
-      });
-    });
-  }
-  function setPin(i) {
-    var p = prompt("New 4-digit PIN for " + state.staff[i].name); if (p === null) return; p = p.trim();
-    if (!pinOk(p)) { say("listMsg", "The PIN must be exactly 4 numbers.", "err"); return; }
-    reset(i, p, false);
-  }
-  function notifyPin(name, kind) {
-    if (!L.sendAlert) return;
-    var id = "AL" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    var at = L.londonISO();
-    var when = String(L.pinAlertText(name, at)).split(" at ").slice(1).join(" at ") || "UK time";
-    var text = name === "OWNER" ? ("The owner PIN was reset at " + when)
-      : (kind === "owner_set" ? ("A sign-in PIN was set for " + name + " at " + when) : L.pinAlertText(name, at));
-    var typ = name === "OWNER" ? "owner_pin_reset" : "pin_change";
-    L.hmac(state.owner.hash, id + "|" + name + "|" + kind + "|" + at + "|" + text).then(function (proof) {
-      L.sendAlert({ t: typ, id: id, staff: name, kind: kind, at: at, text: text, proof: proof });
-    });
-  }
-  function reset(i, pin, show) {
-    var name = state.staff[i].name;
-    L.makeCred(pin, state.iter || 150000).then(function (c) {
-      return save(function (n) { n.staff[i].salt = c.salt; n.staff[i].hash = c.hash; }, "PIN changed for " + name + ".");
-    }).then(function () {
-      notifyPin(name, "owner_reset");
-      if (show) { $("shownFor").textContent = "New PIN for " + name + ":"; $("shownPin").textContent = pin; $("shown").classList.remove("hidden"); }
-    });
-  }
-  function remove(i) {
-    var name = state.staff[i].name;
-    if (!confirm("Remove " + name + "? They will be signed out and can't sign in.")) return;
-    save(function (n) { n.staff.splice(i, 1); }, name + " removed.");
-  }
-  $("addBtn").onclick = function () {
-    var name = L.norm($("addName").value), pin = $("addPin").value.trim(), gen = false;
-    if (!name) { say("listMsg", "Type the name first.", "err"); return; }
-    if (state.staff.some(function (p) { return L.same(p.name, name); })) { say("listMsg", name + " is already on the list.", "err"); return; }
-    if (!pin) { pin = randPin(); gen = true; }
-    if (!pinOk(pin)) { say("listMsg", "The PIN must be exactly 4 numbers.", "err"); return; }
-    L.makeCred(pin, state.iter || 150000).then(function (c) {
-      return save(function (n) { n.staff.push({ name: name, salt: c.salt, hash: c.hash, active: true }); }, name + " added.");
-    }).then(function () {
-      notifyPin(name, "owner_set");
-      $("addName").value = ""; $("addPin").value = "";
-      $("shownFor").textContent = "PIN for " + name + ":"; $("shownPin").textContent = pin; $("shown").classList.remove("hidden");
-    });
+  $("unlock").onclick = function () {
+    var p = $("ownerPin").value.trim();
+    if (!pinOk(p)) { say("lockMsg", "Type the 4-digit owner PIN.", "err"); return; }
+    L.api("/api/shop-apps/owner/login", { method: "POST", body: { pin: p } }).then(function (r) {
+      if (r.ok && r.body && r.body.token) {
+        token = r.body.token; isDefault = !!r.body.isDefault; $("ownerPin").value = ""; say("lockMsg", "");
+        refresh(); return;
+      }
+      say("lockMsg", (r.body && r.body.error) || "Wrong owner PIN.", "err");
+    }, function () { say("lockMsg", "The sign-in service is unavailable. Check the shop connection and try again.", "err"); });
   };
-  function setOwner(a, b, msgId, after) {
+  $("ownerPin").onkeydown = function (e) { if (e.key === "Enter") $("unlock").click(); };
+  $("lockBtn").onclick = function () {
+    if (token) L.api("/api/shop-apps/logout", { method: "POST", token: token });
+    token = ""; staff = []; render(); showLocked();
+  };
+  $("forgotOwner").onclick = function () { $("forgotOwnerHelp").classList.toggle("hidden"); };
+
+  $("pinSave").onclick = function () {
+    var name = $("pinStaff").value, a = $("pinNew").value.trim(), b = $("pinConfirm").value.trim();
+    if (!name) { say("pinMsg", "Select a staff member.", "err"); return; }
+    if (!pinOk(a)) { say("pinMsg", "Enter a new 4-digit PIN.", "err"); return; }
+    if (a !== b) { say("pinMsg", "The two PINs do not match.", "err"); return; }
+    auth("/api/shop-apps/owner/staff/set-pin", "POST", { name: name, pin: a, confirm: b }).then(function (r) {
+      if (!r.ok) { say("pinMsg", (r.body && r.body.error) || "Could not save the PIN.", "err"); if (r.status === 401) { token = ""; showLocked(); } return; }
+      $("pinNew").value = ""; $("pinConfirm").value = "";
+      say("pinMsg", "PIN saved for " + name + ". The old PIN has stopped working.", "ok");
+      if (L.sendAlert) {
+        var at = L.londonISO();
+        L.sendAlert({ t: "pin_change", id: "AL" + Date.now().toString(36), staff: name, kind: "owner_reset", at: at, text: L.pinAlertText(name, at) });
+      }
+      refresh();
+    }, function () { say("pinMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
+  };
+
+  function setOwner(a, b, msgId) {
     a = a.trim(); b = b.trim();
     if (!pinOk(a)) { say(msgId, "The owner PIN must be exactly 4 numbers.", "err"); return; }
     if (a !== b) { say(msgId, "The two PINs are not the same.", "err"); return; }
-    L.makeCred(a, state.iter || 150000).then(function (c) {
-      return save(function (n) { n.owner = { salt: c.salt, hash: c.hash, default: false }; }, "Owner PIN changed.");
-    }).then(function () { notifyPin("OWNER", "owner_reset"); if (after) after(); });
+    auth("/api/shop-apps/owner/set-own-pin", "POST", { pin: a, confirm: b }).then(function (r) {
+      if (!r.ok) { say(msgId, (r.body && r.body.error) || "Could not change the owner PIN.", "err"); return; }
+      if (L.sendAlert) {
+        var at = L.londonISO();
+        L.sendAlert({ t: "owner_pin_reset", id: "AL" + Date.now().toString(36), staff: "OWNER", kind: "owner_reset", at: at, text: "The owner PIN was reset at UK time" });
+      }
+      token = ""; isDefault = false;
+      $("newOwner1").value = $("newOwner2").value = $("chOwner1").value = $("chOwner2").value = "";
+      showLocked();
+      say("lockMsg", "Owner PIN changed. Sign in again with the new PIN.", "ok");
+    }, function () { say(msgId, "The sign-in service is unavailable. Try again in a moment.", "err"); });
   }
-  $("setOwnerFirst").onclick = function () { setOwner($("newOwner1").value, $("newOwner2").value, "listMsg", function () { $("newOwner1").value = $("newOwner2").value = ""; render(); }); };
-  $("chOwnerBtn").onclick = function () { setOwner($("chOwner1").value, $("chOwner2").value, "listMsg", function () { $("chOwner1").value = $("chOwner2").value = ""; }); };
-  $("forgotOwner").onclick = function () { $("forgotOwnerHelp").classList.toggle("hidden"); };
+  $("setOwnerFirst").onclick = function () { setOwner($("newOwner1").value, $("newOwner2").value, "listMsg"); };
+  $("chOwnerBtn").onclick = function () { setOwner($("chOwner1").value, $("chOwner2").value, "listMsg"); };
 
+  $("addBtn").onclick = function () {
+    var name = L.norm($("addName").value), a = $("addPin").value.trim(), b = $("addPin2").value.trim();
+    if (!name) { say("listMsg", "Type the name first.", "err"); return; }
+    if (!pinOk(a)) { say("listMsg", "Enter a new 4-digit PIN.", "err"); return; }
+    if (a !== b) { say("listMsg", "The two PINs do not match.", "err"); return; }
+    auth("/api/shop-apps/owner/staff", "POST", { name: name, pin: a }).then(function (r) {
+      if (!r.ok) { say("listMsg", (r.body && r.body.error) || "Could not add that person.", "err"); return; }
+      $("addName").value = ""; $("addPin").value = ""; $("addPin2").value = "";
+      say("listMsg", name + " added.", "ok");
+      if (L.sendAlert) {
+        var at = L.londonISO();
+        L.sendAlert({ t: "pin_change", id: "AL" + Date.now().toString(36), staff: name, kind: "owner_set", at: at, text: "A sign-in PIN was set for " + name + " at UK time" });
+      }
+      refresh();
+    }, function () { say("listMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
+  };
+  function remove(name) {
+    if (!confirm("Remove " + name + "? They will be signed out and can't sign in.")) return;
+    auth("/api/shop-apps/owner/staff", "DELETE", { name: name }).then(function (r) {
+      if (!r.ok) { say("listMsg", (r.body && r.body.error) || "Could not remove that person.", "err"); return; }
+      say("listMsg", name + " removed.", "ok");
+      refresh();
+    }, function () { say("listMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
+  }
 })();
 </script>
 </body>

@@ -106,6 +106,7 @@
 
       <div class="card hidden" id="ownerBar">
         <div class="note" id="ownerNote"></div>
+        <p><a href="/staff.html">Staff PIN Management</a></p>
         <button id="lockBtn" class="sec" type="button">Lock owner tools</button>
       </div>
 
@@ -288,15 +289,13 @@
     };
 
     $("unlockBtn").onclick = function () {
-      if (!staffState) { say("lockMsg", "The staff list is still loading. Try again in a moment.", "err"); return; }
-      if (tries.until > Date.now()) { say("lockMsg", "Too many tries. Wait a minute.", "err"); return; }
       var p = $("ownerPin").value.trim();
       if (!/^[0-9]{4}$/.test(p)) { say("lockMsg", "Type the 4-digit owner PIN.", "err"); return; }
-      L.pbkdf2(p, staffState.owner.salt, staffState.iter || 150000).then(function (h) {
-        if (h === staffState.owner.hash) { ownerOk = true; $("ownerPin").value = ""; render(); return; }
-        tries.n++; if (tries.n >= 5) { tries.until = Date.now() + 60000; tries.n = 0; }
-        say("lockMsg", "Wrong owner PIN.", "err");
-      });
+      if (!L.api) { say("lockMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); return; }
+      L.api("/api/shop-apps/owner/login", { method: "POST", body: { pin: p } }).then(function (r) {
+        if (r.ok && r.body && r.body.token) { ownerOk = true; $("ownerPin").value = ""; say("lockMsg", ""); render(); return; }
+        say("lockMsg", (r.body && r.body.error) || "Wrong owner PIN.", "err");
+      }, function () { say("lockMsg", "The sign-in service is unavailable. Check the shop connection and try again.", "err"); });
     };
     $("ownerPin").onkeydown = function (e) { if (e.key === "Enter") $("unlockBtn").click(); };
     $("lockBtn").onclick = function () { ownerOk = false; render(); };
