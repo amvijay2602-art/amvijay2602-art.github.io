@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17643F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Messages">
+  <title>Messages</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="icon" type="image/png" href="../icon-192.png">
+  <style>
+    :root { --blue:#17643F; --blue2:#1d7a4e; --bg:#F4F7F4; --card:#fff; --ink:#18342A; --muted:#5b6573;
+            --red:#c62828; --redbg:#fdecec; --amber:#b45309; --amberbg:#fef3c7; --green:#1b7a3d; --greenbg:#e8f6ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background:var(--bg); color:var(--ink);
+           padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
+    header { background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff; padding:16px 16px 18px; border-radius:0 0 22px 22px; }
+    header h1 { margin:0; font-size:1.5rem; }
+    header .sub { opacity:.9; font-size:.95rem; margin-top:4px; }
+    header a { color:#fff; font-weight:700; text-decoration:none; }
+    main { padding:14px; max-width:640px; margin:0 auto; }
+    .card { background:var(--card); border-radius:18px; padding:14px; margin:0 0 12px; box-shadow:0 1px 4px rgba(24,52,42,.10); }
+    .card h2 { margin:0 0 8px; font-size:1.1rem; }
+    .note { color:var(--muted); font-size:.9rem; margin:6px 0; }
+    .tabs { display:flex; gap:6px; overflow-x:auto; margin:0 0 12px; }
+    .tab { flex:1; border:2px solid var(--blue2); background:#fff; color:var(--blue); border-radius:20px; padding:10px 8px; font-weight:800; font-size:.92rem; min-height:48px; }
+    .tab.active { background:var(--blue2); color:#fff; }
+    button, .btn, a.btn { font: inherit; font-weight:700; border:0; border-radius:12px; padding:12px 14px; background:var(--blue); color:#fff; min-height:48px; display:inline-block; text-decoration:none; text-align:center; }
+    button.sec, a.sec { background:#e3ece5; color:var(--blue); }
+    button.wa { background:#128C7E; }
+    button.bad { background:var(--red); }
+    input, select, textarea { font-size:16px !important; width:100%; padding:12px; border:2px solid #9bb8a3; border-radius:12px; margin:4px 0 8px; font-family:inherit; }
+    input.pin { font-size:30px !important; letter-spacing:12px; text-align:center; }
+    textarea { min-height:110px; resize:vertical; }
+    label.chk { display:flex; align-items:center; gap:8px; font-weight:700; margin:8px 0; }
+    label.chk input { width:auto; margin:0; }
+    .msg { min-height:22px; font-weight:600; margin:6px 0; }
+    .msg.err { color:var(--red); } .msg.ok { color:var(--green); }
+    .hidden { display:none !important; }
+    .pill { display:inline-block; border-radius:10px; padding:2px 8px; font-size:.75rem; font-weight:800; margin-right:6px; }
+    .p-urgent { background:var(--redbg); color:var(--red); }
+    .p-unread { background:var(--amberbg); color:var(--amber); }
+    .p-done { background:var(--greenbg); color:var(--green); }
+    .p-due { background:var(--amberbg); color:var(--amber); }
+    .p-upcoming { background:#eef5f0; color:var(--muted); }
+    .item { border-top:1px solid #e1e8e3; padding:12px 0; }
+    .item:first-of-type { border-top:0; padding-top:0; }
+    .item .who { font-weight:800; font-size:1.05rem; }
+    .item .when { color:var(--muted); font-size:.85rem; margin:2px 0 6px; }
+    .item .body { white-space:pre-wrap; font-size:1.05rem; line-height:1.4; }
+    .item .reads { color:var(--muted); font-size:.85rem; margin-top:8px; }
+    .rowbtns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .job .name { font-weight:800; font-size:1.05rem; }
+    .job a { color:var(--blue); font-weight:700; }
+    .days { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+    .days label { display:flex; align-items:center; gap:4px; background:#eef5f0; border-radius:999px; padding:6px 10px; font-weight:700; font-size:.85rem; }
+    .days input { width:auto; margin:0; }
+  </style>
+  <style id="birkhill-theme">
+    :root { --bk-g:#17643F; --bk-gd:#0f4a2e; --bk-o:#E86B2A; --bk-bg:#F4F7F4; --bk-ink:#18342A; --bk-line:#d5e3da; }
+    html, body { background: var(--bk-bg); color: var(--bk-ink); }
+    input, select, textarea { font-size: 16px !important; }
+    button, .btn, a.btn, input[type="text"], input[type="number"], select { min-height: 48px; }
+    body.bk-has-nav { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+  </style>
+  <link rel="stylesheet" href="../scanned-list.css">
+</head>
+<body>
+  <header>
+    <a href="../">&larr; Home</a>
+    <h1>Messages</h1>
+    <div class="sub" id="headSub">Instructions, jobs and alerts</div>
+  </header>
+  <main>
+    <div class="tabs" id="tabs">
+      <button class="tab active" type="button" data-tab="messages">Messages</button>
+      <button class="tab" type="button" data-tab="jobs">Jobs schedule</button>
+      <button class="tab" type="button" data-tab="alerts">Alerts</button>
+    </div>
+
+    <section id="tab-messages">
+      <div class="card" id="ownerLockCard">
+        <h2>Owner PIN</h2>
+        <div class="note">Type the owner PIN to write an instruction, edit the jobs schedule, or read alerts. The same PIN as the staff sign-ins page.</div>
+        <input id="ownerPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1">
+        <button id="unlockBtn" type="button">Open</button>
+        <div id="lockMsg" class="msg"></div>
+      </div>
+
+      <div class="card hidden" id="composeCard">
+        <h2>Write an instruction</h2>
+        <div class="note">Send to all staff, or pick one person. It appears on this phone at once, and on other phones after the next refresh (about 30 minutes).</div>
+        <label for="toSel">To</label>
+        <select id="toSel"></select>
+        <label for="bodyBox">Message</label>
+        <textarea id="bodyBox" placeholder="Write the instruction in plain words."></textarea>
+        <label class="chk"><input id="urgentBox" type="checkbox"> Urgent</label>
+        <button id="sendBtn" type="button">Send instruction</button>
+        <div id="sendMsg" class="msg"></div>
+        <div id="justSent" class="hidden"></div>
+      </div>
+
+      <div class="card hidden" id="ownerBar">
+        <div class="note" id="ownerNote"></div>
+        <button id="lockBtn" class="sec" type="button">Lock owner tools</button>
+      </div>
+
+      <div class="card" id="listCard">
+        <h2>Your messages</h2>
+        <div class="note" id="listNote">Newest first. Tap Read / Done when you have seen an instruction.</div>
+        <div id="msgList"></div>
+      </div>
+    </section>
+
+    <section id="tab-jobs" class="hidden">
+      <div class="card">
+        <h2>Today's jobs</h2>
+        <div class="note" id="todayNote"></div>
+        <div id="todayList"></div>
+      </div>
+      <div class="card">
+        <h2>Regular jobs</h2>
+        <div class="note">These times come from the shop's usual work. Vijay can add or hide jobs after entering the owner PIN.</div>
+        <div id="schedList"></div>
+      </div>
+      <div class="card hidden" id="jobEditCard">
+        <h2>Add or edit a job</h2>
+        <input id="jobName" type="text" placeholder="Job name" autocomplete="off">
+        <div class="days" id="jobDays"></div>
+        <input id="jobTime" type="text" inputmode="numeric" placeholder="Time (optional), for example 08:00" autocomplete="off">
+        <input id="jobLink" type="text" placeholder="App link (optional), for example ../date/" autocomplete="off">
+        <textarea id="jobNote" placeholder="Short note (optional)"></textarea>
+        <button id="jobSaveBtn" type="button">Save job</button>
+        <div id="jobMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <section id="tab-alerts" class="hidden">
+      <div class="card" id="alertsLockHint">
+        <h2>Alerts</h2>
+        <div class="note">Alerts are for Vijay. Enter the owner PIN on the Messages tab to read them, including PIN change alerts.</div>
+      </div>
+      <div class="card hidden" id="alertsCard">
+        <h2>Alerts</h2>
+        <div class="note">Newest first. Each one can be shared to the office WhatsApp group from this phone.</div>
+        <div id="alertList"></div>
+      </div>
+      <div class="card hidden" id="officeCard">
+        <h2>Office WhatsApp group</h2>
+        <div class="note">Saved on this phone only, never published. This is a reminder of the group name or invite. The send button still opens WhatsApp so you can pick the group yourself.</div>
+        <input id="officeName" type="text" placeholder="Group name or invite, for example Vijay office" autocomplete="off" data-bk-free="1">
+        <button id="officeSave" type="button">Save on this phone</button>
+        <div id="officeMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+  <script src="../sentry-init.js"></script>
+  <script src="../error-report.js"></script>
+  <script src="../secure-data.js"></script>
+  <script src="../login.js"></script>
+  <script src="../scanned-list.js"></script>
+  <script>
+  (function () {
+    var L = window.BirkhillLogin;
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
+    var QUEUE_KEY = "birkhill-msg-queue-v1";
+    var LOCAL_MSG = "birkhill-messages-local-v1";
+    var LOCAL_JOBS = "birkhill-jobs-local-v1";
+    var OFFICE_KEY = "birkhill-office-whatsapp-v1";
+    var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var $ = function (id) { return document.getElementById(id); };
+    function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+    function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function same(a, b) { return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase(); }
+    function say(id, t, cls) { var e = $(id); if (!e) return; e.textContent = t || ""; e.className = "msg" + (cls ? " " + cls : ""); }
+    function pretty(at) {
+      var s = String(at || "").replace("T", " ");
+      if (s.length >= 16) {
+        var d = s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
+        var hm = s.slice(11, 16);
+        return d + ", " + hm + " UK time";
+      }
+      return s || "just now";
+    }
+    function waUrl(text) { return "https://wa.me/?text=" + encodeURIComponent(text); }
+    function officeName() { var s = jget(OFFICE_KEY, {}); return (s && s.name) ? s.name : ""; }
+    function waLabel() {
+      var n = officeName();
+      return n ? ("Send to office WhatsApp group (" + n + ")") : "Send to office WhatsApp group";
+    }
+    function shareTextInstruction(m) {
+      var lines = ["Birkhill instruction", "To: " + (same(m.to, "All") ? "All staff" : (m.to || ""))];
+      if (m.urgent) lines.push("Urgent");
+      lines.push("", m.body || "", "", "Sent " + pretty(m.at));
+      return lines.join("\n");
+    }
+    function shareTextAlert(a) {
+      return ["Birkhill alert", a.title || "Alert", "", a.body || "", "", pretty(a.at)].join("\n");
+    }
+
+    var sending = false;
+    function sendRow(prefix, ev) {
+      var q = jget(QUEUE_KEY, []);
+      q.push({ name: prefix + " " + JSON.stringify(ev), photo: "", lines: [{ date: (L && L.londonISO ? L.londonISO() : "").slice(0, 10), qty: "0" }] });
+      jset(QUEUE_KEY, q.slice(-80));
+      flush();
+    }
+    function flush() {
+      var q = jget(QUEUE_KEY, []); if (sending || !q.length) return; sending = true;
+      fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(q[0]) })
+        .then(function () { var q2 = jget(QUEUE_KEY, []); q2.shift(); jset(QUEUE_KEY, q2); sending = false; flush(); })
+        .catch(function () { sending = false; setTimeout(flush, 20000); });
+    }
+    flush();
+
+    var staffState = null, ownerOk = false, tries = { n: 0, until: 0 };
+    var pub = { messages: [], alerts: [], jobs: { jobs: [], today: [], hidden: [], v: 0, date: "", weekday: "" } };
+    var tab = "messages";
+
+    function who() { return (L && L.name && L.name()) || (function () { try { return localStorage.getItem("birkhill-staff-name") || ""; } catch (e) { return ""; } })(); }
+    function isForMe(m) {
+      if (!m) return false;
+      if (ownerOk) return true;
+      if (same(m.to, "All")) return true;
+      return same(m.to, who());
+    }
+    function hasRead(m, name) {
+      name = name || who();
+      return (m.reads || []).some(function (r) { return same(r.staff, name); });
+    }
+    function mergeLocal() {
+      var loc = jget(LOCAL_MSG, { messages: [], reads: [] });
+      var by = {};
+      (pub.messages || []).forEach(function (m) { by[m.id] = JSON.parse(JSON.stringify(m)); });
+      (loc.messages || []).forEach(function (m) {
+        if (!by[m.id]) by[m.id] = JSON.parse(JSON.stringify(m));
+      });
+      (loc.reads || []).forEach(function (r) {
+        var m = by[r.msg_id]; if (!m) return;
+        if (!hasRead(m, r.staff)) {
+          m.reads = (m.reads || []).concat([{ staff: r.staff, at: r.at }]);
+        }
+      });
+      var list = Object.keys(by).map(function (k) { return by[k]; });
+      list.sort(function (a, b) { return String(b.at || "") < String(a.at || "") ? -1 : 1; });
+      var jobsLocal = jget(LOCAL_JOBS, null);
+      var jobs = pub.jobs || { jobs: [], today: [], hidden: [], v: 0 };
+      if (jobsLocal && Number(jobsLocal.v || 0) > Number(jobs.v || 0) && jobsLocal.jobs) {
+        jobs = { v: jobsLocal.v, jobs: jobsLocal.jobs, hidden: jobsLocal.hidden || [], today: jobs.today || [], date: jobs.date, weekday: jobs.weekday };
+      }
+      return { messages: list, jobs: jobs, alerts: pub.alerts || [] };
+    }
+    function rememberMessage(m) {
+      var loc = jget(LOCAL_MSG, { messages: [], reads: [] });
+      loc.messages = (loc.messages || []).filter(function (x) { return x.id !== m.id; });
+      loc.messages.push(m);
+      jset(LOCAL_MSG, loc);
+    }
+    function rememberRead(r) {
+      var loc = jget(LOCAL_MSG, { messages: [], reads: [] });
+      loc.reads = (loc.reads || []).filter(function (x) { return !(x.msg_id === r.msg_id && same(x.staff, r.staff)); });
+      loc.reads.push(r);
+      jset(LOCAL_MSG, loc);
+    }
+
+    function setTab(name) {
+      tab = name;
+      ["messages", "jobs", "alerts"].forEach(function (t) {
+        $("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === name); });
+      render();
+    }
+    document.getElementById("tabs").onclick = function (e) {
+      var b = e.target.closest(".tab"); if (!b) return;
+      setTab(b.getAttribute("data-tab"));
+    };
+
+    $("unlockBtn").onclick = function () {
+      if (!staffState) { say("lockMsg", "The staff list is still loading. Try again in a moment.", "err"); return; }
+      if (tries.until > Date.now()) { say("lockMsg", "Too many tries. Wait a minute.", "err"); return; }
+      var p = $("ownerPin").value.trim();
+      if (!/^[0-9]{4}$/.test(p)) { say("lockMsg", "Type the 4-digit owner PIN.", "err"); return; }
+      L.pbkdf2(p, staffState.owner.salt, staffState.iter || 150000).then(function (h) {
+        if (h === staffState.owner.hash) { ownerOk = true; $("ownerPin").value = ""; render(); return; }
+        tries.n++; if (tries.n >= 5) { tries.until = Date.now() + 60000; tries.n = 0; }
+        say("lockMsg", "Wrong owner PIN.", "err");
+      });
+    };
+    $("ownerPin").onkeydown = function (e) { if (e.key === "Enter") $("unlockBtn").click(); };
+    $("lockBtn").onclick = function () { ownerOk = false; render(); };
+
+    function fillTo() {
+      var sel = $("toSel"); var cur = sel.value;
+      sel.innerHTML = "";
+      var o = document.createElement("option"); o.value = "All"; o.textContent = "All staff"; sel.appendChild(o);
+      var names = L && L.activeNames ? L.activeNames(staffState) : [];
+      names.forEach(function (n) {
+        var opt = document.createElement("option"); opt.value = n; opt.textContent = n; sel.appendChild(opt);
+      });
+      if (cur) sel.value = cur;
+    }
+
+    $("sendBtn").onclick = function () {
+      if (!ownerOk) { say("sendMsg", "Enter the owner PIN first.", "err"); return; }
+      var body = $("bodyBox").value.trim();
+      var to = $("toSel").value || "All";
+      var urgent = $("urgentBox").checked;
+      if (!body) { say("sendMsg", "Write the instruction first.", "err"); return; }
+      var at = L.londonISO();
+      var id = "M" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var ev = { t: "instruction", id: id, to: to, from: "Vijay", body: body, urgent: urgent, at: at };
+      L.hmac(staffState.owner.hash, ev.id + "|" + ev.to + "|" + ev.body + "|" + (urgent ? "1" : "0") + "|" + ev.at).then(function (proof) {
+        ev.proof = proof;
+        sendRow("MSG1:", ev);
+        var pubMsg = { id: id, to: to, from: "Vijay", body: body, urgent: urgent, at: at, reads: [] };
+        rememberMessage(pubMsg);
+        $("bodyBox").value = ""; $("urgentBox").checked = false;
+        say("sendMsg", "Sent. It is on this phone now. Other phones pick it up after the next refresh.", "ok");
+        var box = $("justSent"); box.classList.remove("hidden");
+        box.innerHTML = "";
+        var p = document.createElement("div"); p.className = "note"; p.textContent = "Send a copy to the office group:"; box.appendChild(p);
+        var a = document.createElement("a"); a.className = "btn wa"; a.href = waUrl(shareTextInstruction(pubMsg)); a.target = "_blank"; a.rel = "noopener"; a.textContent = waLabel();
+        box.appendChild(a);
+        render();
+      });
+    };
+
+    $("officeSave").onclick = function () {
+      var name = $("officeName").value.trim();
+      jset(OFFICE_KEY, { name: name });
+      say("officeMsg", name ? "Saved on this phone only." : "Cleared.", "ok");
+      render();
+    };
+
+    function waBtn(text) {
+      var a = document.createElement("a");
+      a.className = "btn wa"; a.href = waUrl(text); a.target = "_blank"; a.rel = "noopener";
+      a.textContent = waLabel();
+      return a;
+    }
+
+    function renderMessages(data) {
+      $("ownerLockCard").classList.toggle("hidden", ownerOk);
+      $("composeCard").classList.toggle("hidden", !ownerOk);
+      $("ownerBar").classList.toggle("hidden", !ownerOk);
+      if (ownerOk) {
+        $("ownerNote").textContent = "Owner tools are open on this phone. Instructions you send show here at once.";
+        fillTo();
+      }
+      var list = (data.messages || []).filter(isForMe);
+      var box = $("msgList"); box.innerHTML = "";
+      $("listNote").textContent = ownerOk
+        ? "All instructions, newest first. You can see who has tapped Read / Done."
+        : "Newest first. Tap Read / Done when you have seen an instruction.";
+      if (!list.length) {
+        box.innerHTML = "<div class='note'>No messages yet.</div>";
+        return;
+      }
+      list.forEach(function (m) {
+        var mine = hasRead(m, who());
+        var el = document.createElement("div"); el.className = "item";
+        var bits = "";
+        if (m.urgent) bits += "<span class='pill p-urgent'>Urgent</span>";
+        bits += mine ? "<span class='pill p-done'>Read</span>" : "<span class='pill p-unread'>Unread</span>";
+        var toLine = same(m.to, "All") ? "All staff" : ("To " + (m.to || ""));
+        el.innerHTML = "<div>" + bits + "</div><div class='who'>" + esc(toLine) + "</div><div class='when'>From " + esc(m.from || "Vijay") + " · " + esc(pretty(m.at)) + "</div><div class='body'>" + esc(m.body) + "</div>";
+        var reads = m.reads || [];
+        var rdiv = document.createElement("div"); rdiv.className = "reads";
+        if (reads.length) {
+          rdiv.textContent = "Read by " + reads.map(function (r) { return r.staff + " at " + pretty(r.at); }).join("; ") + ".";
+        } else {
+          rdiv.textContent = "Not marked as read yet.";
+        }
+        el.appendChild(rdiv);
+        var row = document.createElement("div"); row.className = "rowbtns";
+        if (who() && !mine && (same(m.to, "All") || same(m.to, who()) || ownerOk)) {
+          var b = document.createElement("button"); b.type = "button"; b.textContent = "Read / Done";
+          b.onclick = function () { markRead(m); };
+          row.appendChild(b);
+        }
+        row.appendChild(waBtn(shareTextInstruction(m)));
+        el.appendChild(row);
+        box.appendChild(el);
+      });
+    }
+
+    function markRead(m) {
+      var name = who();
+      if (!name) return;
+      if (!staffState) return;
+      var person = L.findPerson(staffState, name);
+      if (!person) { return; }
+      var at = L.londonISO();
+      var id = "R" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var ev = { t: "read", id: id, msg_id: m.id, staff: person.name, at: at };
+      L.hmac(person.hash, ev.id + "|" + ev.msg_id + "|" + ev.staff + "|" + ev.at).then(function (proof) {
+        ev.proof = proof;
+        sendRow("MSG1:", ev);
+        rememberRead({ msg_id: m.id, staff: person.name, at: at });
+        render();
+      });
+    }
+
+    function statusPill(st) {
+      if (st === "done") return "<span class='pill p-done'>Done</span>";
+      if (st === "upcoming") return "<span class='pill p-upcoming'>Later</span>";
+      return "<span class='pill p-due'>Due</span>";
+    }
+    function jobLine(j, withStatus) {
+      var el = document.createElement("div"); el.className = "item job";
+      var head = (withStatus ? statusPill(j.status) : "") + "<span class='name'>" + esc(j.name) + "</span>";
+      var when = j.when || "";
+      var detail = j.detail || j.note || "";
+      el.innerHTML = "<div>" + head + "</div><div class='when'>" + esc(when) + "</div>" + (detail ? "<div>" + esc(detail) + "</div>" : "");
+      if (j.link) {
+        var a = document.createElement("a"); a.href = j.link; a.textContent = "Open this job"; el.appendChild(a);
+      }
+      if (ownerOk && j.source === "owner") {
+        var row = document.createElement("div"); row.className = "rowbtns";
+        var del = document.createElement("button"); del.type = "button"; del.className = "bad"; del.textContent = "Remove job";
+        del.onclick = function () { hideOrRemove(j.id, true); };
+        row.appendChild(del); el.appendChild(row);
+      } else if (ownerOk && j.source === "builtin") {
+        var row2 = document.createElement("div"); row2.className = "rowbtns";
+        var hide = document.createElement("button"); hide.type = "button"; hide.className = "sec"; hide.textContent = "Hide this job";
+        hide.onclick = function () { hideOrRemove(j.id, false); };
+        row2.appendChild(hide); el.appendChild(row2);
+      }
+      return el;
+    }
+
+    function renderJobs(data) {
+      var jobs = data.jobs || {};
+      $("todayNote").textContent = (jobs.weekday ? (jobs.weekday + (jobs.date ? ", " + jobs.date.slice(8, 10) + "/" + jobs.date.slice(5, 7) + "/" + jobs.date.slice(0, 4) : "") + ". ") : "") + "Due jobs use today's lists already on the shop apps.";
+      var todayBox = $("todayList"); todayBox.innerHTML = "";
+      var today = jobs.today || [];
+      if (!today.length) todayBox.innerHTML = "<div class='note'>Nothing listed as due right now.</div>";
+      else today.forEach(function (j) { todayBox.appendChild(jobLine(j, true)); });
+      var schedBox = $("schedList"); schedBox.innerHTML = "";
+      (jobs.jobs || []).forEach(function (j) { schedBox.appendChild(jobLine(j, false)); });
+      $("jobEditCard").classList.toggle("hidden", !ownerOk);
+    }
+
+    function hideOrRemove(id, isOwnerJob) {
+      var data = mergeLocal();
+      var jobs = (data.jobs.jobs || []).filter(function (j) { return !(isOwnerJob && j.id === id && j.source === "owner"); });
+      var hidden = (data.jobs.hidden || []).slice();
+      if (!isOwnerJob && hidden.indexOf(id) < 0) hidden.push(id);
+      saveJobs(jobs.filter(function (j) { return j.source === "owner"; }), hidden, isOwnerJob ? "Job removed." : "Job hidden.");
+    }
+
+    function saveJobs(ownerJobs, hidden, okText) {
+      if (!ownerOk) { say("jobMsg", "Enter the owner PIN first.", "err"); return; }
+      var v = Number((mergeLocal().jobs || {}).v || 0) + 1;
+      var at = L.londonISO();
+      var state = JSON.stringify({ jobs: ownerJobs, hidden: hidden || [] });
+      var id = "J" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      var ev = { t: "jobs_save", id: id, v: v, state: state, at: at };
+      L.hmac(staffState.owner.hash, ev.id + "|" + ev.v + "|" + ev.state).then(function (proof) {
+        ev.proof = proof;
+        sendRow("MSG1:", ev);
+        var builtins = (pub.jobs.jobs || []).filter(function (j) { return j.source === "builtin" && (hidden || []).indexOf(j.id) < 0; });
+        var all = builtins.concat(ownerJobs);
+        jset(LOCAL_JOBS, { v: v, jobs: all, hidden: hidden || [] });
+        say("jobMsg", okText || "Saved. This phone shows it now. Other phones pick it up after the next refresh.", "ok");
+        render();
+      });
+    }
+
+    $("jobSaveBtn").onclick = function () {
+      var name = $("jobName").value.trim();
+      if (!name) { say("jobMsg", "Give the job a name.", "err"); return; }
+      var days = [];
+      document.querySelectorAll("#jobDays input:checked").forEach(function (c) { days.push(c.value); });
+      if (!days.length) days = DAYS.slice();
+      var time = $("jobTime").value.trim();
+      if (time && !/^\d{1,2}:\d{2}$/.test(time)) { say("jobMsg", "Time should look like 08:00.", "err"); return; }
+      var data = mergeLocal();
+      var ownerJobs = (data.jobs.jobs || []).filter(function (j) { return j.source === "owner"; });
+      var job = { id: "owner-" + Date.now().toString(36), name: name, days: days, time: time, link: $("jobLink").value.trim(), note: $("jobNote").value.trim(), source: "owner" };
+      ownerJobs.push(job);
+      saveJobs(ownerJobs, data.jobs.hidden || [], "Job saved on this phone.");
+      $("jobName").value = ""; $("jobTime").value = ""; $("jobLink").value = ""; $("jobNote").value = "";
+    };
+
+    (function fillDays() {
+      var box = $("jobDays");
+      DAYS.forEach(function (d) {
+        var lab = document.createElement("label");
+        lab.innerHTML = "<input type='checkbox' value='" + d + "' checked> " + d;
+        box.appendChild(lab);
+      });
+    })();
+
+    function renderAlerts(data) {
+      $("alertsLockHint").classList.toggle("hidden", ownerOk);
+      $("alertsCard").classList.toggle("hidden", !ownerOk);
+      $("officeCard").classList.toggle("hidden", !ownerOk);
+      if (!ownerOk) return;
+      if (!$("officeName").matches(":focus")) $("officeName").value = officeName();
+      var box = $("alertList"); box.innerHTML = "";
+      var list = data.alerts || [];
+      if (!list.length) { box.innerHTML = "<div class='note'>No alerts right now.</div>"; return; }
+      list.forEach(function (a) {
+        var el = document.createElement("div"); el.className = "item";
+        var bits = "";
+        if (a.urgent) bits += "<span class='pill p-urgent'>Urgent</span>";
+        el.innerHTML = "<div>" + bits + "</div><div class='who'>" + esc(a.title || "Alert") + "</div><div class='when'>" + esc(pretty(a.at)) + (a.staff ? (" · " + esc(a.staff)) : "") + "</div><div class='body'>" + esc(a.body || "") + "</div>";
+        var row = document.createElement("div"); row.className = "rowbtns";
+        row.appendChild(waBtn(shareTextAlert(a)));
+        el.appendChild(row);
+        box.appendChild(el);
+      });
+    }
+
+    function render() {
+      var data = mergeLocal();
+      renderMessages(data);
+      renderJobs(data);
+      renderAlerts(data);
+    }
+
+    function loadAll() {
+      var got = { messages: 0, alerts: 0, jobs: 0 };
+      function one(name, url, key) {
+        return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (name === "messages") pub.messages = (d && d.messages) || [];
+          if (name === "alerts") pub.alerts = (d && d.alerts) || [];
+          if (name === "jobs") pub.jobs = d || pub.jobs;
+          got[name] = 1;
+        }).catch(function () { got[name] = 1; });
+      }
+      return Promise.all([
+        one("messages", "../messages.json"),
+        one("alerts", "../alerts.json"),
+        one("jobs", "../jobs.json")
+      ]).then(render);
+    }
+
+    function start() {
+      if (L && L.loadStaff) {
+        L.loadStaff().then(function (s) { staffState = s; fillTo(); render(); });
+      }
+      loadAll();
+      setInterval(loadAll, 60000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) { flush(); loadAll(); } });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else start();
+  })();
+  </script>
+  <script src="../nav.js"></script>
+  <script src="../add-to-home.js"></script>
+</body>
+</html>
