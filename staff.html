@@ -59,6 +59,12 @@
       <button id="setOwnerFirst" type="button">Save my owner PIN</button>
     </div>
 
+    <div id="reqCard" class="card">
+      <h2>PIN requests to action</h2>
+      <div id="reqList"></div>
+      <div class="note">Staff who tapped Forgot PIN. Tap Set PIN, choose a new 4-digit PIN below and save. Updated about every 30 minutes.</div>
+    </div>
+
     <div class="card">
       <h2>Set or reset a staff PIN</h2>
       <div class="note">Select a staff member, enter a new 4-digit PIN, type it again to confirm, then save. The old PIN stops working at once on every staff app, and any login lockout is cleared.</div>
@@ -132,6 +138,28 @@
     });
     if (!staff.length) box.innerHTML = "<div class='note'>No staff yet.</div>";
   }
+  var requests = [];
+  function renderRequests() {
+    var box = $("reqList"); box.innerHTML = "";
+    var names = staff.map(function (p) { return p.name.toLowerCase(); });
+    var open = requests.filter(function (r) { return names.indexOf(String(r.staff).toLowerCase()) >= 0; });
+    if (!open.length) { box.innerHTML = "<div class='note'>No requests waiting.</div>"; return; }
+    open.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "row";
+      var when = String(r.at || "").replace("T", " ").slice(5, 16);
+      row.innerHTML = "<span><span class='nm'>" + esc(r.staff) + "</span><br><span class='note'>asked " + esc(when) + (r.count > 1 ? " (" + r.count + " times)" : "") + "</span></span>";
+      var b = document.createElement("button"); b.type = "button"; b.textContent = "Set PIN";
+      b.onclick = function () {
+        var real = staff.filter(function (p) { return p.name.toLowerCase() === String(r.staff).toLowerCase(); })[0];
+        $("pinStaff").value = real ? real.name : r.staff; $("pinNew").scrollIntoView({ block: "center" }); $("pinNew").focus();
+      };
+      row.appendChild(b); box.appendChild(row);
+    });
+  }
+  function loadRequests() {
+    return fetch(L.base + "pinrequests.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : { requests: [] }; })
+      .then(function (d) { requests = (d && d.requests) || []; renderRequests(); }, function () { requests = []; renderRequests(); });
+  }
   function refresh() {
     return auth("/api/shop-apps/owner/staff").then(function (r) {
       if (!r.ok) {
@@ -140,7 +168,7 @@
         return;
       }
       staff = r.body.staff || [];
-      render();
+      render(); renderRequests(); if (!requests.length) loadRequests();
     }, function () { say("listMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
   }
 
@@ -171,6 +199,7 @@
       if (!r.ok) { say("pinMsg", (r.body && r.body.error) || "Could not save the PIN.", "err"); if (r.status === 401) { token = ""; showLocked(); } return; }
       $("pinNew").value = ""; $("pinConfirm").value = "";
       say("pinMsg", "PIN saved for " + name + ". The old PIN has stopped working.", "ok");
+      requests = requests.filter(function (q) { return String(q.staff).toLowerCase() !== name.toLowerCase(); }); renderRequests();
       if (L.sendAlert) {
         var at = L.londonISO();
         L.sendAlert({ t: "pin_change", id: "AL" + Date.now().toString(36), staff: name, kind: "owner_reset", at: at, text: L.pinAlertText(name, at) });

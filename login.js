@@ -307,12 +307,27 @@
       names.forEach(function (n) { var b = document.createElement("button"); b.className = "nm"; b.type = "button"; b.textContent = n; b.onclick = function () { who = n; forgotHelp(); }; grid.appendChild(b); });
       inner.appendChild(grid);
       if (note) { var nm = document.createElement("div"); nm.className = "msg"; nm.textContent = note; inner.appendChild(nm); }
+      inner.appendChild(ownerLink());
       var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { pickScreen(); }; inner.appendChild(back);
+    }
+    function ownerLink() {
+      var box = document.createElement("div"); box.style.cssText = "margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3)";
+      var t = document.createElement("p"); t.textContent = "Are you Vijay?"; box.appendChild(t);
+      var o = document.createElement("a"); o.className = "wa"; o.id = "bkOwnerReset"; o.href = BASE + "staff.html"; o.style.background = "#ffe9a8"; o.textContent = "Vijay: reset a staff PIN"; box.appendChild(o);
+      var n = document.createElement("p"); n.style.fontSize = "14px"; n.textContent = "Opens Staff PIN Management. Type the owner PIN, pick the person (you too) and set a new 4-digit PIN."; box.appendChild(n);
+      return box;
     }
     function forgotHelp() {
       pin = "";
       head("Only Vijay can set or reset your PIN.", "Forgot PIN");
       var a = document.createElement("a"); a.className = "wa"; a.href = waPinResetLink(who); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Message Vijay on WhatsApp"; inner.appendChild(a);
+      var rq = document.createElement("button"); rq.type = "button"; rq.className = "lnk"; rq.id = "bkAskPin"; rq.textContent = "Put my name on Vijay's PIN list"; inner.appendChild(rq);
+      var rm = document.createElement("div"); rm.className = "msg"; inner.appendChild(rm);
+      rq.onclick = function () {
+        send({ t: "pin_reset_request", id: "PR" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), staff: who, at: londonISO() });
+        rq.style.display = "none"; rm.className = "msg ok"; rm.textContent = "Done. " + who + " is on Vijay's list in Staff PIN Management.";
+      };
+      inner.appendChild(ownerLink());
       var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { pickScreen(); }; inner.appendChild(back);
       window.__bkKey = null;
     }
