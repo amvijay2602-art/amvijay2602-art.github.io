@@ -26,6 +26,7 @@
   button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 14px;background:#0b3d1e;color:#fff;margin:4px 4px 4px 0;min-height:46px}
   button.sec{background:#e3ece5;color:#0b3d1e}
   button.bad{background:#b3261e}
+  button.link{background:none;border:0;color:#0b3d1e;text-decoration:underline;padding:8px 0;font-weight:600;min-height:0;margin:8px 0 0}
   .row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #e1e8e3;flex-wrap:wrap}
   .row:first-of-type{border-top:0}
   .nm{font-size:20px;font-weight:700}
@@ -40,10 +41,12 @@
 <main>
   <div id="lockCard" class="card">
     <h2>Owner PIN</h2>
-    <div class="note">Type the 4-digit owner PIN to add or remove staff and set their PINs.</div>
+    <div class="note">Type the 4-digit owner PIN to add or remove staff, reset their PINs, and approve PIN reset requests.</div>
     <input id="ownerPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1">
     <button id="unlock" type="button">Open</button>
     <div id="lockMsg" class="msg"></div>
+    <button id="forgotOwner" class="link" type="button">Forgot owner PIN?</button>
+    <div id="forgotOwnerHelp" class="note hidden">The owner PIN can only be reset from the shop computer, using the box command reset-owner. Ask the bot in the Grok Bot chat to do that. This page cannot reset the owner PIN.</div>
   </div>
 
   <div id="adminView" class="hidden">
@@ -54,6 +57,13 @@
       <input id="newOwner2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----" style="margin-top:8px" data-bk-free="1">
       <div class="note">Type it twice.</div>
       <button id="setOwnerFirst" type="button">Save my owner PIN</button>
+    </div>
+
+    <div id="resetCard" class="card">
+      <h2>PIN reset requests</h2>
+      <div class="note">Staff asked for a new PIN. Approve to turn it on after the next refresh (about 30 minutes). Reject to keep their current PIN.</div>
+      <div id="resetList"></div>
+      <div id="resetMsg" class="msg"></div>
     </div>
 
     <div class="card">
@@ -99,7 +109,7 @@
   function randPin() { var a = new Uint32Array(1); crypto.getRandomValues(a); return String(1000 + (a[0] % 9000)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  L.loadStaff().then(function (s) { state = s; if (!s) say("lockMsg", "The staff list isn't on this phone yet. Open the app once from the full link Vijay sent (it ends in #k=...).", "err"); });
+  L.loadStaff().then(function (s) { state = s; if (state && !state.pending_resets) state.pending_resets = []; if (!s) say("lockMsg", "The staff list isn't on this phone yet. Open the app once from the full link Vijay sent (it ends in #k=...).", "err"); });
 
   $("unlock").onclick = function () {
     if (!state) { say("lockMsg", "The staff list is still loading. Try again in a moment.", "err"); return; }
@@ -125,12 +135,32 @@
       var r = document.createElement("div"); r.className = "row";
       r.innerHTML = "<span class='nm'>" + esc(p.name) + "</span>";
       var d = document.createElement("span");
-      var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Set PIN"; b1.onclick = function () { setPin(i); };
+      var b1 = document.createElement("button"); b1.type = "button"; b1.textContent = "Reset PIN"; b1.onclick = function () { setPin(i); };
       var b2 = document.createElement("button"); b2.type = "button"; b2.className = "sec"; b2.textContent = "New random PIN"; b2.onclick = function () { reset(i, randPin(), true); };
       var b3 = document.createElement("button"); b3.type = "button"; b3.className = "bad"; b3.textContent = "Remove"; b3.onclick = function () { remove(i); };
       d.appendChild(b1); d.appendChild(b2); d.appendChild(b3); r.appendChild(d); box.appendChild(r);
     });
     if (!state.staff.length) box.innerHTML = "<div class='note'>No staff yet.</div>";
+    renderRequests();
+  }
+
+  function renderRequests() {
+    var box = $("resetList"); box.innerHTML = "";
+    var list = (state && state.pending_resets) || [];
+    if (!list.length) {
+      box.innerHTML = "<div class='note'>No PIN reset requests.</div>";
+      return;
+    }
+    list.forEach(function (r) {
+      var row = document.createElement("div"); row.className = "row";
+      var when = String(r.at || "").replace("T", " ").slice(0, 16);
+      var left = document.createElement("div");
+      left.innerHTML = "<span class='nm'>" + esc(r.staff || "") + "</span><div class='note'>Requested " + esc(when || "recently") + "</div>";
+      var d = document.createElement("span");
+      var ok = document.createElement("button"); ok.type = "button"; ok.textContent = "Approve"; ok.onclick = function () { decide(r, "approve"); };
+      var no = document.createElement("button"); no.type = "button"; no.className = "bad"; no.textContent = "Reject"; no.onclick = function () { decide(r, "reject"); };
+      d.appendChild(ok); d.appendChild(no); row.appendChild(left); row.appendChild(d); box.appendChild(row);
+    });
   }
 
   // Save = new version number, kept on this phone now and sent to the sheet so the box can publish it to every phone.
@@ -188,6 +218,25 @@
   }
   $("setOwnerFirst").onclick = function () { setOwner($("newOwner1").value, $("newOwner2").value, "listMsg", function () { $("newOwner1").value = $("newOwner2").value = ""; render(); }); };
   $("chOwnerBtn").onclick = function () { setOwner($("chOwner1").value, $("chOwner2").value, "listMsg", function () { $("chOwner1").value = $("chOwner2").value = ""; }); };
+  $("forgotOwner").onclick = function () { $("forgotOwnerHelp").classList.toggle("hidden"); };
+
+  function decide(req, decision) {
+    if (!ownerOk || !state) return;
+    var name = req.staff || "";
+    if (decision === "approve") {
+      if (!confirm("Approve a new PIN for " + name + "? The new PIN will work on every phone after the next refresh (about 30 minutes).")) return;
+    } else {
+      if (!confirm("Reject the PIN reset request from " + name + "? They will keep their current PIN.")) return;
+    }
+    var id = "PD" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    var at = L.londonISO();
+    L.hmac(state.owner.hash, id + "|" + req.id + "|" + name + "|" + decision + "|" + at).then(function (proof) {
+      L.send({ t: "pin_reset_decision", id: id, request_id: req.id, staff: name, decision: decision, at: at, proof: proof });
+      state.pending_resets = (state.pending_resets || []).filter(function (r) { return r.id !== req.id; });
+      render();
+      say("resetMsg", decision === "approve" ? ("Approved for " + name + ". It will work after the next refresh.") : ("Rejected the request from " + name + "."), "ok");
+    });
+  }
 })();
 </script>
 </body>
