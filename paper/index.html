@@ -1542,6 +1542,26 @@
       if (typeof updateConfirmLock === "function") updateConfirmLock();
     }
 
+    function officialTodayLists() {
+      var today = todayLondon();
+      function copiesOf(items, qtyKey) {
+        return (items || []).map(function (it) {
+          var row = it || {};
+          return { qty: Number(row[qtyKey] != null ? row[qtyKey] : (row.qty || row.expected || 0)) || 0 };
+        });
+      }
+      if (isReturns() && returnSheetData && returnSheetData.date === today) {
+        var rt = returnSheetData.return_today || {};
+        var news = (rt.newspapers || []).filter(function (x) { return Number(x.qty) > 0; });
+        var mags = (rt.magazines || []).filter(function (x) { return Number(x.qty) > 0; });
+        return { news: news, mags: mags };
+      }
+      if (!isReturns() && deliverySheet && deliverySheet.date === today) {
+        return { news: deliverySheet.newspapers || [], mags: deliverySheet.magazines || [] };
+      }
+      return { news: todays[mode].NEWSPAPER, mags: todays[mode].MAGAZINE };
+    }
+
     function renderTodayList() {
       const list = todayItems();
       todayItemList.innerHTML = "";
@@ -1553,9 +1573,10 @@
         kindNewsN.textContent = "";
         kindMagsN.textContent = "";
       } else {
-        const tn = todays[mode].NEWSPAPER;
-        const tm = todays[mode].MAGAZINE;
-        const word = isReturns() ? "returned" : "in";
+        const official = officialTodayLists();
+        const tn = official.news;
+        const tm = official.mags;
+        const word = isReturns() ? "to return" : "in";
         todaySplit.textContent = "Today " + word + ": Newspapers " + tn.length + " (" + copies(tn) + " copies)  ·  Magazines " + tm.length + " (" + copies(tm) + " copies)";
         kindNewsN.textContent = "Today: " + tn.length;
         kindMagsN.textContent = "Today: " + tm.length;
@@ -3057,6 +3078,24 @@
       var card = document.getElementById("returnSheetCard");
       if (!card || !returnSheetData) return;
       var data = returnSheetData;
+      var tillNoteEl = document.getElementById("returnTillNote");
+      if (!tillNoteEl) {
+        tillNoteEl = document.createElement("p");
+        tillNoteEl.id = "returnTillNote";
+        tillNoteEl.className = "rs-meta";
+        var packBody = document.getElementById("jobPackBody") || card;
+        if (packBody && packBody.firstChild) packBody.insertBefore(tillNoteEl, packBody.firstChild);
+        else card.insertBefore(tillNoteEl, card.firstChild);
+      }
+      if (data.till_ok === false && data.till_note) {
+        tillNoteEl.hidden = false;
+        tillNoteEl.textContent = data.till_note;
+        tillNoteEl.style.color = "#9b1c1c";
+        tillNoteEl.style.fontWeight = "800";
+      } else {
+        tillNoteEl.hidden = true;
+        tillNoteEl.textContent = "";
+      }
       var localMap = localReturnScanMap();
       var rt = data.return_today || {};
       var news = (rt.newspapers || []).map(function (it) { return mergeSheetItem(it, localMap); });
@@ -4105,8 +4144,18 @@
         if (!res.ok) throw new Error("delivery");
         return res.json();
       }).then(function (data) {
-        deliverySheet = data || null;
+        if (data && data.date && data.date !== todayLondon()) {
+          deliverySheet = null;
+          var emptyEl = document.getElementById("deliverySheetEmpty");
+          if (emptyEl) {
+            emptyEl.textContent = "Today's delivery list is not ready yet. Press Sync.";
+            emptyEl.classList.remove("hidden");
+          }
+        } else {
+          deliverySheet = data || null;
+        }
         renderDeliverySheet();
+        if (typeof renderTodayList === "function") renderTodayList();
       }).catch(function () {
         if (!deliverySheet) {
           var emptyEl = document.getElementById("deliverySheetEmpty");
@@ -4228,6 +4277,10 @@
         setPaperSyncMeta(label + ". " + (paperSyncInfo.note || "Sync did not finish."), "is-error");
         return;
       }
+      if (paperSyncInfo.till_ok === false && paperSyncInfo.note) {
+        setPaperSyncMeta(label + ". " + paperSyncInfo.note, "is-wait");
+        return;
+      }
       setPaperSyncMeta(label, "is-ok");
     }
 
@@ -4318,8 +4371,15 @@
         if (!res.ok) throw new Error("returns");
         return res.json();
       }).then(function (data) {
-        returnSheetData = data || null;
+        if (data && data.date && data.date !== todayLondon()) {
+          returnSheetData = null;
+          var inst = document.getElementById("returnSheetInstruct");
+          if (inst) inst.textContent = "Today's return list is not ready yet. Press Sync.";
+        } else {
+          returnSheetData = data || null;
+        }
         renderReturnSheet();
+        if (typeof renderTodayList === "function") renderTodayList();
       }).catch(function () {
         if (!returnSheetData) {
           var inst = document.getElementById("returnSheetInstruct");
