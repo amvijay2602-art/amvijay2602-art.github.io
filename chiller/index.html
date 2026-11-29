@@ -1994,6 +1994,7 @@
     const shelfInput = document.getElementById("dcShelfQty");
     let dcStockMap = null;
     let dcStockTaken = "";
+    let dcTillOffline = false;
     const dcTillStockEl = document.getElementById("dcTillStock");
     const dcTillWhenEl = document.getElementById("dcTillWhen");
 
@@ -2015,6 +2016,10 @@
     }
 
     function dcTillQty(raw, fallback) {
+      if (window.BirkhillJobSync && BirkhillJobSync.stock && typeof BirkhillJobSync.qty === "function") {
+        const live = BirkhillJobSync.qty(raw);
+        if (live !== null && live !== undefined) return live;
+      }
       const code = String(raw || "").replace(/\D/g, "");
       if (dcStockMap && code) {
         if (Object.prototype.hasOwnProperty.call(dcStockMap, code)) return dcStockMap[code];
@@ -2043,8 +2048,13 @@
       dcTillStockEl.textContent = "Till stock: " + (q === null ? "-" : String(q));
       dcTillStockEl.className = "till-stock" + (q !== null && q < 0 ? " negative" : "");
       if (dcTillWhenEl) {
-        dcTillWhenEl.textContent = dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)") :
-          (dcStockMap === null ? "Till stock snapshot could not be loaded." : "");
+        var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
+          ? BirkhillJobSync.lineWhen()
+          : (dcTillOffline && dcStockTaken ? ("Till offline, stock from " + dcStockTaken)
+            : (dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)")
+              : (dcStockMap === null ? "Till stock snapshot could not be loaded." : "")));
+        dcTillWhenEl.textContent = whenTxt;
+        dcTillWhenEl.className = "till-when" + (/Till offline/.test(whenTxt) ? " is-offline" : "");
       }
       const expEl = document.getElementById("dcExpected");
       if (expEl) {
@@ -2063,7 +2073,11 @@
     function tillHtml(barcode, fallback) {
       const q = dcTillQty(barcode, fallback);
       const cls = "till-stock" + (q !== null && q < 0 ? " negative" : "");
-      const when = dcStockTaken ? ('<div class="till-when">As at ' + String(dcStockTaken).replace(/[&<>]/g, function (ch) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch]; }) + " (Europe/London)</div>") : "";
+      var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
+        ? BirkhillJobSync.lineWhen()
+        : (dcTillOffline && dcStockTaken ? ("Till offline, stock from " + dcStockTaken)
+          : (dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)") : ""));
+      const when = whenTxt ? ('<div class="till-when' + (/Till offline/.test(whenTxt) ? " is-offline" : "") + '">' + String(whenTxt).replace(/[&<>]/g, function (ch) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch]; }) + "</div>") : "";
       return '<div class="till-box"><div class="' + cls + '">Till stock: ' + (q === null ? "-" : String(q)) + "</div>" + when + "</div>";
     }
 
@@ -2099,18 +2113,49 @@
       return postPayload({ name: name, photo: "", lines: [{ date: useBy || new Date().toISOString().slice(0, 10), qty: String(counted) }] });
     }
 
-    fetch("../count/stockcount.json").then(function (res) {
-      if (!res.ok) throw new Error("stockcount");
-      return res.json();
-    }).then(function (data) {
-      dcStockMap = indexStockcount(data);
-      dcStockTaken = (data && (data.taken_display || data.taken_at)) ? (data.taken_display || data.taken_at) : "";
+    function applyChillerTillStock(stock, taken, offline) {
+      if (stock) dcStockMap = stock;
+      if (taken) dcStockTaken = taken;
+      dcTillOffline = !!offline;
       if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
       if (typeof p20Render === "function") p20Render();
-    }).catch(function () {
-      dcStockMap = null;
-      dcStockTaken = "";
-      if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
+    }
+    function refreshDateFifo() {
+      return fetch("date_fifo.json?t=" + Date.now()).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
+        if (d && d.by_barcode) window.DATE_FIFO = d.by_barcode;
+        if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
+        if (typeof p20Render === "function") p20Render();
+      }).catch(function () {});
+    }
+    function preloadTillStock() {
+      return fetch("../till_stock.json?t=" + Date.now()).then(function (res) {
+        if (!res.ok) throw new Error("till_stock");
+        return res.json();
+      }).then(function (data) {
+        if (data && data.stock) {
+          applyChillerTillStock(data.stock, data.taken_display || data.last_ok_display || "", !data.till_ok || !!data.till_offline);
+        }
+      }).catch(function () {
+        return fetch("../count/stockcount.json").then(function (res) {
+          if (!res.ok) throw new Error("stockcount");
+          return res.json();
+        }).then(function (data) {
+          dcStockMap = indexStockcount(data);
+          dcStockTaken = (data && (data.taken_display || data.taken_at)) ? (data.taken_display || data.taken_at) : "";
+          dcTillOffline = true;
+          if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
+          if (typeof p20Render === "function") p20Render();
+        });
+      }).catch(function () {
+        if (dcStockMap === null) dcStockMap = null;
+        if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
+      });
+    }
+    preloadTillStock();
+    document.addEventListener("birkhill-job-sync", function (ev) {
+      var d = ev.detail || {};
+      applyChillerTillStock(d.stock, d.takenDisplay, d.offline);
+      refreshDateFifo();
     });
 
     const dc = window.BirkhillDateCount ? BirkhillDateCount.create({
@@ -4426,6 +4471,7 @@
 
   </script>
   <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
   <script src="../add-to-home.js"></script>
 </body>
 </html>

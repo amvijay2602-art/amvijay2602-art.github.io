@@ -4307,6 +4307,7 @@
       });
     }
 
+    window.requestPaperSync = requestPaperSync;
     (function hookPaperSync() {
       var btn = document.getElementById("paperSyncBtn");
       if (btn) btn.addEventListener("click", function () { requestPaperSync(); });
@@ -4397,6 +4398,7 @@
     }, 60000);
   </script>
   <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
   <script src="../add-to-home.js"></script>
 </body>
 </html>

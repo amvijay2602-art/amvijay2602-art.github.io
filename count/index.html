@@ -261,6 +261,33 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
   var K = { staff: "birkhill-staff-name", staffList: "birkhill-staff-list", sess: "birkhill-count-session-v2", queue: "birkhill-count-queue", hist: "birkhill-count-history", soon: "birkhill-count-soon-days", done: "birkhill-count-finished", bloc: "birkhill-count-basket-local", reps: "birkhill-count-reports" };
   var $ = function (id) { return document.getElementById(id); };
   var DATA = null, SYNC = { open: [], finished: [] }, S = null, view = "home", step = 1, busy = false, cur = null, BC = {};
+
+  function applyTillStockToData(detail) {
+    if (!DATA || !detail) return;
+    var stock = detail.stock;
+    if (stock && window.BirkhillJobSync && typeof BirkhillJobSync.qty === "function") {
+      (DATA.departments || []).forEach(function (dept) {
+        (dept.items || []).forEach(function (it) {
+          var q = null;
+          (it.b || []).forEach(function (b) {
+            var v = BirkhillJobSync.qty(b);
+            if (v !== null && v !== undefined) q = v;
+          });
+          if (q !== null) it.q = q;
+        });
+      });
+    }
+    if (detail.takenDisplay) DATA.taken_display = detail.takenDisplay;
+    if (detail.takenAt) DATA.taken_at_iso = detail.takenAt;
+    DATA.till_offline = !!detail.offline;
+    var snap = document.getElementById("snapInfo");
+    if (snap && DATA.taken_display) {
+      snap.textContent = (DATA.till_offline ? ("Till offline, stock from " + DATA.taken_display + ".") : ("Till stock as of " + DATA.taken_display + "."))
+        + " " + DATA.departments.filter(function (d) { return activeItems(d).length; }).length + " departments.";
+    }
+  }
+  document.addEventListener("birkhill-job-sync", function (ev) { applyTillStockToData(ev.detail || {}); });
+
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function jget(k, d) { try { var x = JSON.parse(ls(k) || "null"); return x == null ? d : x; } catch (e) { return d; } }
   function jset(k, v) { ls(k, JSON.stringify(v)); }
@@ -580,7 +607,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
     $("staffChips").innerHTML = staffList().map(function (n) { return "<button class='chip" + (n === cs ? " on" : "") + "' data-n='" + esc(n) + "'>" + esc(n) + "</button>"; }).join("");
     each($("staffChips").querySelectorAll(".chip"), function (b) { b.onclick = function () { ls(K.staff, b.getAttribute("data-n")); renderHome(); }; });
     $("staffNow").textContent = cs ? "Counting as " + cs + "." : "Tap your name. A name is needed to count.";
-    $("snapInfo").textContent = "Till stock as of " + DATA.taken_display + ". " + DATA.departments.filter(function (d) { return activeItems(d).length; }).length + " departments.";
+    $("snapInfo").textContent = (DATA.till_offline ? ("Till offline, stock from " + DATA.taken_display + ".") : ("Till stock as of " + DATA.taken_display + ".")) + " " + DATA.departments.filter(function (d) { return activeItems(d).length; }).length + " departments.";
     var box = "";
     if (S && !S.finished) box += "<div class='card' style='border:2px solid var(--o)'><h2>Resume " + esc(S.name) + " (" + counted(S) + " of " + S.items.length + ")</h2><div class='muted'>Last saved " + esc(S.lastText || "") + " by " + esc(S.staff) + " on this phone.</div><button class='btn o' id='resumeBtn'>Resume</button></div>";
     (SYNC.open || []).forEach(function (o, i) {
@@ -615,7 +642,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
     var o = openSync(d.key);
     if (o) { takeoverSync(o); return; }
     if (S && !S.finished && S.key === d.key) { go("count"); return; }
-    pop("<h2>&#128226; Count this department now</h2><div class='big'>" + esc(d.name) + "</div><div class='muted'>" + activeItems(d).length + " products in name order, including ones the till shows at 0. Till stock as of " + esc(DATA.taken_display) + ".</div><div style='margin-top:6px'>Counting as <b>" + esc(staff()) + "</b></div><button class='btn o' id='goD'>Start counting</button><button class='btn sec' id='noD'>Back</button>");
+    pop("<h2>&#128226; Count this department now</h2><div class='big'>" + esc(d.name) + "</div><div class='muted'>" + activeItems(d).length + " products in name order, including ones the till shows at 0. " + (DATA.till_offline ? ("Till offline, stock from " + esc(DATA.taken_display) + ".") : ("Till stock as of " + esc(DATA.taken_display) + ".")) + "</div><div style='margin-top:6px'>Counting as <b>" + esc(staff()) + "</b></div><button class='btn o' id='goD'>Start counting</button><button class='btn sec' id='noD'>Back</button>");
     $("goD").onclick = function () { closePop(); begin(d); }; $("noD").onclick = closePop;
   }
 
@@ -1178,6 +1205,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
   try { if (window.BirkhillDateCount && BirkhillDateCount.history) { var jhb = BirkhillDateCount.history.button("repHist", { id: "jobHistoryBtn" }); if (jhb) jhb.style.width = "100%"; } } catch (e) {}
 </script>
   <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
   <script src="../add-to-home.js"></script>
 </body>
 </html>

@@ -1782,6 +1782,7 @@
       setStockinSyncMeta("Could not send the Sync request. Check your connection and try again.", "is-error");
     }
   }
+  window.requestStockinSync = requestStockinSync;
   (function hookStockinSync() {
     var btn = $("stockinSyncBtn");
     if (btn) btn.addEventListener("click", function () { requestStockinSync(); });
@@ -1830,6 +1831,7 @@
 <script src="../datestore.js?v=20261123"></script>
 <script src="../edenedn.js?v=20261123"></script>
   <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
   <script src="../add-to-home.js"></script>
 </body>
 </html>
