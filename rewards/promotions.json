@@ -1,6 +1,6 @@
 {
- "updated": "28 November 2026, 9:35pm",
- "updated_iso": "2026-11-28T21:35:18+00:00",
+ "updated": "30 November 2026, 3:56pm",
+ "updated_iso": "2026-11-30T15:56:08+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -401,7 +401,7 @@
      "barcode": "5055028388253",
      "price": "1.49",
      "size": "3'S",
-     "picture": "",
+     "picture": "img/5055028388253.jpg",
      "photo": "pimg/5055028388253.jpg"
     },
     {
@@ -529,7 +529,7 @@
      "barcode": "8720181529542",
      "price": "1.50",
      "size": "750ML",
-     "picture": "",
+     "picture": "img/8720181529542.jpg",
      "photo": "pimg/8720181529542.jpg"
     },
     {
@@ -537,7 +537,7 @@
      "barcode": "8720181529573",
      "price": "1.50",
      "size": "750ML",
-     "picture": "",
+     "picture": "img/8720181529573.jpg",
      "photo": "pimg/8720181529573.jpg"
     },
     {
@@ -545,7 +545,7 @@
      "barcode": "8720181529528",
      "price": "1.50",
      "size": "750ML",
-     "picture": "",
+     "picture": "img/8720181529528.jpg",
      "photo": "pimg/8720181529528.jpg"
     },
     {
@@ -845,7 +845,7 @@
      "barcode": "1230000131681",
      "price": "2.50",
      "size": "113G",
-     "picture": "",
+     "picture": "img/1230000131681.jpg",
      "photo": "pimg/1230000131681.jpg"
     },
     {
@@ -3984,7 +3984,7 @@
      "barcode": "5010034013704",
      "price": "1.99",
      "size": "220G",
-     "picture": "",
+     "picture": "img/5010034013704.jpg",
      "photo": "pimg/5010034013704.jpg"
     },
     {
@@ -5376,7 +5376,7 @@
      "barcode": "5010038594063",
      "price": "5.25",
      "size": "440ML",
-     "picture": "",
+     "picture": "img/5010038594063.jpg",
      "photo": "pimg/5010038594063.jpg"
     }
    ],
@@ -6538,7 +6538,7 @@
      "barcode": "4008429043291",
      "price": "2.15",
      "size": "60G",
-     "picture": "",
+     "picture": "img/4008429043291.jpg",
      "photo": "pimg/4008429043291.jpg"
     },
     {
@@ -8862,7 +8862,7 @@
      "barcode": "5000101518652",
      "price": "1.50",
      "size": "235ML",
-     "picture": "",
+     "picture": "img/5000101518652.jpg",
      "photo": "pimg/5000101518652.jpg"
     }
    ],
@@ -9195,7 +9195,7 @@
      "barcode": "5000168011349",
      "price": "1.25",
      "size": "90G",
-     "picture": "",
+     "picture": "img/5000168011349.jpg",
      "photo": "pimg/5000168011349.jpg"
     },
     {
@@ -10719,7 +10719,7 @@
      "barcode": "5059630008103",
      "price": "5.89",
      "size": "2.5L",
-     "picture": "",
+     "picture": "img/5059630008103.jpg",
      "photo": "pimg/5059630008103.jpg"
     }
    ],
@@ -12079,7 +12079,7 @@
      "barcode": "8445293045345",
      "price": "3.99",
      "size": "75g",
-     "picture": "",
+     "picture": "img/8445293045345.jpg",
      "photo": "pimg/8445293045345.jpg"
     },
     {
@@ -12559,7 +12559,7 @@
      "barcode": "4062139033485",
      "price": "4.60",
      "size": "330ML",
-     "picture": "",
+     "picture": "img/4062139033485.jpg",
      "photo": "pimg/4062139033485.jpg"
     },
     {
@@ -12567,7 +12567,7 @@
      "barcode": "4062139033423",
      "price": "3.00",
      "size": "330ML",
-     "picture": "",
+     "picture": "img/4062139033423.jpg",
      "photo": "pimg/4062139033423.jpg"
     },
     {
@@ -12575,7 +12575,7 @@
      "barcode": "4062139033454",
      "price": "4.35",
      "size": "330ML",
-     "picture": "",
+     "picture": "img/4062139033454.jpg",
      "photo": "pimg/4062139033454.jpg"
     },
     {
@@ -12701,7 +12701,7 @@
      "barcode": "5053990194896",
      "price": "2.99",
      "size": "165G",
-     "picture": "",
+     "picture": "img/5053990194896.jpg",
      "photo": "pimg/5053990194896.jpg"
     },
     {
@@ -13532,7 +13532,7 @@
      "barcode": "5000382134107",
      "price": "1.39",
      "size": "500ML",
-     "picture": "",
+     "picture": "img/5000382134107.jpg",
      "photo": "pimg/5000382134107.jpg"
     },
     {
@@ -15692,7 +15692,7 @@
      "barcode": "3057640407093",
      "price": "1.49",
      "size": "75CL",
-     "picture": "",
+     "picture": "img/3057640407093.jpg",
      "photo": "pimg/3057640407093.jpg"
     },
     {
@@ -15708,7 +15708,7 @@
      "barcode": "3057640535208",
      "price": "1.99",
      "size": "75CL",
-     "picture": "",
+     "picture": "img/3057640535208.jpg",
      "photo": "pimg/3057640535208.jpg"
     },
     {
@@ -18036,7 +18036,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5014201655414.jpg",
-   "note": "",
+   "note": "Loyal customers only on the till",
    "pack": "500ML",
    "barcode": "5014201655414",
    "barcodes": [
@@ -19040,7 +19040,7 @@
      "barcode": "4062139032952",
      "price": "1.45",
      "size": "500ML",
-     "picture": "",
+     "picture": "img/4062139032952.jpg",
      "photo": "pimg/4062139032952.jpg"
     },
     {
@@ -19934,13 +19934,25 @@
   "5010035069373",
   "5010038485897",
   "5010791822045",
+  "5011069123017",
   "5017764004040",
+  "5020379035040",
+  "5020379110068",
+  "5020379122948",
+  "5020379128063",
+  "5020379143103",
+  "5020379159654",
   "5020379166294",
   "5020379171458",
   "5020379178624",
+  "5034207024007",
+  "5034784700813",
   "5050933069402",
+  "505104203",
   "5056179732902",
+  "5059320000424",
   "5060198969133",
+  "5060360503301",
   "5900852925061",
   "5900852925276",
   "634563000049",
