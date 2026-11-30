@@ -2,7 +2,41 @@
    Expected vs received per line, missing/damaged/incorrect flags, expiry dates with batches, Confirm Item,
    Confirm Full Delivery, delivery report. App stock records change only after Confirm Full Delivery.
    Nothing is posted to GloPOSNet: the till Stock In stays a DRAFT until Vijay authorises it. */
+/* Shared confirm rules for Eden EDN item checks. Also exported for Node tests. */
+var EdnConfirm = (function () {
+  function datedBatches(s) {
+    return (s.batches || []).filter(function (b) { return b && b.d; });
+  }
+  function datesTxt(s, kindTxt, ukDate) {
+    if (+s.rcv === 0) return "nothing received, no date";
+    if (s.dtype === "none") return "no date printed";
+    var dated = datedBatches(s);
+    if (!dated.length) return "date not checked";
+    return dated.map(function (b) { return kindTxt(s.dtype) + " " + ukDate(b.d) + " x" + b.q; }).join("; ");
+  }
+  function validate(s) {
+    if (s.flag === "damaged" && !(s.dmg > 0)) return { ok: false, err: "Type how many are damaged." };
+    if (s.flag !== "ok" && !String(s.note || "").trim() && s.flag !== "missing") return { ok: false, err: "Add a short note about the problem." };
+    if (+s.rcv > 0 && s.dtype !== "none") {
+      var dated = datedBatches(s);
+      if (dated.length) {
+        if ((s.batches || []).some(function (x) { return !x.d || !(+x.q > 0); })) {
+          return { ok: false, err: "Every batch needs a date and a quantity. Remove empty batches." };
+        }
+        var sum = dated.reduce(function (a, x) { return a + (+x.q || 0); }, 0);
+        if (sum !== +s.rcv) return { ok: false, err: "Batch quantities add up to " + sum + " but received is " + s.rcv + "." };
+        return { ok: true, expiry_checked: true, batches: dated.slice() };
+      }
+      return { ok: true, expiry_checked: false, batches: [] };
+    }
+    return { ok: true, expiry_checked: true, batches: [] };
+  }
+  return { datedBatches: datedBatches, datesTxt: datesTxt, validate: validate };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = EdnConfirm;
+
 (function () {
+  if (typeof window === "undefined") return;
   var D = window.BirkhillDates, V = window.__siViews, API = window.__siApi; if (!D || !V || !API) return;
   var esc = D.esc, $ = function (id) { return document.getElementById(id); };
   var AK = "birkhill-edn-active-v1", HK = "birkhill-edn-history-v1", E = null, docId = null;
@@ -64,11 +98,11 @@
       (s.flag === "damaged" ? "<label>How many damaged</label><input type='number' inputmode='numeric' min='0' class='dq' value='" + (s.dmg || "") + "'>" : "") +
       (s.flag !== "ok" ? "<label>Note</label><input class='nt' value='" + esc(s.note || "") + "' placeholder='What is wrong'>" : "") +
       "<label>Expiry check</label><select class='dt'><option value='useby'" + (s.dtype === "useby" ? " selected" : "") + ">Use-by / expiry date</option><option value='bb'" + (s.dtype === "bb" ? " selected" : "") + ">Best-before date</option><option value='none'" + (s.dtype === "none" ? " selected" : "") + ">No date printed / not applicable</option></select>";
-    if (s.dtype !== "none" && +s.rcv > 0) h += "<div class='muted'>One line per date. Add a line for each batch.</div>" + s.batches.map(function (b, j) { return "<div class='bt' data-b='" + j + "'><input type='date' class='bd' value='" + esc(b.d) + "' aria-label='Batch date'><input type='number' inputmode='numeric' min='0' class='bq' value='" + (b.q === "" ? "" : b.q) + "' aria-label='Batch qty'><button type='button' class='bx' aria-label='Remove batch'>&times;</button></div>"; }).join("") + "<button type='button' class='bigbtn sec ab'>+ Add another batch date</button>";
+    if (s.dtype !== "none" && +s.rcv > 0) h += "<div class='muted'>Date optional. Add it if you have time.</div>" + s.batches.map(function (b, j) { return "<div class='bt' data-b='" + j + "'><input type='date' class='bd' value='" + esc(b.d) + "' aria-label='Batch date'><input type='number' inputmode='numeric' min='0' class='bq' value='" + (b.q === "" ? "" : b.q) + "' aria-label='Batch qty'><button type='button' class='bx' aria-label='Remove batch'>&times;</button></div>"; }).join("") + "<button type='button' class='bigbtn sec ab'>+ Add another batch date</button>";
     return h + "<button type='button' class='bigbtn ci'>Confirm Item</button><div class='lm'></div></div>";
   }
   function flagTxt(s) { return s.flag === "missing" ? "missing" : s.flag === "damaged" ? (s.dmg || 0) + " damaged" : s.flag === "incorrect" ? "wrong product" : "OK"; }
-  function datesTxt(s) { return +s.rcv === 0 ? "nothing received, no date" : s.dtype === "none" ? "no date printed" : s.batches.filter(function (b) { return b.d; }).map(function (b) { return D.kindTxt(s.dtype) + " " + D.ukDate(b.d) + " x" + b.q; }).join("; "); }
+  function datesTxt(s) { return EdnConfirm.datesTxt(s, D.kindTxt, D.ukDate); }
   function readLine(el, s) {
     var rq = el.querySelector(".rq"); if (rq) s.rcv = Math.max(0, +rq.value || 0);
     var dq = el.querySelector(".dq"); if (dq) s.dmg = Math.max(0, +dq.value || 0);
@@ -93,15 +127,9 @@
     q(".ab", function (b) { b.onclick = function () { var s = get(); s.batches.push({ d: "", q: "", k: s.dtype }); save(l.k, s); redraw(l); }; });
     q(".ci", function (b) { b.onclick = function () {
       var s = get(), m = el.querySelector(".lm"), err = function (t) { m.innerHTML = "<div class='msg err'>" + esc(t) + "</div>"; };
-      if (s.flag === "damaged" && !(s.dmg > 0)) return err("Type how many are damaged.");
-      if (s.flag !== "ok" && !String(s.note || "").trim() && s.flag !== "missing") return err("Add a short note about the problem.");
-      if (+s.rcv > 0 && s.dtype !== "none") {
-        var good = s.batches.filter(function (x) { return x.d; });
-        if (!good.length) return err("Pick the date on the calendar for each batch, or choose No date printed.");
-        if (s.batches.some(function (x) { return !x.d || !(+x.q > 0); })) return err("Every batch needs a date and a quantity. Remove empty batches.");
-        var sum = good.reduce(function (a, x) { return a + (+x.q || 0); }, 0);
-        if (sum !== +s.rcv) return err("Batch quantities add up to " + sum + " but received is " + s.rcv + ".");
-      }
+      var v = EdnConfirm.validate(s);
+      if (!v.ok) return err(v.err);
+      s.expiry_checked = v.expiry_checked;
       s.confirmed = true; s.at = D.nowAt(); s.staff = API.staff() || D.staff(); save(l.k, s); redraw(l);
     }; });
   }
@@ -114,10 +142,11 @@
     var w = D.warn(), rep = { id: D.uid("ED"), doc: d.id, ref: d.ref, date: d.date, at: D.nowAt(), staff: staff, lines: [] };
     d.lines.forEach(function (l) {
       var s = st(l.k), diff = s.rcv - l.exp, linked = !!(l.pid && l.bc);
-      var batches = s.rcv > 0 && s.dtype !== "none" ? s.batches.map(function (b) { return { d: b.d, q: +b.q, k: s.dtype }; }) : [];
-      var short = batches.filter(function (b) { return D.days(b.d, D.today()) <= w.short; });
+      var v = EdnConfirm.validate(s);
+      var batches = (v.batches || []).map(function (b) { return { d: b.d, q: +b.q, k: s.dtype }; });
+      var short = batches.filter(function (b) { return b.d && D.days(b.d, D.today()) <= w.short; });
       D.addCheck({ src: "edn", ref: d.id, session: rep.id, staff: staff, pid: linked ? l.pid : null, bc: l.bc || "", name: l.till_name || l.desc, dept: l.dept, sub: l.sub,
-        recorded: l.stock, recorded_at: E.stock_taken_at, qty: s.rcv, expected: l.exp, flag: s.flag, dmg: s.dmg || 0, note: s.note || "", dtype: s.rcv > 0 ? s.dtype : "zero", batches: batches, linked: linked });
+        recorded: l.stock, recorded_at: E.stock_taken_at, qty: s.rcv, expected: l.exp, flag: s.flag, dmg: s.dmg || 0, note: s.note || "", dtype: s.rcv > 0 ? s.dtype : "zero", batches: batches, expiry_checked: v.expiry_checked, linked: linked });
       if (linked) D.touchProduct(l.pid, l.bc, l.till_name || l.desc, { app_stock: { qty: (l.stock || 0) + s.rcv, at: rep.at, src: d.ref, till_recorded: l.stock, received: s.rcv, note: "App record only. Not on the till until the Stock In draft is posted by Vijay." } });
       rep.lines.push({ desc: l.desc, bc: l.bc, exp: l.exp, rcv: s.rcv, diff: diff, flag: s.flag, dmg: s.dmg || 0, note: s.note || "", dates: datesTxt(s), short: short.map(function (b) { return D.ukDate(b.d); }).join(", "), linked: linked });
     });

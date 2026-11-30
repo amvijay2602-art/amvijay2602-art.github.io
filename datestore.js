@@ -98,6 +98,7 @@
     var t = today(), out = { expired: [], overdue: [], short: [], checked: 0 };
     Object.keys(latest).forEach(function (k) {
       var r = latest[k]; out.checked++;
+      if (r.expiry_checked === false) return;
       if (!r.qty || r.dtype === "none" || r.dtype === "zero" || r.dtype === "long" || r.dtype === "ok") return;
       (r.batches || []).forEach(function (b) {
         if (!b.d || !(Number(b.q) > 0)) return;
