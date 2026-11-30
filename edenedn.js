@@ -16,7 +16,7 @@ var EdnConfirm = (function () {
   }
   function validate(s) {
     if (s.flag === "damaged" && !(s.dmg > 0)) return { ok: false, err: "Type how many are damaged." };
-    if (s.flag !== "ok" && !String(s.note || "").trim() && s.flag !== "missing") return { ok: false, err: "Add a short note about the problem." };
+    // A chosen Problem status is enough. Notes are optional. Blank dates stay expiry_checked false.
     if (+s.rcv > 0 && s.dtype !== "none") {
       var dated = datedBatches(s);
       if (dated.length) {
@@ -43,7 +43,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = EdnConfirm
   var FLAGS = [["ok", "OK"], ["missing", "Missing"], ["damaged", "Damaged"], ["incorrect", "Wrong product"]];
   function css() {
     if ($("ednCss")) return; var s = document.createElement("style"); s.id = "ednCss";
-    s.textContent = ".edn{font-size:18px;line-height:1.35}.edn .ln{background:#fff;border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 1px 4px rgba(24,52,42,.1);border-left:6px solid #d5e3da}" +
+    s.textContent = ".edn{font-size:18px;line-height:1.35}.edn .ln{background:#fff;border-radius:16px;padding:12px;margin:0 0 12px;box-shadow:0 1px 4px rgba(24,52,42,.1);border-left:6px solid #d5e3da;scroll-margin-top:12px;scroll-margin-bottom:calc(170px + env(safe-area-inset-bottom))}.edn .ln.jump{outline:3px solid #E86B2A;box-shadow:0 0 0 6px rgba(232,107,42,.25)}.edn .ednJump{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}" +
       ".edn .ln.done{border-left-color:#17643F;background:#f3faf5}.edn .ln.bad{border-left-color:#b71c1c}.edn .pimg{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#f0f4f1;flex:0 0 84px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5b6f64}" +
       ".edn .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin-top:8px}.edn .g3 div{background:#f4f7f4;border-radius:10px;padding:6px}.edn .g3 b{display:block;font-size:1.4rem}" +
       ".edn input,.edn select{width:100%;box-sizing:border-box;font-size:18px !important;min-height:52px;border-radius:12px;border:1px solid #b9cbbf;padding:8px}.edn label{display:block;font-weight:800;margin:10px 0 4px}" +
@@ -68,7 +68,23 @@ if (typeof module !== "undefined" && module.exports) module.exports = EdnConfirm
       docId = arg || docId || E.deliveries[0].id; draw();
     }).catch(function () { $("view").innerHTML = "<div class='msg err'>Data locked or not loaded. Open this app once from the full link Vijay sent (it ends in #k=...).</div>"; });
   };
+  function promoteReadyLines() {
+    var d = delivery();
+    d.lines.forEach(function (l) {
+      var s = st(l.k);
+      if (!s || s.confirmed) return;
+      if (s.flag === "ok") return;
+      var v = EdnConfirm.validate(s);
+      if (!v.ok) return;
+      s.expiry_checked = v.expiry_checked;
+      s.confirmed = true;
+      s.at = s.at || D.nowAt();
+      s.staff = s.staff || API.staff() || D.staff();
+      save(l.k, s);
+    });
+  }
   function draw() {
+    promoteReadyLines();
     var d = delivery(), done = d.lines.filter(function (l) { return (st(l.k) || {}).confirmed; }).length;
     var h = "<div class='edn'><div class='card'><div class='row' style='align-items:center'><h2 style='margin:0'>Eden Farm delivery check</h2><div style='flex:0 0 auto'><button class='btn small sec' id='ednBack'>Eden Farm</button></div></div>" +
       (E.deliveries.length > 1 ? "<label>Delivery</label><select id='ednPick'>" + E.deliveries.map(function (x) { return "<option value='" + esc(x.id) + "'" + (x.id === docId ? " selected" : "") + ">" + esc(x.ref + " (" + D.ukDate(x.date) + ")") + "</option>"; }).join("") + "</select>" : "") +
@@ -96,10 +112,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = EdnConfirm
     h += "<label>Received (good) qty</label><div class='qty'><button type='button' data-m='1' aria-label='One less'>&minus;</button><input type='number' inputmode='numeric' min='0' class='rq' value='" + s.rcv + "' aria-label='Received qty'><button type='button' data-p='1' aria-label='One more'>+</button></div>" +
       "<label>Problem</label><div class='fl'>" + FLAGS.map(function (f) { return "<button type='button' data-f='" + f[0] + "' class='" + (s.flag === f[0] ? "on" + (f[0] !== "ok" ? " b" : "") : "") + "'>" + f[1] + "</button>"; }).join("") + "</div>" +
       (s.flag === "damaged" ? "<label>How many damaged</label><input type='number' inputmode='numeric' min='0' class='dq' value='" + (s.dmg || "") + "'>" : "") +
-      (s.flag !== "ok" ? "<label>Note</label><input class='nt' value='" + esc(s.note || "") + "' placeholder='What is wrong'>" : "") +
-      "<label>Expiry check</label><select class='dt'><option value='useby'" + (s.dtype === "useby" ? " selected" : "") + ">Use-by / expiry date</option><option value='bb'" + (s.dtype === "bb" ? " selected" : "") + ">Best-before date</option><option value='none'" + (s.dtype === "none" ? " selected" : "") + ">No date printed / not applicable</option></select>";
+      (s.flag !== "ok" ? "<label>Note (optional)</label><input class='nt' value='" + esc(s.note || "") + "' placeholder='Optional: what is wrong'>" : "");
+    h += "<button type='button' class='bigbtn ci'>Confirm Item</button><div class='lm'>" + lineHint(s, !!st(l.k)) + "</div>";
+    h += "<label>Expiry check</label><select class='dt'><option value='useby'" + (s.dtype === "useby" ? " selected" : "") + ">Use-by / expiry date</option><option value='bb'" + (s.dtype === "bb" ? " selected" : "") + ">Best-before date</option><option value='none'" + (s.dtype === "none" ? " selected" : "") + ">No date printed / not applicable</option></select>";
     if (s.dtype !== "none" && +s.rcv > 0) h += "<div class='muted'>Date optional. Add it if you have time.</div>" + s.batches.map(function (b, j) { return "<div class='bt' data-b='" + j + "'><input type='date' class='bd' value='" + esc(b.d) + "' aria-label='Batch date'><input type='number' inputmode='numeric' min='0' class='bq' value='" + (b.q === "" ? "" : b.q) + "' aria-label='Batch qty'><button type='button' class='bx' aria-label='Remove batch'>&times;</button></div>"; }).join("") + "<button type='button' class='bigbtn sec ab'>+ Add another batch date</button>";
-    return h + "<button type='button' class='bigbtn ci'>Confirm Item</button><div class='lm'></div></div>";
+    return h + "</div>";
   }
   function flagTxt(s) { return s.flag === "missing" ? "missing" : s.flag === "damaged" ? (s.dmg || 0) + " damaged" : s.flag === "incorrect" ? "wrong product" : "OK"; }
   function datesTxt(s) { return EdnConfirm.datesTxt(s, D.kindTxt, D.ukDate); }
@@ -120,25 +137,50 @@ if (typeof module !== "undefined" && module.exports) module.exports = EdnConfirm
     q("[data-m]", function (b) { b.onclick = function () { var s = get(); s.rcv = Math.max(0, s.rcv - 1); if (s.batches.length === 1) s.batches[0].q = s.rcv; save(l.k, s); redraw(l); }; });
     q("[data-p]", function (b) { b.onclick = function () { var s = get(); s.rcv = s.rcv + 1; if (s.batches.length === 1) s.batches[0].q = s.rcv; save(l.k, s); redraw(l); }; });
     q(".rq", function (b) { b.onchange = function () { var s = get(); if (s.batches.length === 1) s.batches[0].q = s.rcv; save(l.k, s); redraw(l); }; });
-    q("[data-f]", function (b) { b.onclick = function () { var s = get(); s.flag = b.getAttribute("data-f"); if (s.flag === "missing") { s.rcv = 0; } save(l.k, s); redraw(l); }; });
+    q("[data-f]", function (b) { b.onclick = function () { var s = get(); s.flag = b.getAttribute("data-f"); if (s.flag === "missing") { s.rcv = 0; } tryConfirm(l, s); }; });
     q(".dt", function (b) { b.onchange = function () { var s = get(); s.batches.forEach(function (x) { x.k = s.dtype; }); save(l.k, s); redraw(l); }; });
-    q(".bd,.bq,.dq,.nt", function (b) { b.onchange = function () { save(l.k, get()); }; });
+    q(".bd,.bq,.nt", function (b) { b.onchange = function () { save(l.k, get()); }; });
+    q(".dq", function (b) { b.onchange = function () { tryConfirm(l, get()); }; });
     q(".bx", function (b) { b.onclick = function () { var s = get(), j = +b.parentNode.getAttribute("data-b"); s.batches.splice(j, 1); if (!s.batches.length) s.batches.push({ d: "", q: s.rcv, k: s.dtype }); save(l.k, s); redraw(l); }; });
     q(".ab", function (b) { b.onclick = function () { var s = get(); s.batches.push({ d: "", q: "", k: s.dtype }); save(l.k, s); redraw(l); }; });
-    q(".ci", function (b) { b.onclick = function () {
-      var s = get(), m = el.querySelector(".lm"), err = function (t) { m.innerHTML = "<div class='msg err'>" + esc(t) + "</div>"; };
-      var v = EdnConfirm.validate(s);
-      if (!v.ok) return err(v.err);
-      s.expiry_checked = v.expiry_checked;
-      s.confirmed = true; s.at = D.nowAt(); s.staff = API.staff() || D.staff(); save(l.k, s); redraw(l);
-    }; });
+    q(".ci", function (b) { b.onclick = function () { tryConfirm(l, get()); }; });
+  }
+  function lineHint(s, saved) {
+    var v = EdnConfirm.validate(s);
+    if (!v.ok) return "<div class='msg err'>" + esc(v.err) + "</div>";
+    if (saved && !s.confirmed) return "<div class='msg warn'>This line is not confirmed yet. Tap Confirm Item.</div>";
+    return "";
+  }
+  function tryConfirm(l, s) {
+    var v = EdnConfirm.validate(s);
+    if (!v.ok) { s.confirmed = false; save(l.k, s); redraw(l); return false; }
+    s.expiry_checked = v.expiry_checked;
+    s.confirmed = true; s.at = D.nowAt(); s.staff = API.staff() || D.staff(); save(l.k, s); redraw(l);
+    return true;
+  }
+  function jumpTo(k) {
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll(".edn .ln.jump"), function (x) { x.classList.remove("jump"); });
+      var el = document.querySelector("[data-k='" + k + "']");
+      if (!el) return;
+      el.classList.add("jump");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (e) {}
   }
   function prog() { var d = delivery(), n = d.lines.filter(function (l) { return (st(l.k) || {}).confirmed; }).length; $("ednProg").innerHTML = "<b>" + n + " of " + d.lines.length + "</b> items confirmed."; }
   function confirmFull() {
     var d = delivery(), staff = API.staff() || D.staff(), left = d.lines.filter(function (l) { return !(st(l.k) || {}).confirmed; });
     var msg = function (t, k) { $("ednMsg").innerHTML = "<div class='msg " + (k || "err") + "'>" + esc(t) + "</div>"; };
     if (!staff) return msg("Your name is needed. Set it on the Home screen first.");
-    if (left.length) { msg(left.length + " items not confirmed yet. Confirm every item first (first one: " + left[0].desc + ")."); try { document.querySelector("[data-k='" + left[0].k + "']").scrollIntoView({ behavior: "smooth" }); } catch (e) {} return; }
+    if (left.length) {
+      var first = left[0], s0 = st(first.k) || defState(first), v0 = EdnConfirm.validate(s0);
+      var why = !v0.ok ? " " + v0.err : " Tap Confirm Item on that line.";
+      $("ednMsg").innerHTML = "<div class='msg err'>" + esc(left.length + " items not confirmed yet. Confirm every item first (first one: ") +
+        "<button type='button' class='ednJump' id='ednJump'>" + esc(first.desc) + "</button>" + esc(")." + why) + "</div>";
+      if ($("ednJump")) $("ednJump").onclick = function () { jumpTo(first.k); };
+      jumpTo(first.k);
+      return;
+    }
     var w = D.warn(), rep = { id: D.uid("ED"), doc: d.id, ref: d.ref, date: d.date, at: D.nowAt(), staff: staff, lines: [] };
     d.lines.forEach(function (l) {
       var s = st(l.k), diff = s.rcv - l.exp, linked = !!(l.pid && l.bc);
