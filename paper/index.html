@@ -4255,6 +4255,10 @@
       return "Last synced: " + when;
     }
 
+    function publishedDeliveryIsToday() {
+      return !!(deliverySheet && deliverySheet.date === todayLondon() && (deliverySheet.ref || deliverySheet.total_titles));
+    }
+
     function applyPaperSync(info) {
       paperSyncInfo = info || paperSyncInfo;
       var btn = document.getElementById("paperSyncBtn");
@@ -4270,6 +4274,11 @@
       }
       var label = syncLabel(paperSyncInfo);
       if (paperSyncInfo.status === "needs_sign_in") {
+        if (publishedDeliveryIsToday()) {
+          var extra = deliverySheet.home_summary || ("Today's note " + (deliverySheet.ref || "") + " is loaded.");
+          setPaperSyncMeta(label + ". " + extra, "is-ok");
+          return;
+        }
         setPaperSyncMeta(label + ". Today's note is not on the box yet.", "is-wait");
         return;
       }
@@ -4324,8 +4333,13 @@
       _paperSyncTimer = setInterval(function () {
         if (Date.now() > _paperSyncUntil) {
           stopPaperSyncPoll();
-          setPaperSyncMeta((paperSyncInfo ? syncLabel(paperSyncInfo) + ". " : "") +
-            "Still waiting for the box. Leave this page open, or try Sync again in a few minutes.", "is-wait");
+          if (publishedDeliveryIsToday()) {
+            applyPaperSync(paperSyncInfo);
+            setPaperSyncMeta(syncLabel(paperSyncInfo) + ". Showing the published note. The box could not refresh just now.", "is-wait");
+          } else {
+            setPaperSyncMeta((paperSyncInfo ? syncLabel(paperSyncInfo) + ". " : "") +
+              "Still waiting for the box. Leave this page open, or try Sync again in a few minutes.", "is-wait");
+          }
           return;
         }
         Promise.all([
@@ -4346,17 +4360,36 @@
       var who = String((checkedBy && checkedBy.value) || "").trim() || "staff";
       if (btn) btn.disabled = true;
       _paperSyncAskedAt = Date.now();
-      setPaperSyncMeta("Asking the box to fetch the latest delivery and returns...", "is-wait");
-      return postPayload({
-        name: "PAPERSYNC: delivery and returns | " + who,
-        photo: "",
-        lines: [{ date: (deliveryDate && deliveryDate.value) || todayLondon(), qty: "0" }]
-      }).then(function () {
-        startPaperSyncPoll();
-        setPaperSyncMeta("Asked the box to fetch the latest delivery and returns. This page will update when the notes are published.", "is-wait");
+      setPaperSyncMeta("Refreshing the published delivery and returns...", "is-wait");
+      return Promise.all([
+        loadPaperSync(),
+        typeof loadDeliverySheet === "function" ? loadDeliverySheet() : Promise.resolve(),
+        typeof loadReturnSheet === "function" ? loadReturnSheet() : Promise.resolve()
+      ]).then(function () {
+        applyPaperSync(paperSyncInfo);
+        return postPayload({
+          name: "PAPERSYNC: delivery and returns | " + who,
+          photo: "",
+          lines: [{ date: (deliveryDate && deliveryDate.value) || todayLondon(), qty: "0" }]
+        }).then(function () {
+          startPaperSyncPoll();
+          if (publishedDeliveryIsToday()) {
+            setPaperSyncMeta(syncLabel(paperSyncInfo) + ". Showing the published note. Waiting to see if the box has a newer copy.", "is-wait");
+          } else {
+            setPaperSyncMeta("Asked the box to fetch the latest delivery and returns. This page will update when the notes are published.", "is-wait");
+          }
+        }).catch(function () {
+          if (btn) btn.disabled = false;
+          if (publishedDeliveryIsToday()) {
+            applyPaperSync(paperSyncInfo);
+            setPaperSyncMeta(syncLabel(paperSyncInfo) + ". Showing the published note. Could not ask the box for a new fetch.", "is-wait");
+          } else {
+            setPaperSyncMeta("Could not send the Sync request. Check your connection and try again.", "is-error");
+          }
+        });
       }).catch(function () {
         if (btn) btn.disabled = false;
-        setPaperSyncMeta("Could not send the Sync request. Check your connection and try again.", "is-error");
+        setPaperSyncMeta("Could not load the published notes. Check your connection and try again.", "is-error");
       });
     }
 
