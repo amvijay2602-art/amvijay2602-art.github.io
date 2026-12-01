@@ -89,7 +89,18 @@
     .ud .q input { width: 58px; text-align: center; min-height: 42px; padding: 4px; }
     .ud .ret input { width: 58px; text-align: center; min-height: 42px; padding: 4px; border-color: #c4b5fd; }
     .ud .exp { font-size: .78rem; color: #5b6573; }
-    .ud .bcbig { font-size: 1.15rem; font-weight: 900; letter-spacing: .04em; }
+    .ud .bcbig { font-size: 1.45rem; font-weight: 900; letter-spacing: .05em; color: #000; }
+    .udbig { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
+    .udbc { font-size: 1.35rem; font-weight: 900; letter-spacing: .05em; color: #000; }
+    .rl { border-bottom: 1px solid #e3ebe6; padding: 8px 0; }
+    .rg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px; }
+    .rg div { background: #f4f7f4; border-radius: 8px; padding: 4px 3px; text-align: center; min-width: 0; }
+    .rg div.k { background: #e8f6ec; }
+    .rg div.adj { background: #fffaf0; border: 1px solid #b26a00; }
+    .rg span { display: block; font-size: .62rem; font-weight: 800; color: #5b6573; line-height: 1.1; }
+    .rg b { display: block; font-size: 1.25rem; font-weight: 900; }
+    .rg em { display: block; font-size: .65rem; font-style: normal; color: #8a4b08; font-weight: 800; }
+    .ud input::placeholder { color: #9aa3ad; font-weight: 700; }
     .ud .stk { display: flex; gap: 10px; align-items: stretch; width: 100%; margin: 6px 0 2px; }
     .ud .stk .cur { flex: 1 1 0; background: #e8f6ec; border: 2px solid #14532d; border-radius: 12px; padding: 6px 10px; text-align: center; }
     .ud .stk .cur.bad { background: #fdecec; border-color: #c62828; }
@@ -105,6 +116,10 @@
     .search-res .item { cursor: pointer; display: flex; gap: 8px; align-items: center; border: 1px solid #e3ebe6; border-radius: 12px; padding: 6px; margin-top: 6px; }
 
     .si-sync-bar { margin: 0 0 12px; }
+    body.udtab .si-sync-bar { position: sticky; top: 0; z-index: 60; margin: 0 -12px 10px; padding: 8px 12px 6px; background: var(--bk-bg); box-shadow: 0 2px 6px rgba(24,52,42,.12); }
+    body.udtab .si-sync-btn { min-height: 44px; }
+    body.udtab .si-sync-meta { margin-top: 4px; }
+    body.udtab .si-sync-sups { display: none; }
     .si-sync-btn {
       width: 100%; min-height: 52px; border-radius: 14px;
       font-weight: 800; font-size: 16px; cursor: pointer;
@@ -132,7 +147,7 @@
   <h1>Deliveries and Suppliers</h1>
   <div class="sub" id="sub">Stock In drafts, approval and posting to the till</div>
   <div id="stockinSyncBar" class="si-sync-bar">
-    <button type="button" id="stockinSyncBtn" class="si-sync-btn">Sync</button>
+    <button type="button" id="stockinSyncBtn" class="si-sync-btn">Synchronize</button>
     <p id="stockinSyncMeta" class="si-sync-meta">Last synced: not yet</p>
     <ul id="stockinSyncSuppliers" class="si-sync-sups" hidden></ul>
   </div>
@@ -351,6 +366,7 @@
       done();
       if (!SI) throw e;                       // first load: the start-up code shows the message and keeps retrying
       _offline = true;                        // later loads: keep the last good data, nothing is lost
+      try { applyStockinSync(); } catch (e2) {}   // shows "Till offline" with the time of the last stock
       var note = $("dataNote"); if (note) note.textContent = (e.locked ? "Data key missing on this phone." : "No signal or the update is not ready. Showing the last data (" + SI.generated_display + "). Trying again soon.");
       return false;
     });
@@ -408,10 +424,10 @@
   }
   function renderTabs() {
     var c = counts();
-    $("tabs").innerHTML = TABS.map(function (t) { var n = c[t[0]]; return "<button type='button' data-tab='" + t[0] + "' class='" + (cur.tab === t[0] ? "on" : "") + "'>" + t[1] + (n ? "<span class='n'>" + n + "</span>" : "") + "</button>"; }).join("");
+    $("tabs").innerHTML = TABS.map(function (t) { var n = c[t[0]]; return "<button type='button' data-tab='" + t[0] + "' class='" + ((cur.tab === t[0] || (t[0] === "ud" && cur.tab === "uddone")) ? "on" : "") + "'>" + t[1] + (n ? "<span class='n'>" + n + "</span>" : "") + "</button>"; }).join("");
     Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b) { b.onclick = function () { go(b.getAttribute("data-tab")); }; });
   }
-  function go(tab, arg) { cur.tab = tab; renderTabs(); stopCam(); (VIEWS[tab] || VIEWS.home)(arg); window.scrollTo(0, 0); try { history.replaceState(null, "", "?tab=" + tab); } catch (e) {} }
+  function go(tab, arg) { cur.tab = tab; try { document.body.classList.toggle("udtab", tab === "ud" || tab === "uddone"); } catch (e) {} renderTabs(); stopCam(); (VIEWS[tab] || VIEWS.home)(arg); window.scrollTo(0, 0); try { history.replaceState(null, "", "?tab=" + tab); } catch (e) {} }
 
   var VIEWS = {};
   window.__siViews = VIEWS; window.__siApi = { go: function (t, x) { return go(t, x); }, staff: function () { return staff(); } };   // Eden EDN check (edenedn.js)
@@ -1031,99 +1047,208 @@
     b("aRetry", function () { signed("retry", d.id, d.rev).then(function () { d.localStatus = "approved"; saveLocal(d); say("aMsg", "It will be sent again at the next update. It can never post twice.", "ok"); }); });
   }
 
-  // Unique Dairies daily milk and bread: delivery entry (28 Nov 2026, Vijay t1618u)
+  // Unique Dairies milk and bread: easy delivery entry.
+  // 28 Nov 2026 (Vijay t1618u) first version. 1 Dec 2026 (Vijay t1695u): never locked, UK dates, Finish opens a report and a new blank list.
+  // Everything here is Stock In DRAFT only. Nothing posts to the till and no stock number is changed. A day that already has a till draft
+  // is updated on the box (same draft, never a second one).
   var udDate = null;
+  var UD_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var UD_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function udSelDate() { return udDate || londonISO(); }
+  function udLong(iso) { if (!iso) return ""; var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return UD_DAYS[d.getUTCDay()] + " " + (+p[2]) + " " + UD_MONTHS[+p[1] - 1] + " " + p[0]; }
+  function udFull(iso) { return iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : ""; }
+  function udShift(iso, n) { var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return d.toISOString().slice(0, 10); }
   function todayUdDoc(date) {
     date = date || udSelDate();
     return allDocs().filter(function (d) {
       return d.kind === "ud" && d.sid === "SUP-003" && d.date === date && ["discarded", "rejected"].indexOf(status(d)) < 0;
     })[0];
   }
-  function udAlreadySaved(d) {
-    if (!d) return false;
-    var st = status(d);
-    return st === "till_draft" || st === "approved" || st === "posted" || st === "pending_approval" || !!(d.till_draft);
+  // Order list for the date being entered (one saved list per delivery day), or null. Quantities are never guessed.
+  function udOrder(date) {
+    var os = (SI.ud_orders || {})[date];
+    if (os) return { o: os, qty: function (it) { var v = os.orders ? os.orders[String(it.pid)] : null; return v == null ? null : v; } };
+    var o1 = SI.ud_order && SI.ud_order.delivery === date ? SI.ud_order : null;
+    if (o1) return { o: o1, qty: function (it) { return it.order != null ? it.order : null; } };
+    return null;
   }
-  VIEWS.ud = function () {
-    var items = SI.ud || [], date = udSelDate(), key = "birkhill-si-ud-" + date, saved = jget(key, {});
-    var todayUd = todayUdDoc(date), already = udAlreadySaved(todayUd);
-    var ord = SI.ud_order && SI.ud_order.delivery === date ? SI.ud_order : null;
-    function want(it) { return ord && it.order != null ? it.order : it.expected; }
-    var h = "<div class='card'><h2>Unique Dairies delivery entry: milk and bread</h2><div class='m'>Check the delivery against the order list. Type how many came. Every line shows the Current stock from the till. If it is wrong, type the real number on the shelf (before this delivery) in the orange Edit stock box. Finish entry saves a Stock In DRAFT only. Nothing is posted to the till.</div>";
-    if (already) {
-      var td = todayUd.till_draft || {};
-      h += "<div class='msg ok' id='uAlready'>This delivery is already saved" + (td.review_id ? " as till draft " + td.review_id : "") + " (" + esc(todayUd.id) + (todayUd.ref ? ", " + esc(todayUd.ref) : "") + "). It is a draft only, not posted. This screen will not create another draft.</div>";
+  // What is already saved for this day (server copy, or what this phone finished a moment ago), or null.
+  function udBase(date) {
+    var d = todayUdDoc(date), last = jget("birkhill-si-udlast-" + date, null), b = null;
+    if (d) {
+      var e = d.ud_entry || {}, rcv = {}, ret = {}, cnt = {}, cntTill = {};
+      (e.lines || []).forEach(function (l) { rcv[l.pid] = num(l.delivered); if (l.counted != null && l.counted !== "") { cnt[l.pid] = num(l.counted); cntTill[l.pid] = l.till; } });
+      if (!(e.lines || []).length) (d.lines || []).forEach(function (l) { rcv[l.pid] = num(l.rcv); });
+      (d.returns || []).forEach(function (r) { ret[r.pid] = num(r.ret); });
+      b = { id: d.id, rev: d.rev || 0, status: status(d), at: d.updated || "", staff: d.staff || "", ref: d.ref || "", rcv: rcv, ret: ret, cnt: cnt, cntTill: cntTill, td: (d.till_draft && d.till_draft.review_id) ? d.till_draft : null };
     }
-    h += (ord ? "<div class='note'>Order list for " + esc(ord.delivery_day) + " " + ukDate(ord.delivery) + " is loaded (made " + esc(ord.made) + "). " + esc(ord.weather_text || "") + "</div>" : "<div class='note'>No order list for " + ukDate(date) + " yet. Delivered starts at the usual quantity.</div>");
-    h += "<div class='m' id='uFresh'>Current stock was read from the till: " + esc(SI.generated_display || "unknown time") + ".</div>";
-    h += "<div class='row'><div><label class='f'>Date (reference)</label><input id='uDate' type='date' value='" + esc(date) + "'></div><div><label class='f'>Staff name</label><input id='uStaff' type='text' value='" + esc(saved.staff || (todayUd && todayUd.staff) || staff()) + "'" + (already ? " disabled" : "") + "></div></div>" +
-      "<div class='row'><div><label class='f'>Delivery note</label><input id='uRef' type='text' value='" + esc(saved.ref || (todayUd && todayUd.ref) || ("Milk " + ukDate(date))) + "'" + (already ? " disabled" : "") + "></div></div>" +
-      (already ? "" : "<button class='btn sec' id='uAll' style='margin-top:10px'>Everything delivered as ordered</button>") + "</div><div class='card'>" +
-      "<div class='ud' style='font-size:.78rem;font-weight:800;color:#5b6573'><div style='flex:1'>Product, barcode, ordered, Current stock (edit if wrong). Then Delivered and Return</div></div>";
-    items.forEach(function (it, i) {
-      var tl = todayUd ? (todayUd.lines || []).filter(function (l) { return l.pid === it.pid; })[0] : null;
-      var v = saved.rcv && saved.rcv[it.pid] != null ? saved.rcv[it.pid] : (tl && tl.rcv != null ? tl.rcv : want(it));
-      var rt = todayUd ? (todayUd.returns || []).filter(function (l) { return l.pid === it.pid; })[0] : null;
-      var r = saved.ret && saved.ret[it.pid] != null ? saved.ret[it.pid] : (rt ? rt.ret : "");
-      var cnt = saved.cnt && saved.cnt[it.pid] != null ? saved.cnt[it.pid] : ((todayUd && todayUd.ud_entry) ? (((todayUd.ud_entry.lines || []).filter(function (l) { return l.pid === it.pid; })[0] || {}).counted) : null);
-      if (cnt === undefined) cnt = null;
-      var till = it.stock != null ? it.stock : null, wrong = cnt != null && cnt !== "" && till != null && num(cnt) !== till;
-      h += "<div class='ud' style='flex-wrap:wrap'><div class='pic' style='width:48px;height:48px;flex-basis:48px'>" + picHtml(it.pid) + "</div><div style='flex:1 1 calc(100% - 60px);min-width:0'><div class='ln' style='font-size:.95rem;font-weight:800'>" + esc(it.name) + "</div>" +
-        "<div class='bcbig'>" + esc(it.bc) + "</div>" +
-        "<div class='exp'>" + (ord && it.order != null ? "Ordered <b>" + it.order + "</b>" : "Usual <b>" + it.expected + "</b>") + " &middot; " + money(it.unit_cost) + " each</div></div>" +
-        "<div class='stk'><div class='cur" + (till == null ? " bad" : "") + "' data-cur='" + i + "'><span class='lbl'>Current stock</span><span class='num'" + (wrong ? " style='text-decoration:line-through'" : "") + ">" + (till == null ? "not loaded" : esc(String(till))) + "</span></div>" +
-        (already ? (wrong ? "<div class='edt'><span class='lbl'>Counted</span><span class='num'>" + esc(cnt) + "</span></div>" : "<div class='edt'><span class='lbl'>Edit stock</span><span class='exp' style='font-weight:800'>Locked: this delivery is saved. Pick another date for a new entry.</span></div>")
-          : "<div class='edt'><label class='lbl' for='c" + i + "'>Edit stock: real count</label><input id='c" + i + "' data-c='" + i + "' type='number' inputmode='numeric' value='" + esc(cnt == null ? "" : cnt) + "' placeholder='" + (till == null ? "Type" : "Same") + "'></div>") + "</div>" +
-        "<div class='adjnote' data-adj='" + i + "'>" + (wrong ? "Stock will change from " + till + " to " + esc(cnt) + " (" + (num(cnt) - till > 0 ? "+" : "") + (num(cnt) - till) + "). Waits for Vijay's yes." : "") + "</div>" +
-        "<div style='display:flex;gap:14px;align-items:center;justify-content:flex-end;width:100%'><span class='exp' style='margin-right:auto;font-weight:800'>Delivered / Return</span><div class='q'><button type='button' data-m='" + i + "'" + (already ? " disabled" : "") + ">-</button><input data-r='" + i + "' type='number' inputmode='numeric' value='" + esc(v) + "'" + (already ? " disabled" : "") + "><button type='button' data-p='" + i + "'" + (already ? " disabled" : "") + ">+</button></div><div class='ret'><input data-t='" + i + "' type='number' inputmode='numeric' value='" + esc(r) + "' placeholder='0'" + (already ? " disabled" : "") + "></div></div></div>";
-    });
-    if (!items.length) h += "<div class='empty'>No milk or bread lines found in recent till stock-ins.</div>";
-    if (already) h += "<button class='btn' id='uOpen' style='margin-top:12px'>Open the saved draft</button><div id='uMsg'></div></div>";
-    else h += "<button class='btn' id='uSend' style='margin-top:12px'>Finish entry and send to draft Stock In</button><div class='m'>Stock corrections become a list waiting for Vijay's yes. They are not posted to the till.</div><div id='uMsg'></div></div>";
+    if (last && (!b || (last.id === b.id && String(last.at) > String(b.at || "")))) {
+      b = { id: last.id, rev: Math.max(last.rev || 0, b ? b.rev : 0), status: b ? b.status : "approved", at: last.at, staff: last.staff, ref: last.ref, rcv: last.rcv || {}, ret: last.ret || {}, cnt: last.cnt || {}, cntTill: last.cntTill || {}, td: b ? b.td : null };
+    }
+    return b;
+  }
+  function syncStatus() {
+    var info = stockinSyncInfo, gen = SI && SI.generated_display ? SI.generated_display : "unknown time";
+    var genAt = SI && SI.generated_at ? Date.parse(SI.generated_at) : 0;
+    var stale = genAt && (Date.now() - genAt) > 3 * 3600 * 1000;
+    if (info && info.status === "running") return { text: "Checking the till and supplier invoices...", cls: "is-wait" };
+    if (_offline || stale || (info && info.status === "error")) return { text: "Till offline. Last stock from the till: " + gen + ".", cls: "is-error" };
+    return { text: (info ? syncLabel(info) : "Last synced: not yet") + ". Till stock read " + gen + ".", cls: info && info.ok ? "is-ok" : "is-wait" };
+  }
+  function syncBarHtml() { return ""; }   // the Synchronize bar at the top of the page is used (it stays in view on these screens)
+  function udTailHtml() {
     var adj = (SI.ud_adjust || []).filter(function (a) { return a.status && a.status.indexOf("waiting") === 0; });
-    h += "<div class='card'><h2>Stock adjustments waiting for Vijay's yes</h2>" + (adj.length ? "<table class='t'><tr><th>Date</th><th>Product</th><th class='n'>Till</th><th class='n'>Counted</th><th class='n'>Change</th></tr>" + adj.map(function (a) { return "<tr><td>" + ukDate(a.date) + "</td><td>" + esc(a.name) + "<br><b>" + esc(a.bc) + "</b></td><td class='n'>" + a.till + "</td><td class='n'>" + a.counted + "</td><td class='n'>" + (a.diff > 0 ? "+" : "") + a.diff + "</td></tr>"; }).join("") + "</table><div class='m'>Not posted. Nothing changes on the till until Vijay says yes.</div>" : "<div class='empty'>None.</div>") + "</div>";
+    var h = "<div class='card'><h2>Stock adjustments waiting for Vijay's yes</h2>" + (adj.length ? "<table class='t'><tr><th>Date</th><th>Product</th><th class='n'>Till</th><th class='n'>Counted</th><th class='n'>Change</th></tr>" + adj.map(function (a) { return "<tr><td>" + ukDate(a.date) + "</td><td>" + esc(a.name) + "<br><b>" + esc(a.bc) + "</b></td><td class='n'>" + a.till + "</td><td class='n'>" + a.counted + "</td><td class='n'>" + (a.diff > 0 ? "+" : "") + a.diff + "</td></tr>"; }).join("") + "</table><div class='m'>Not posted. Nothing changes on the till until Vijay says yes.</div>" : "<div class='empty'>None.</div>") + "</div>";
     var rets = allDocs().filter(function (d) { return d.kind === "return" && d.sid === "SUP-003" && ["recorded", "pending_approval", "approved"].indexOf(status(d)) >= 0; });
     h += "<div class='card'><h2>Returns waiting</h2>" + (rets.length ? "<div class='list'>" + rets.map(function (d) { return "<div class='item' data-id='" + esc(d.id) + "'><div class='t'>" + esc(d.ref) + " <span class='st " + status(d) + "'>" + esc(STATUS[status(d)]) + "</span></div><div class='m'>" + d.lines.map(function (l) { return esc(l.name) + " " + l.ret; }).join(", ") + "</div></div>"; }).join("") + "</div>" : "<div class='empty'>None.</div>") + "</div>";
+    return h;
+  }
+  function udHistoryHtml() {
     var hist = SI.ud_history || [];
-    h += "<div class='card'><h2>History: net = accepted deliveries minus confirmed returns</h2>" + (hist.length ? "<table class='t'><tr><th>Date</th><th class='n'>Delivered</th><th class='n'>Returned</th><th class='n'>Net</th></tr>" + hist.map(function (e) { return "<tr><td>" + ukDate(e.date) + "</td><td class='n'>" + e.delivered + "</td><td class='n'>" + e.returned + "</td><td class='n'>" + e.net + "</td></tr>"; }).join("") + "</table>" : "<div class='empty'>No posted milk and bread deliveries from this app yet.</div>") + "</div>";
-    $("view").innerHTML = h; bindOpen();
+    return "<div class='card'><h2>History: net = accepted deliveries minus confirmed returns</h2>" + (hist.length ? "<table class='t'><tr><th>Date</th><th class='n'>Delivered</th><th class='n'>Returned</th><th class='n'>Net</th></tr>" + hist.map(function (e) { return "<tr><td>" + ukDate(e.date) + "</td><td class='n'>" + e.delivered + "</td><td class='n'>" + e.returned + "</td><td class='n'>" + e.net + "</td></tr>"; }).join("") + "</table>" : "<div class='empty'>No posted milk and bread deliveries from this app yet.</div>") + "</div>";
+  }
+  function udBindCommon() {
+    each("[data-syncbtn]", function (b) { b.onclick = function () { requestStockinSync(); }; });
+    bindOpen();
+  }
+  VIEWS.ud = function () {
+    var date = udSelDate();
+    $("view").innerHTML = syncBarHtml() +
+      "<div class='card'><h2>Unique Dairies delivery entry: milk and bread</h2><div class='m'><b>Steps:</b> 1. Check the date. 2. Type how many came in Delivered, or tap Everything delivered as ordered. 3. Type any Return. 4. If Current stock is wrong, type the real shelf count (before this delivery) in Edit stock. 5. Press Finish entry. Finish saves a Stock In DRAFT only. Nothing is posted to the till.</div></div>" +
+      "<div id='udBlock'></div>" + udTailHtml() + udHistoryHtml();
+    udBindCommon(); udRenderBlock(date, false);
+  };
+  // The entry form. Always editable. Delivered, Return and Edit stock start empty; lines left empty keep what is already saved for that day.
+  function udRenderBlock(date, blank) {
+    udDate = date;
+    var items = SI.ud || [], key = "birkhill-si-ud-" + date, saved = jget(key, {});
+    var base = udBase(date), ord = udOrder(date), posted = !!(base && base.status === "posted");
+    function req(it) { var v = ord ? ord.qty(it) : null; return v == null ? null : v; }
+    function want(it) { var v = req(it); return v != null ? v : it.expected; }
+    var h = "<div class='card'>" + (blank ? "<h2>New blank list for the next entry</h2><div class='m'>Delivered, Return and Edit stock are empty. Type what came, then press Finish entry.</div>" : "") +
+      "<label class='f'>Delivery date</label><div class='udbig' id='uDateBig'>" + esc(udLong(date)) + "</div><div class='m'>" + esc(udFull(date)) + (date === londonISO() ? " (today)" : "") + "</div>" +
+      "<div class='row' style='margin-top:6px'><button type='button' class='btn small sec' data-dshift='-1'>Day before</button><button type='button' class='btn small sec' data-dshift='0'>Today</button><button type='button' class='btn small sec' data-dshift='1'>Day after</button></div>" +
+      "<label class='f' for='uDate'>Or pick another date</label><input id='uDate' type='date' lang='en-GB' value='" + esc(date) + "'><div class='m'>Your phone may show this box as month/day/year. The big date above is the one that counts.</div>";
+    if (posted) h += "<div class='msg warn'>This day's delivery is already finished on the till (posted), so it cannot be changed here. Pick another date.</div>";
+    else if (base) {
+      h += "<div class='msg ok' id='uAlready'>This day is already saved" + (base.td ? " as till draft " + esc(base.td.review_id) : "") + " (" + esc(base.id) + (base.ref ? ", " + esc(base.ref) : "") + "). It is a draft only, not posted. " +
+        "Press Finish entry to update this same draft. No second draft is made. Lines you leave empty keep the saved number.</div><button type='button' class='btn small sec' id='uOpen' style='margin-top:6px'>Open the saved draft</button>";
+    }
+    h += (ord ? "<div class='note'>Order list for " + esc(ord.o.delivery_day || "") + " " + esc(udFull(ord.o.delivery)) + " is loaded (made " + esc(ord.o.made) + "). " + esc(ord.o.weather_text || "") + "</div>" : "<div class='note'>No order list for " + esc(udFull(date)) + ". Stock required shows the usual quantity.</div>");
+    h += "<div class='m' id='uFresh'>Current stock was read from the till: " + esc(SI.generated_display || "unknown time") + ".</div>";
+    h += "<div class='row'><div><label class='f' for='uStaff'>Staff name</label><input id='uStaff' type='text' value='" + esc(saved.staff || staff() || (base && base.staff) || "") + "'></div>" +
+      "<div><label class='f' for='uRef'>Delivery note</label><input id='uRef' type='text' value='" + esc(saved.ref || (base && base.ref) || ("Milk " + ukDate(date))) + "'></div></div>" +
+      (posted ? "" : "<button class='btn sec' id='uAll' style='margin-top:10px'>Everything delivered as ordered</button>") + "</div><div class='card'>" +
+      "<div class='ud' style='font-size:.78rem;font-weight:800;color:#5b6573'><div style='flex:1'>Product, barcode, stock required, Current stock (edit if wrong). Then Delivered and Return</div></div>";
+    items.forEach(function (it, i) {
+      var pid = it.pid, v = saved.rcv && saved.rcv[pid] != null ? saved.rcv[pid] : "", r = saved.ret && saved.ret[pid] != null ? saved.ret[pid] : "", cnt = saved.cnt && saved.cnt[pid] != null ? saved.cnt[pid] : "";
+      var till = it.stock != null ? it.stock : null, wrong = cnt !== "" && till != null && num(cnt) !== till;
+      var rq = req(it);
+      var sv = base ? "Saved: Delivered " + (base.rcv[pid] != null ? base.rcv[pid] : 0) + ", Return " + (base.ret[pid] != null ? base.ret[pid] : 0) + (base.cnt[pid] != null ? ", Counted " + base.cnt[pid] : "") : "";
+      h += "<div class='ud' style='flex-wrap:wrap'><div class='pic' style='width:48px;height:48px;flex-basis:48px'>" + picHtml(pid) + "</div><div style='flex:1 1 calc(100% - 60px);min-width:0'><div class='ln' style='font-size:.95rem;font-weight:800'>" + esc(it.name) + "</div>" +
+        "<div class='bcbig'>" + esc(it.bc) + "</div>" +
+        "<div class='exp'>" + (rq != null ? "Ordered <b>" + rq + "</b>" : "Usual <b>" + it.expected + "</b>") + " &middot; " + money(it.unit_cost) + " each" + (sv ? " &middot; " + esc(sv) : "") + "</div></div>" +
+        "<div class='stk'><div class='cur" + (till == null || till < 0 ? " bad" : "") + "' data-cur='" + i + "'><span class='lbl'>Current stock</span><span class='num'" + (wrong ? " style='text-decoration:line-through'" : "") + ">" + (till == null ? "not loaded" : esc(String(till))) + "</span></div>" +
+        "<div class='edt'><label class='lbl' for='c" + i + "'>Edit stock: real count</label><input id='c" + i + "' data-c='" + i + "' type='number' inputmode='numeric' value='" + esc(cnt) + "' placeholder='Same'></div></div>" +
+        "<div class='adjnote' data-adj='" + i + "'>" + (wrong ? "Stock will change from " + till + " to " + esc(cnt) + " (" + (num(cnt) - till > 0 ? "+" : "") + (num(cnt) - till) + "). Waits for Vijay's yes." : "") + "</div>" +
+        "<div style='display:flex;gap:14px;align-items:center;justify-content:flex-end;width:100%'><span class='exp' style='margin-right:auto;font-weight:800'>Delivered / Return</span><div class='q'><button type='button' data-m='" + i + "'>-</button><input data-r='" + i + "' type='number' inputmode='numeric' value='" + esc(v) + "' placeholder='0' aria-label='Delivered'><button type='button' data-p='" + i + "'>+</button></div><div class='ret'><input data-t='" + i + "' type='number' inputmode='numeric' value='" + esc(r) + "' placeholder='0' aria-label='Return'></div></div></div>";
+    });
+    if (!items.length) h += "<div class='empty'>No milk or bread lines found in recent till stock-ins.</div>";
+    h += (posted ? "" : "<button class='btn' id='uSend' style='margin-top:12px'>Finish entry and send to draft Stock In</button><div class='m'>Draft only. Stock corrections become a list waiting for Vijay's yes. Nothing is posted to the till.</div>") + "<div id='uMsg'></div></div>";
+    $("udBlock").innerHTML = h;
     function store() {
       var s = jget(key, {}); s.ref = $("uRef").value; s.staff = $("uStaff").value; s.rcv = {}; s.ret = {}; s.cnt = {};
       items.forEach(function (it, i) {
-        var a = $("view").querySelector("[data-r='" + i + "']").value, b = $("view").querySelector("[data-t='" + i + "']").value, c = $("view").querySelector("[data-c='" + i + "']");
-        if (a !== "") s.rcv[it.pid] = num(a); if (b !== "") s.ret[it.pid] = num(b); if (c && c.value !== "") s.cnt[it.pid] = num(c.value);
+        var a = $("udBlock").querySelector("[data-r='" + i + "']").value, b = $("udBlock").querySelector("[data-t='" + i + "']").value, c = $("udBlock").querySelector("[data-c='" + i + "']").value;
+        if (a !== "") s.rcv[it.pid] = num(a); if (b !== "") s.ret[it.pid] = num(b); if (c !== "") s.cnt[it.pid] = num(c);
       });
       jset(key, s); return s;
     }
-    if ($("uDate")) $("uDate").onchange = function () { var v = $("uDate").value; if (v) { udDate = v; VIEWS.ud(); } };
     function adjNote(i) {
-      var inp = $("view").querySelector("[data-c='" + i + "']"), note = $("view").querySelector("[data-adj='" + i + "']"), till = items[i].stock;
+      var inp = $("udBlock").querySelector("[data-c='" + i + "']"), note = $("udBlock").querySelector("[data-adj='" + i + "']"), till = items[i].stock;
       if (!inp || !note) return;
-      var v = inp.value, d = v !== "" && till != null ? num(v) - till : 0;
-      note.textContent = v !== "" && till != null && d !== 0 ? "Stock will change from " + till + " to " + num(v) + " (" + (d > 0 ? "+" : "") + d + "). Waits for Vijay's yes." : (v !== "" && till == null ? "Counted " + num(v) + ". Waits for Vijay's yes." : "");
+      var vv = inp.value, d = vv !== "" && till != null ? num(vv) - till : 0;
+      note.textContent = vv !== "" && till != null && d !== 0 ? "Stock will change from " + till + " to " + num(vv) + " (" + (d > 0 ? "+" : "") + d + "). Waits for Vijay's yes." : (vv !== "" && till == null ? "Counted " + num(vv) + ". Waits for Vijay's yes." : "");
     }
-    each("[data-r],[data-t],[data-c],#uRef,#uStaff", function (el) { el.onchange = store; });
-    each("[data-c]", function (el) { var i = el.getAttribute("data-c"); el.oninput = function () { adjNote(i); store(); }; });
-    each("[data-m],[data-p]", function (b) { b.onclick = function () { var i = b.getAttribute("data-m") || b.getAttribute("data-p"), inp = $("view").querySelector("[data-r='" + i + "']"); var v = inp.value === "" ? want(items[i]) : num(inp.value); inp.value = Math.max(0, v + (b.hasAttribute("data-p") ? 1 : -1)); store(); }; });
-    if ($("uAll")) $("uAll").onclick = function () { items.forEach(function (it, i) { $("view").querySelector("[data-r='" + i + "']").value = want(it); }); store(); };
-    if ($("uOpen")) $("uOpen").onclick = function () { openDoc(todayUd.id); };
-    if ($("uSend")) $("uSend").onclick = function () {
-      if (udAlreadySaved(todayUdDoc(date))) { say("uMsg", "This delivery is already saved. Another draft was not created.", "ok"); return; }
-      var s = store(), who = (s.staff || "").trim(); if (!who) return say("uMsg", "Type your name.", "err");
-      var lines = items.map(function (it) { var r = s.rcv[it.pid] != null ? s.rcv[it.pid] : want(it); return { pid: it.pid, name: it.name, bc: it.bc, exp: ord && it.order != null ? it.order : it.expected, rcv: r, upc: 1, case_cost: it.unit_cost, vat: it.vat, damaged: 0, bb: "", match: "list", confirmed: true, cost_src: it.cost_src }; }).filter(function (l) { return l.rcv > 0; });
-      var returns = items.filter(function (it) { return num(s.ret[it.pid]) > 0; }).map(function (it) { return { pid: it.pid, name: it.name, ret: num(s.ret[it.pid]), upc: 1, unit_cost: it.unit_cost, vat: it.vat, reason: "Unsold, returned to Unique Dairies" }; });
-      var entry = { date: date, staff: who, order_for: ord ? ord.delivery : "", weather: ord ? (ord.weather_text || "") : "", lines: items.map(function (it) {
-        var c = s.cnt[it.pid]; return { pid: it.pid, name: it.name, bc: it.bc, order: ord && it.order != null ? it.order : null, delivered: s.rcv[it.pid] != null ? s.rcv[it.pid] : want(it), till: it.stock != null ? it.stock : null, counted: c != null ? c : null };
-      }) };
-      var doc = { id: s.id || newId("U"), kind: "ud", sid: "SUP-003", ref: (s.ref || "").trim(), date: date, staff: who, lines: lines, returns: returns, source: "Milk and bread delivery entry", ud_entry: entry };
-      s.id = doc.id; jset(key, s);
-      doc.rev = Math.max(((jget(K.docs, {})[doc.id] || {}).rev || 0), ((docsById()[doc.id] || {}).rev || 0)) + 1;
-      sendDraft(doc); queueEv({ t: "submit", id: doc.id, rev: doc.rev, by: who }); doc.localStatus = "approved"; saveLocal(doc);
-      try { queueRow("STOCKINSYNC: unique dairies finished entry | " + who); } catch (e) {}
-      var nadj = entry.lines.filter(function (l) { return l.counted != null && l.till != null && l.counted !== l.till; }).length;
-      say("uMsg", "Finished. It will be saved on the till as a draft at the next update, and the delivery report is made on the shop computer." + (nadj ? " " + nadj + " stock correction(s) are waiting for Vijay's yes." : "") + (returns.length ? " Returns are recorded; confirm them under Drafts when the driver takes them." : ""), "ok"); renderTabs();
-    };
+    function setDate(v) { if (v) { store(); udRenderBlock(v, blank); } }
+    $("uDate").onchange = function () { setDate($("uDate").value); };
+    each("[data-dshift]", function (b) { b.onclick = function () { var n = b.getAttribute("data-dshift"); setDate(n === "0" ? londonISO() : udShift(date, +n)); }; });
+    $("udBlock").querySelectorAll("[data-r],[data-t],[data-c],#uRef,#uStaff").forEach(function (el) { el.onchange = store; el.oninput = store; });
+    $("udBlock").querySelectorAll("[data-c]").forEach(function (el) { var i = el.getAttribute("data-c"); el.addEventListener("input", function () { adjNote(i); }); });
+    $("udBlock").querySelectorAll("[data-m],[data-p]").forEach(function (b) { b.onclick = function () { var i = b.getAttribute("data-m") || b.getAttribute("data-p"), inp = $("udBlock").querySelector("[data-r='" + i + "']"); var cv = inp.value === "" ? 0 : num(inp.value); inp.value = Math.max(0, cv + (b.hasAttribute("data-p") ? 1 : -1)); store(); }; });
+    if ($("uAll")) $("uAll").onclick = function () { items.forEach(function (it, i) { $("udBlock").querySelector("[data-r='" + i + "']").value = want(it); }); store(); };
+    if ($("uOpen")) $("uOpen").onclick = function () { openDoc(base.id); };
+    if ($("uSend")) $("uSend").onclick = function () { udFinish(date, items, ord, base, store, want, req); };
+  }
+  function udFinish(date, items, ord, base, store, want, req) {
+    var s = store(), who = (s.staff || "").trim();
+    if (!who) return say("uMsg", "Type your name.", "err");
+    if (base && base.status === "posted") return say("uMsg", "This day's delivery is already finished on the till, so it cannot be changed here. Pick another date.", "err");
+    var typed = items.some(function (it) { return s.rcv[it.pid] != null || s.ret[it.pid] != null || s.cnt[it.pid] != null; });
+    if (!typed) return say("uMsg", "Nothing typed yet. Type how many came, or tap Everything delivered as ordered. Nothing was saved.", "err");
+    var b = base || { rcv: {}, ret: {}, cnt: {}, cntTill: {} };
+    var rows = items.map(function (it) {
+      var pid = it.pid, cntNew = s.cnt[pid] != null, rq = req(it);
+      var cnt = cntNew ? s.cnt[pid] : (b.cnt[pid] != null ? b.cnt[pid] : null);
+      return { pid: pid, name: it.name, bc: it.bc, till: it.stock != null ? it.stock : null, required: rq != null ? rq : it.expected, reqKind: rq != null ? "Ordered" : "Usual",
+        rcv: s.rcv[pid] != null ? s.rcv[pid] : (b.rcv[pid] != null ? b.rcv[pid] : 0), ret: s.ret[pid] != null ? s.ret[pid] : (b.ret[pid] != null ? b.ret[pid] : 0),
+        cnt: cnt, cntTill: cnt != null && !cntNew && b.cntTill[pid] != null ? b.cntTill[pid] : (it.stock != null ? it.stock : null), it: it };
+    });
+    var sumR = rows.reduce(function (a, r) { return a + r.rcv; }, 0), sumRet = rows.reduce(function (a, r) { return a + r.ret; }, 0), anyCnt = rows.some(function (r) { return r.cnt != null; });
+    if (sumR === 0 && base) return say("uMsg", "That would empty the saved draft, so nothing was changed. Type Delivered for at least one line.", "err");
+    if (sumR === 0 && !sumRet && !anyCnt) return say("uMsg", "Nothing delivered, so nothing was saved.", "err");
+    var ref = (s.ref || "").trim() || (base && base.ref) || ("Milk " + ukDate(date));
+    var lines = rows.filter(function (r) { return r.rcv > 0; }).map(function (r) { return { pid: r.pid, name: r.name, bc: r.bc, exp: r.required, rcv: r.rcv, upc: 1, case_cost: r.it.unit_cost, vat: r.it.vat, damaged: 0, bb: "", match: "list", confirmed: true, cost_src: r.it.cost_src }; });
+    var returns = rows.filter(function (r) { return r.ret > 0; }).map(function (r) { return { pid: r.pid, name: r.name, ret: r.ret, upc: 1, unit_cost: r.it.unit_cost, vat: r.it.vat, reason: "Unsold, returned to Unique Dairies" }; });
+    var entry = { date: date, staff: who, order_for: ord ? ord.o.delivery : "", weather: ord ? (ord.o.weather_text || "") : "",
+      lines: rows.map(function (r) { return { pid: r.pid, name: r.name, bc: r.bc, order: r.reqKind === "Ordered" ? r.required : null, delivered: r.rcv, ret: r.ret, till: r.cnt != null ? r.cntTill : r.till, counted: r.cnt }; }) };
+    var id = base ? base.id : (s.id || newId("U"));
+    var doc = { id: id, kind: "ud", sid: "SUP-003", ref: ref, date: date, staff: who, lines: lines, returns: returns, source: "Milk and bread delivery entry", ud_entry: entry };
+    doc.rev = Math.max(((jget(K.docs, {})[id] || {}).rev || 0), ((docsById()[id] || {}).rev || 0), base ? base.rev : 0) + (base ? 20 : 1);
+    sendDraft(doc); queueEv({ t: "submit", id: doc.id, rev: doc.rev, by: who }); doc.localStatus = "approved"; saveLocal(doc);
+    try { queueRow("STOCKINSYNC: unique dairies finished entry | " + who); } catch (e) {}
+    var at = londonAt(), lastRec = { id: id, rev: doc.rev, at: at, staff: who, ref: ref, rcv: {}, ret: {}, cnt: {}, cntTill: {} };
+    rows.forEach(function (r) { lastRec.rcv[r.pid] = r.rcv; lastRec.ret[r.pid] = r.ret; if (r.cnt != null) { lastRec.cnt[r.pid] = r.cnt; lastRec.cntTill[r.pid] = r.cntTill; } });
+    jset("birkhill-si-udlast-" + date, lastRec);
+    jset("birkhill-si-udres", { at: at, date: date, staff: who, ref: ref, id: id, td: base && base.td ? { review_id: base.td.review_id } : null, updated: !!(base && base.td), hasOrder: !!ord,
+      orderNote: ord ? (ord.o.delivery_day || "") + " " + udFull(ord.o.delivery) + ", made " + (ord.o.made || "") : "",
+      stockRead: SI.generated_display || "",
+      rows: rows.map(function (r) { return { pid: r.pid, name: r.name, bc: r.bc, till: r.till, required: r.required, reqKind: r.reqKind, rcv: r.rcv, ret: r.ret, cnt: r.cnt, cntTill: r.cntTill }; }) });
+    jset("birkhill-si-ud-" + date, {});   // clear what was typed: the next list starts empty
+    renderTabs(); go("uddone");
+  }
+  // New screen after Finish: part 1 the delivery list for what was just finished, part 2 a new blank product list.
+  VIEWS.uddone = function () {
+    var res = jget("birkhill-si-udres", null);
+    if (!res) { go("ud"); return; }
+    var sd = docsById()[res.id], td = sd && sd.till_draft && sd.till_draft.review_id ? sd.till_draft.review_id : (res.td ? res.td.review_id : null);
+    var tr = res.rows.reduce(function (a, r) { return { d: a.d + r.rcv, r: a.r + r.ret }; }, { d: 0, r: 0 });
+    var adj = res.rows.filter(function (r) { return r.cnt != null && r.cntTill != null && r.cnt !== r.cntTill; });
+    var h = syncBarHtml() +
+      "<div class='card' id='udReport'><h2>1. Delivery list: what you just finished</h2>" +
+      "<div class='msg warn' style='margin-top:0'><b>DRAFT ONLY. Not posted to the till.</b> Stock on the till has not changed. Confirm and send to the till waits for Vijay's yes.</div>" +
+      "<table class='t' style='margin-top:8px'><tr><td><b>Date</b></td><td>" + esc(udLong(res.date)) + " (" + esc(udFull(res.date)) + ")</td></tr>" +
+      "<tr><td><b>Staff</b></td><td>" + esc(res.staff) + "</td></tr><tr><td><b>Delivery note</b></td><td>" + esc(res.ref) + "</td></tr>" +
+      "<tr><td><b>Draft number</b></td><td>" + (td ? "Till draft <b>" + esc(td) + "</b>" + (res.updated ? " (updated, same draft)" : "") : "Not on the till yet. It shows here after the next update (press Synchronize).") + "<br>" + esc(res.id) + "</td></tr>" +
+      "<tr><td><b>Stock required</b></td><td>" + (res.hasOrder ? "Order list " + esc(res.orderNote) : "No order list for this day, usual quantity shown") + "</td></tr>" +
+      "<tr><td><b>Till stock read</b></td><td>" + esc(res.stockRead) + "</td></tr><tr><td><b>Finished</b></td><td>" + esc(res.at.replace("T", " ").slice(0, 16)) + "</td></tr></table>" +
+      "<div style='margin-top:10px'>" + res.rows.map(function (r) {
+        var a = r.cnt != null && r.cntTill != null && r.cnt !== r.cntTill ? ((r.cnt - r.cntTill > 0 ? "+" : "") + (r.cnt - r.cntTill)) : "-";
+        return "<div class='rl'><div class='ln' style='font-size:.95rem'>" + esc(r.name) + "</div><div class='udbc'>" + esc(r.bc) + "</div><div class='rg'>" +
+          "<div><span>Till stock</span><b>" + (r.till == null ? "-" : esc(r.till)) + "</b></div>" +
+          "<div><span>" + esc(r.reqKind === "Ordered" ? "Ordered" : "Usual") + " (required)</span><b>" + esc(r.required) + "</b></div>" +
+          "<div class='k'><span>Delivered</span><b>" + esc(r.rcv) + "</b></div>" +
+          "<div><span>Return</span><b>" + esc(r.ret) + "</b></div>" +
+          "<div class='" + (a !== "-" ? "adj" : "") + "'><span>Stock adjustment</span><b>" + a + "</b>" + (a !== "-" ? "<em>counted " + esc(r.cnt) + "</em>" : "") + "</div></div></div>";
+      }).join("") + "<div class='rl' style='display:flex;gap:18px;font-weight:900;font-size:1.05rem'><span>Total delivered: " + tr.d + "</span><span>Total return: " + tr.r + "</span></div></div>" +
+      (adj.length ? "<div class='note'>" + adj.length + " stock correction(s) are a list waiting for Vijay's yes. They are not posted.</div>" : "") +
+      "<div class='msg ok'>Sent. It is saved on the till as a draft Stock In at the next update, usually within a minute or two.</div>" +
+      "<button type='button' class='btn sec' id='uPrint' style='margin-top:8px'>Print or save this list</button></div>" +
+      "<div id='udBlock'></div>" + udTailHtml();
+    $("view").innerHTML = h;
+    udBindCommon();
+    $("uPrint").onclick = function () { window.print(); };
+    udRenderBlock(res.date, true);
   };
   // suppliers
   VIEWS.suppliers = function () {
@@ -1674,11 +1799,10 @@
       return String(iso);
     }
   }
+  function syncBtns(dis) { Array.prototype.forEach.call(document.querySelectorAll(".si-sync-btn"), function (b) { b.disabled = !!dis; }); }
   function setStockinSyncMeta(text, cls) {
-    var el = $("stockinSyncMeta");
-    if (!el) return;
-    el.textContent = text;
-    el.className = "si-sync-meta" + (cls ? " " + cls : "");
+    var els = Array.prototype.slice.call(document.querySelectorAll("#stockinSyncMeta, [data-syncmeta]"));
+    els.forEach(function (el) { el.textContent = text; el.className = "si-sync-meta" + (cls ? " " + cls : ""); });
   }
   function renderStockinSyncSuppliers(info) {
     var ul = $("stockinSyncSuppliers");
@@ -1699,9 +1823,8 @@
   }
   function applyStockinSync(info) {
     stockinSyncInfo = info || stockinSyncInfo;
-    var btn = $("stockinSyncBtn");
     var waiting = _siSyncUntil && Date.now() < _siSyncUntil;
-    if (btn && !waiting) btn.disabled = false;
+    if (!waiting) syncBtns(false);
     if (!stockinSyncInfo) {
       setStockinSyncMeta("Last synced: not yet", "");
       renderStockinSyncSuppliers(null);
@@ -1713,11 +1836,12 @@
     }
     var label = syncLabel(stockinSyncInfo);
     renderStockinSyncSuppliers(stockinSyncInfo);
+    var ss = syncStatus();
     if (stockinSyncInfo.status === "error") {
-      setStockinSyncMeta(label + ". " + (stockinSyncInfo.note || "Sync did not finish."), "is-error");
+      setStockinSyncMeta(ss.text + " " + (stockinSyncInfo.note || "Sync did not finish."), "is-error");
       return;
     }
-    setStockinSyncMeta(label, stockinSyncInfo.ok ? "is-ok" : "is-wait");
+    setStockinSyncMeta(ss.text, ss.cls);
   }
   function loadStockinSync() {
     return fetch("stockin_sync.json?t=" + Date.now()).then(function (res) {
@@ -1734,8 +1858,7 @@
   function stopStockinSyncPoll() {
     _siSyncUntil = 0;
     if (_siSyncTimer) { clearInterval(_siSyncTimer); _siSyncTimer = null; }
-    var btn = $("stockinSyncBtn");
-    if (btn) btn.disabled = false;
+    syncBtns(false);
   }
   function stockinSyncIsFresh(info) {
     if (!info || !_siSyncAskedAt) return false;
@@ -1761,16 +1884,15 @@
         if (stockinSyncIsFresh(stockinSyncInfo)) {
           stopStockinSyncPoll();
           applyStockinSync(stockinSyncInfo);
-          var refreshTabs = { home:1, drafts:1, approval:1, errors:1, posted:1, suppliers:1, reports:1 };
+          var refreshTabs = { home:1, drafts:1, approval:1, errors:1, posted:1, suppliers:1, reports:1, ud:1, uddone:1 };
           if (cur && refreshTabs[cur.tab]) go(cur.tab);
         }
       });
     }, 10000);
   }
   function requestStockinSync() {
-    var btn = $("stockinSyncBtn");
     var who = String(staff() || "").trim() || "staff";
-    if (btn) btn.disabled = true;
+    syncBtns(true);
     _siSyncAskedAt = Date.now();
     setStockinSyncMeta("Asking the box to check the till and supplier invoices...", "is-wait");
     try {
@@ -1778,7 +1900,7 @@
       startStockinSyncPoll();
       setStockinSyncMeta("Asked the box to check the till and supplier invoices. This page will update when the sync is published.", "is-wait");
     } catch (e) {
-      if (btn) btn.disabled = false;
+      syncBtns(false);
       setStockinSyncMeta("Could not send the Sync request. Check your connection and try again.", "is-error");
     }
   }

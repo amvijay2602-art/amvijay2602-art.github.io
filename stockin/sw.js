@@ -1,4 +1,5 @@
-const CACHE_NAME = "birkhill-stockin-v5-gh";
+// 1 Dec 2026 v6: Milk and bread entry is never locked, Finish opens the delivery list and a new blank list.
+const CACHE_NAME = "birkhill-stockin-v6-gh";
 // 28 Nov 2026: Web Share Target. On Android, WhatsApp > Share > "Deliveries" posts the invoice photo(s) here.
 // The files stay on the phone (Cache Storage) until the app page picks them up and runs the normal Invoice Scanner
 // upload (encrypted to the box). Nothing is sent anywhere by this worker.
