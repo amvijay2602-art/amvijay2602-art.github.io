@@ -291,18 +291,18 @@
         c.appendChild(st);
         var rows = C.watch.filter(function (w) { return w.matched; });
         c.appendChild(table([
-          { h: "Product", f: function (r) { var d = el("div"); d.appendChild(el("div", null, r.name)); d.appendChild(pill(r.status, r.status.toUpperCase())); return d; } },
+          { h: "Product", f: function (r) { var d = el("div"); d.appendChild(el("div", null, r.name)); d.appendChild(pill(r.status, r.status.toUpperCase())); if (r.pending_note) d.appendChild(el("div", { "class": "asat" }, r.pending_note)); if (r.check_note) d.appendChild(el("div", { "class": "asat" }, r.check_note)); return d; } },
           { h: "Stock", n: 1, f: function (r) { return r.stock; } },
           { h: "Sold 7d", n: 1, f: function (r) { return r.sold_7d; } },
           { h: "Days", n: 1, f: function (r) { return r.cover_days == null ? "-" : r.cover_days; } },
           { h: "Order", n: 1, f: function (r) { return r.order_7d || ""; } }
         ], rows));
         var un = C.watch.filter(function (w) { return !w.matched; }).map(function (w) { return w.name; });
-        note(c, "Days = stock divided by average daily sales. Order = units to cover 7 days. Negative stock usually means deliveries were not stocked in on the till." + (un.length ? " Not found on the till: " + un.join(", ") + "." : ""));
+        note(c, "Days = stock divided by average daily sales. Order = units to cover 7 days of sales; it never adds the negative amount. Negative stock usually means a delivery is not posted on the till (see \"not posted\" notes) or a count is wrong." + (un.length ? " Not found on the till: " + un.join(", ") + "." : ""));
         body.appendChild(c);
       } else if (tab === "problems") {
-        var P = R.chiller, c1 = card("Chiller lines with negative till stock", "As at " + P.as_at + ". Worst 40.");
-        c1.appendChild(P.negatives.length ? table([{ h: "Product", f: function (r) { return r.name; } }, { h: "Stock", n: 1, f: function (r) { return r.stock; } }, { h: "Sold 7d", n: 1, f: function (r) { return r.sold_7d; } }], P.negatives) : el("div", { "class": "empty" }, "None."));
+        var P = R.chiller, c1 = card("Chiller lines with negative till stock", "As at " + P.as_at + ". Worst 40 of " + (P.negatives_active != null ? P.negatives_active : P.negatives.length) + " in use" + (P.negatives_old_hidden ? ". " + P.negatives_old_hidden + " old till records with no sales since 7 Nov and no stock-in for 60 days are hidden." : "."));
+        c1.appendChild(P.negatives.length ? table([{ h: "Product", f: function (r) { if (!r.pending_note) return r.name; var d = el("div"); d.appendChild(el("div", null, r.name)); d.appendChild(el("div", { "class": "asat" }, r.pending_note)); return d; } }, { h: "Stock", n: 1, f: function (r) { return r.stock; } }, { h: "Sold 7d", n: 1, f: function (r) { return r.sold_7d; } }], P.negatives) : el("div", { "class": "empty" }, "None."));
         body.appendChild(c1);
         var c2 = card("Selling but zero stock", "Sold in the sales window and till stock is 0.");
         c2.appendChild(P.zero_selling.length ? table([{ h: "Product", f: function (r) { return r.name; } }, { h: "Sold 7d", n: 1, f: function (r) { return r.sold_7d; } }], P.zero_selling) : el("div", { "class": "empty" }, "None."));
