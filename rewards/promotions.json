@@ -1,6 +1,6 @@
 {
- "updated": "1 December 2026, 4:29pm",
- "updated_iso": "2026-12-01T16:29:25+00:00",
+ "updated": "1 December 2026, 5:18pm",
+ "updated_iso": "2026-12-01T17:18:14+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -19870,6 +19870,48 @@
     0.706
    ],
    "photo_source": "Parfetts, Bestway"
+  },
+  {
+   "id": "till-15168",
+   "source": "till",
+   "title": "Yazoo Strawberry Nas",
+   "deal": "3 for \u00a31.00",
+   "normal": "\u00a30.60 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-01T00:00:00+00:00",
+   "department": "Chilled and frozen",
+   "dept_key": "chilled",
+   "picture": "",
+   "note": "",
+   "pack": "",
+   "barcode": "9917961423469",
+   "barcodes": [
+    "9917961423469"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Yazoo Strawberry Nas",
+   "promo_name": "Buy 3 For \u00a31.00",
+   "kind": "multi",
+   "qty": 3,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "0.60",
+   "save": "0.80",
+   "lines": [
+    {
+     "name": "Yazoo Strawberry Nas",
+     "barcode": "9917961423469",
+     "price": "0.60",
+     "size": "",
+     "picture": "",
+     "photo": ""
+    }
+   ],
+   "pictures": [],
+   "picture_ratios": [],
+   "photo_source": ""
   }
  ],
  "discontinued_barcodes": [
