@@ -1,50 +1,8 @@
 {
- "updated": "1 December 2026, 9:44pm",
- "updated_iso": "2026-12-01T21:44:14+00:00",
+ "updated": "2 December 2026, 7:20am",
+ "updated_iso": "2026-12-02T07:20:02+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15165",
-   "source": "till",
-   "title": "Yazoo Chocolate Nas",
-   "deal": "3 for \u00a31.00",
-   "normal": "\u00a30.60 each",
-   "end": "1 December 2026",
-   "end_iso": "2026-12-01T23:59:59+00:00",
-   "start_iso": "2026-12-01T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "",
-   "note": "",
-   "pack": "",
-   "barcode": "9917961420949",
-   "barcodes": [
-    "9917961420949"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Yazoo Chocolate Nas",
-   "promo_name": "3 For \u00a31.00",
-   "kind": "multi",
-   "qty": 3,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "0.60",
-   "save": "0.80",
-   "lines": [
-    {
-     "name": "Yazoo Chocolate Nas",
-     "barcode": "9917961420949",
-     "price": "0.60",
-     "size": "",
-     "picture": "",
-     "photo": ""
-    }
-   ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
-  },
   {
    "id": "till-15156",
    "source": "till",
