@@ -39,8 +39,12 @@ PAGE = """<!DOCTYPE html>
   The offers below are real HTML, so they show when JavaScript does not run.
   tv.js plays the Highlights posters from the Rewards staff app, one at a time.
   If those posters cannot be loaded, the till offers below stay on screen.
+  A tiny muted looping video (#keepawake) stays on the page so the Fire Stick does not go to sleep.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
+<!-- Silent looping video so the Fire Stick treats this page as playback and stays awake. Do not use display:none on #keepawake; that can stop playback. -->
+<video id="keepawake" src="keepawake.mp4" width="2" height="2" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:2px;height:2px;z-index:1;"></video>
+
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
     <td bgcolor="#0f4a2e" style="padding:14px 28px 12px 28px;">
