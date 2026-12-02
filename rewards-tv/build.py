@@ -31,7 +31,9 @@ PAGE = """<!DOCTYPE html>
   html, body { margin: 0; padding: 0; height: 100%; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
   img { border: 0; }
   #keepawake { position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; opacity:1; }
-  #tvcontent { position:relative; z-index:1; }
+  #tvcontent { position:relative; z-index:1; padding-right:34%; }
+  #advertbox { position:absolute; right:16px; bottom:16px; width:32%; z-index:3; background:#0f4a2e; border:4px solid #ffd21f; padding:4px; border-radius:10px; -webkit-border-radius:10px; }
+  #advert { width:100%; height:auto; display:block; border:0; background:#000000; }
 </style>
 </head>
 <body bgcolor="#0b1c14" text="#ffffff" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
@@ -42,10 +44,16 @@ PAGE = """<!DOCTYPE html>
   tv.js plays the Highlights posters from the Rewards staff app, one at a time.
   If those posters cannot be loaded, the till offers below stay on screen.
   A full-screen looping video (#keepawake) stays behind the posters so the Fire Stick does not go to sleep.
+  The shop advert plays in a box in the bottom-right corner (#advertbox). Highlights posters use the left side of the screen.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
 <!-- Full-screen looping video so the Fire Stick treats this page as playback and stays awake. It starts muted so autoplay works, then a remote button unmutes a very quiet audio track. Do not use display:none on #keepawake; that can stop playback. -->
 <video id="keepawake" src="keepawake.mp4" width="640" height="360" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:1;"></video>
+
+<!-- Corner advert. Loops on screen so the Fire Stick sees real video playback. Starts muted; a remote button unmutes it. Do not use display:none on #advertbox. -->
+<div id="advertbox">
+<video id="advert" src="advert.mp4" width="960" height="540" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
+</div>
 
 <div id="tvcontent">
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
