@@ -28,7 +28,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width">
 <title>Birkhill Rewards Club</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
   img { border: 0; }
 </style>
 </head>
@@ -37,7 +37,8 @@ PAGE = """<!DOCTYPE html>
   Shop TV page for the old Samsung browser in the store (about 2012-2015).
   Do not add CSS variables, flex, grid, calc, max, min, env, or ES6.
   The offers below are real HTML, so they show when JavaScript does not run.
-  tv.js reloads /rewards/promotions.json when the till feed changes.
+  tv.js plays the Highlights posters from the Rewards staff app, one at a time.
+  If those posters cannot be loaded, the till offers below stay on screen.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -60,7 +61,7 @@ ___OFFERS___
 </div>
 
 <div style="padding:8px 36px 48px 36px;font-size:26px;line-height:1.4;color:#d7f3e3;">
-  Offers come from the till. Move down with the remote to see every offer. This screen reloads every 10 minutes.
+  The shop television shows the Highlights posters. If those cannot be loaded, these till offers stay on screen. Move down with the remote. This screen reloads every 10 minutes.
 </div>
 
 <script src="tv.js"></script>
