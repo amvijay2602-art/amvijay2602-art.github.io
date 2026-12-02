@@ -497,6 +497,24 @@ var BirkhillTv = (function () {
     } catch (e) {}
   }
 
+  function unlockKeepAwake() {
+    var v;
+    var p;
+    try {
+      v = document.getElementById("keepawake");
+      if (!v) return;
+      try { v.muted = false; } catch (e0) {}
+      try { v.volume = 0.25; } catch (e1) {}
+      try { v.loop = true; } catch (e2) {}
+      if (typeof v.play === "function") {
+        p = v.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
   function unlockChime() {
     var a;
     var p;
@@ -521,14 +539,21 @@ var BirkhillTv = (function () {
     } catch (e) {}
   }
 
+  function unlockMedia() {
+    unlockChime();
+    unlockKeepAwake();
+  }
+
   function watchUnlock() {
     if (typeof document === "undefined" || !document.addEventListener) return;
-    document.addEventListener("keydown", function () { unlockChime(); }, false);
-    document.addEventListener("click", function () { unlockChime(); }, false);
+    document.addEventListener("keydown", function () { unlockMedia(); }, false);
+    document.addEventListener("click", function () { unlockMedia(); }, false);
   }
 
   /* Fire Stick screensaver starts after a few minutes unless it thinks media is playing.
-     A muted looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
+     A full-screen looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
+     The video starts muted so autoplay can begin; after a remote button it stays unmuted
+     at a very low volume so Fire OS treats it as real playback. Do not re-mute it.
      ES5 only; every new API is feature-detected and wrapped in try/catch. */
   function playKeepAwake() {
     var v;
@@ -536,8 +561,11 @@ var BirkhillTv = (function () {
     try {
       v = document.getElementById("keepawake");
       if (!v) return;
-      try { v.muted = true; } catch (e1) {}
       try { v.loop = true; } catch (e2) {}
+      if (chimeUnlocked) {
+        try { v.muted = false; } catch (e1) {}
+        try { v.volume = 0.25; } catch (e1b) {}
+      }
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {

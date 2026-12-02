@@ -30,6 +30,8 @@ PAGE = """<!DOCTYPE html>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
   img { border: 0; }
+  #keepawake { position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; opacity:1; }
+  #tvcontent { position:relative; z-index:1; }
 </style>
 </head>
 <body bgcolor="#0b1c14" text="#ffffff" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
@@ -39,12 +41,13 @@ PAGE = """<!DOCTYPE html>
   The offers below are real HTML, so they show when JavaScript does not run.
   tv.js plays the Highlights posters from the Rewards staff app, one at a time.
   If those posters cannot be loaded, the till offers below stay on screen.
-  A tiny muted looping video (#keepawake) stays on the page so the Fire Stick does not go to sleep.
+  A full-screen looping video (#keepawake) stays behind the posters so the Fire Stick does not go to sleep.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
-<!-- Silent looping video so the Fire Stick treats this page as playback and stays awake. Do not use display:none on #keepawake; that can stop playback. -->
-<video id="keepawake" src="keepawake.mp4" width="2" height="2" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:2px;height:2px;z-index:1;"></video>
+<!-- Full-screen looping video so the Fire Stick treats this page as playback and stays awake. It starts muted so autoplay works, then a remote button unmutes a very quiet audio track. Do not use display:none on #keepawake; that can stop playback. -->
+<video id="keepawake" src="keepawake.mp4" width="640" height="360" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:1;"></video>
 
+<div id="tvcontent">
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
     <td bgcolor="#0f4a2e" style="padding:14px 28px 12px 28px;">
@@ -66,6 +69,7 @@ ___OFFERS___
 
 <div style="padding:8px 36px 48px 36px;font-size:26px;line-height:1.4;color:#d7f3e3;">
   The shop television shows the Highlights posters. If those cannot be loaded, these till offers stay on screen. Move down with the remote. This screen reloads every 10 minutes.
+</div>
 </div>
 
 <script src="tv.js"></script>
