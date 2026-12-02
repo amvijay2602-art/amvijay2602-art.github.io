@@ -356,7 +356,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox") node.style.display = "";
+      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint") node.style.display = "";
     }
   }
 
@@ -382,7 +382,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox") node.style.display = "none";
+      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint") node.style.display = "none";
     }
     slideCount = posters.length;
     slideKey = key;
@@ -481,6 +481,10 @@ var BirkhillTv = (function () {
   }
 
   var ADVERT_VOL = 0.5;
+  var ADVERT_CLIPS = ["advert.mp4", "advert2.mp4"];
+  var advertIndex = 0;
+  var advertEndedHooked = false;
+  var mediaUnlocked = false;
 
   function duckAdvertForChime() {
     var v;
@@ -492,6 +496,58 @@ var BirkhillTv = (function () {
         try { if (v && !v.muted) v.volume = ADVERT_VOL; } catch (e1) {}
       }, 850);
     } catch (e) {}
+  }
+
+  function applyAdvertAudio(v) {
+    if (!v) return;
+    if (mediaUnlocked || chimeUnlocked) {
+      try { v.muted = false; } catch (e0) {}
+      try { v.volume = ADVERT_VOL; } catch (e1) {}
+    } else {
+      try { v.muted = true; } catch (e2) {}
+    }
+  }
+
+  function hideSoundHint() {
+    var el;
+    try {
+      el = document.getElementById("soundhint");
+      if (el && el.style) el.style.display = "none";
+    } catch (e) {}
+  }
+
+  function loadAdvertClip(i, shouldPlay) {
+    var v;
+    var p;
+    if (typeof document === "undefined") return;
+    v = document.getElementById("advert");
+    if (!v) return;
+    advertIndex = i % ADVERT_CLIPS.length;
+    try { v.loop = false; } catch (e0) {}
+    try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
+    try { v.src = ADVERT_CLIPS[advertIndex]; } catch (e2) {}
+    try { if (typeof v.load === "function") v.load(); } catch (e3) {}
+    applyAdvertAudio(v);
+    if (shouldPlay && typeof v.play === "function") {
+      p = v.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () { applyAdvertAudio(v); }, function () {});
+      }
+    }
+  }
+
+  function onAdvertEnded() {
+    loadAdvertClip(advertIndex + 1, true);
+  }
+
+  function hookAdvertEnded() {
+    var v;
+    if (advertEndedHooked) return;
+    if (typeof document === "undefined") return;
+    v = document.getElementById("advert");
+    if (!v || !v.addEventListener) return;
+    v.addEventListener("ended", function () { onAdvertEnded(); }, false);
+    advertEndedHooked = true;
   }
 
   function playChime() {
@@ -537,11 +593,10 @@ var BirkhillTv = (function () {
     try {
       v = document.getElementById("advert");
       if (!v) return;
-      try { v.loop = true; } catch (e0) {}
-      if (chimeUnlocked) {
-        try { v.muted = false; } catch (e1) {}
-        try { v.volume = ADVERT_VOL; } catch (e2) {}
-      }
+      hookAdvertEnded();
+      try { v.loop = false; } catch (e0) {}
+      try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
+      applyAdvertAudio(v);
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {
@@ -557,13 +612,14 @@ var BirkhillTv = (function () {
     try {
       v = document.getElementById("advert");
       if (!v) return;
-      try { v.muted = false; } catch (e0) {}
-      try { v.volume = ADVERT_VOL; } catch (e1) {}
-      try { v.loop = true; } catch (e2) {}
+      hookAdvertEnded();
+      try { v.loop = false; } catch (e0) {}
+      try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
+      applyAdvertAudio(v);
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {
-          p.then(function () {}, function () {});
+          p.then(function () { applyAdvertAudio(v); }, function () {});
         }
       }
     } catch (e) {}
@@ -594,6 +650,8 @@ var BirkhillTv = (function () {
   }
 
   function unlockMedia() {
+    mediaUnlocked = true;
+    hideSoundHint();
     unlockChime();
     unlockAdvert();
     unlockKeepAwake();
@@ -606,7 +664,7 @@ var BirkhillTv = (function () {
   }
 
   /* Fire Stick screensaver starts after a few minutes unless it thinks media is playing.
-     The visible looping advert is the main keep-awake signal after a remote button unmutes it.
+     The visible advert playlist is the main keep-awake signal after a remote button unmutes it.
      A muted full-screen keep-awake video stays behind the posters as a backup.
      ES5 only; every new API is feature-detected and wrapped in try/catch. */
   function playKeepAwake() {
