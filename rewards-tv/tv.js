@@ -350,7 +350,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node.id !== "slides") node.style.display = "";
+      if (node && node.style && node.id !== "slides" && node.id !== "keepawake") node.style.display = "";
     }
   }
 
@@ -371,12 +371,12 @@ var BirkhillTv = (function () {
       stage.id = "slides";
       document.body.insertBefore(stage, document.body.firstChild);
     }
-    stage.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;background:#0b1c14;";
+    stage.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;background:#0b1c14;z-index:2;";
     stage.innerHTML = html;
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node !== stage) node.style.display = "none";
+      if (node && node.style && node !== stage && node.id !== "keepawake") node.style.display = "none";
     }
     slideCount = posters.length;
     slideKey = key;
@@ -442,13 +442,63 @@ var BirkhillTv = (function () {
     head.appendChild(s);
   }
 
+  /* Fire Stick screensaver starts after a few minutes unless it thinks media is playing.
+     A muted looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
+     ES5 only; every new API is feature-detected and wrapped in try/catch. */
+  function playKeepAwake() {
+    var v;
+    var p;
+    try {
+      v = document.getElementById("keepawake");
+      if (!v) return;
+      try { v.muted = true; } catch (e1) {}
+      try { v.loop = true; } catch (e2) {}
+      if (typeof v.play === "function") {
+        p = v.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e3) {}
+  }
+
+  function requestWakeLock() {
+    var p;
+    try {
+      if (typeof navigator === "undefined" || !navigator.wakeLock || typeof navigator.wakeLock.request !== "function") return;
+      p = navigator.wakeLock.request("screen");
+      if (p && typeof p.then === "function") {
+        p.then(function () {}, function () {});
+      }
+    } catch (e) {}
+  }
+
+  function keepAwake() {
+    playKeepAwake();
+    requestWakeLock();
+  }
+
+  function watchVisibility() {
+    if (typeof document === "undefined" || !document.addEventListener) return;
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) keepAwake();
+    }, false);
+    document.addEventListener("webkitvisibilitychange", function () {
+      if (!document.webkitHidden) keepAwake();
+    }, false);
+  }
+
   function boot() {
+    keepAwake();
+    watchVisibility();
     loadFeed();
     loadHighlights();
     setInterval(function () {
+      keepAwake();
       loadFeed();
       loadHighlights();
     }, 120000);
+    setInterval(playKeepAwake, 30000);
   }
 
   return {
