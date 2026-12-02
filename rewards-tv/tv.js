@@ -315,23 +315,29 @@ var BirkhillTv = (function () {
     return parts.join("\n");
   }
 
-  function showPoster(i) {
+  function showPoster(i, chime) {
     var k;
     var el;
+    var next;
+    var prev;
     if (!slideCount) return;
-    slideIndex = i % slideCount;
-    if (slideIndex < 0) slideIndex = slideIndex + slideCount;
+    prev = slideIndex;
+    next = i % slideCount;
+    if (next < 0) next = next + slideCount;
+    slideIndex = next;
     for (k = 0; k < slideCount; k++) {
       el = document.getElementById("tvposter" + k);
       if (el) el.style.display = k === slideIndex ? "block" : "none";
     }
+    /* Chime only when the visible poster actually changes, not on first paint. */
+    if (chime && next !== prev) playChime();
   }
 
   function armSlides() {
     if (slideTimer) clearInterval(slideTimer);
     slideTimer = null;
     if (slideCount < 2) return;
-    slideTimer = setInterval(function () { showPoster(slideIndex + 1); }, SLIDE_MS);
+    slideTimer = setInterval(function () { showPoster(slideIndex + 1, true); }, SLIDE_MS);
   }
 
   function hideSlides() {
@@ -350,7 +356,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node.id !== "slides" && node.id !== "keepawake") node.style.display = "";
+      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime") node.style.display = "";
     }
   }
 
@@ -376,7 +382,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node !== stage && node.id !== "keepawake") node.style.display = "none";
+      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime") node.style.display = "none";
     }
     slideCount = posters.length;
     slideKey = key;
@@ -442,8 +448,112 @@ var BirkhillTv = (function () {
     head.appendChild(s);
   }
 
+  /* Soft chime when the Highlights poster changes.
+     The till-offer fallback is a static list, so it does not chime.
+     Silk may block sound until a remote button is pressed; we unlock then. */
+  var chimeEl = null;
+  var chimeUnlocked = false;
+
+  function ensureChime() {
+    var a;
+    var s;
+    if (chimeEl) return chimeEl;
+    if (typeof document === "undefined" || !document.createElement) return null;
+    a = document.createElement("audio");
+    a.id = "slidechime";
+    try { a.preload = "auto"; } catch (e0) {}
+    try { a.volume = 0.65; } catch (e1) {}
+    try {
+      s = document.createElement("source");
+      s.src = "chime.mp3";
+      s.type = "audio/mpeg";
+      a.appendChild(s);
+      s = document.createElement("source");
+      s.src = "chime.m4a";
+      s.type = "audio/mp4";
+      a.appendChild(s);
+    } catch (e2) {
+      try { a.src = "chime.mp3"; } catch (e3) {}
+    }
+    if (document.body) document.body.appendChild(a);
+    chimeEl = a;
+    return a;
+  }
+
+  function playChime() {
+    var a;
+    var p;
+    try {
+      a = ensureChime();
+      if (!a) return;
+      try { a.pause(); } catch (e0) {}
+      try { a.currentTime = 0; } catch (e1) {}
+      if (typeof a.play === "function") {
+        p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function unlockKeepAwake() {
+    var v;
+    var p;
+    try {
+      v = document.getElementById("keepawake");
+      if (!v) return;
+      try { v.muted = false; } catch (e0) {}
+      try { v.volume = 0.25; } catch (e1) {}
+      try { v.loop = true; } catch (e2) {}
+      if (typeof v.play === "function") {
+        p = v.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function unlockChime() {
+    var a;
+    var p;
+    if (chimeUnlocked) return;
+    a = ensureChime();
+    if (!a) return;
+    try {
+      if (typeof a.play === "function") {
+        p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            try { a.pause(); } catch (e0) {}
+            try { a.currentTime = 0; } catch (e1) {}
+            chimeUnlocked = true;
+          }, function () {});
+        } else {
+          try { a.pause(); } catch (e2) {}
+          try { a.currentTime = 0; } catch (e3) {}
+          chimeUnlocked = true;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function unlockMedia() {
+    unlockChime();
+    unlockKeepAwake();
+  }
+
+  function watchUnlock() {
+    if (typeof document === "undefined" || !document.addEventListener) return;
+    document.addEventListener("keydown", function () { unlockMedia(); }, false);
+    document.addEventListener("click", function () { unlockMedia(); }, false);
+  }
+
   /* Fire Stick screensaver starts after a few minutes unless it thinks media is playing.
-     A muted looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
+     A full-screen looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
+     The video starts muted so autoplay can begin; after a remote button it stays unmuted
+     at a very low volume so Fire OS treats it as real playback. Do not re-mute it.
      ES5 only; every new API is feature-detected and wrapped in try/catch. */
   function playKeepAwake() {
     var v;
@@ -451,8 +561,11 @@ var BirkhillTv = (function () {
     try {
       v = document.getElementById("keepawake");
       if (!v) return;
-      try { v.muted = true; } catch (e1) {}
       try { v.loop = true; } catch (e2) {}
+      if (chimeUnlocked) {
+        try { v.muted = false; } catch (e1) {}
+        try { v.volume = 0.25; } catch (e1b) {}
+      }
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {
@@ -491,6 +604,8 @@ var BirkhillTv = (function () {
   function boot() {
     keepAwake();
     watchVisibility();
+    ensureChime();
+    watchUnlock();
     loadFeed();
     loadHighlights();
     setInterval(function () {
