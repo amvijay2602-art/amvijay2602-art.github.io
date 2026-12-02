@@ -1,9 +1,8 @@
 /* Birkhill Rewards Club, shop TV.
    ES5 only. Loaded by rewards-tv/index.html.
-   Reads the same till feed as the phone page: /rewards/promotions.json
-   Then loads the staff TV choice with a script tag (no fetch, no CORS).
-   If this file fails to parse, or either request fails, or nothing is ticked,
-   the offers already printed in index.html stay on screen. */
+   Plays the same Highlights posters the customer app shows, one at a time.
+   The poster list is loaded with a script tag (no fetch, no CORS).
+   If that list cannot be loaded, the till offers already printed in index.html stay on screen. */
 var BirkhillTv = (function () {
   "use strict";
 
@@ -143,29 +142,9 @@ var BirkhillTv = (function () {
       "</td></tr></table>\n";
   }
 
-  /* null means show every current offer. A chosen list with no ids is the same. */
-  function chosenMap(picks) {
-    var map = {};
-    var ids;
-    var i;
-    var id;
-    var n = 0;
-    if (!picks || picks.mode !== "chosen") return null;
-    ids = picks.ids;
-    if (!ids || !ids.length) return null;
-    for (i = 0; i < ids.length; i++) {
-      id = String(ids[i] || "");
-      if (!id || map[id]) continue;
-      map[id] = 1;
-      n++;
-    }
-    return n ? map : null;
-  }
-
   function render(data, nowMs) {
     var promos = (data && data.promotions) || [];
     var now = (nowMs || nowMs === 0) ? nowMs : new Date().getTime();
-    var picked = chosenMap(data && data.tv_picks);
     var list = [];
     var groups = [];
     var i;
@@ -181,7 +160,6 @@ var BirkhillTv = (function () {
     for (i = 0; i < promos.length; i++) {
       p = promos[i];
       if (!isCurrent(p, now)) continue;
-      if (picked && !picked[String(p.id || "")]) continue;
       list.push(p);
     }
 
@@ -232,18 +210,11 @@ var BirkhillTv = (function () {
     }
 
     if (!list.length) {
-      html = picked
-        ? '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">The offers chosen for the TV are not on sale just now. Tick current offers in the Rewards staff app, or clear the ticks to show every offer.</div>'
-        : '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">No current promotions just now.</div>';
+      html = '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">No current promotions just now.</div>';
     }
 
     when = data && data.updated ? String(data.updated) : "";
-    if (picked) {
-      msg = list.length + (list.length === 1 ? " offer chosen for the TV." : " offers chosen for the TV.");
-      if (when) msg += " Updated " + when + ", from the till.";
-    } else {
-      msg = when ? ("Updated " + when + ", from the till. " + list.length + " offers.") : (list.length + " offers.");
-    }
+    msg = when ? ("Updated " + when + ", from the till. " + list.length + " offers.") : (list.length + " offers.");
 
     return {
       html: html,
@@ -271,47 +242,168 @@ var BirkhillTv = (function () {
     if (status) status.innerHTML = esc(built.status);
   }
 
-  var PICKS_URL = "https://rewards-club-staging-production.up.railway.app/api/club/tv-picks.js";
-  var picksState = null;
-  var picksKnown = false;
-  var feedState = null;
+  var HIGHLIGHTS_URL = "https://rewards-club-staging-production.up.railway.app/api/club/highlights.js";
+  var SLIDE_MS = 8000;
+  var slideIndex = 0;
+  var slideCount = 0;
+  var slideKey = "";
+  var slideTimer = null;
+  var slidesOn = false;
 
-  function tryShow() {
-    var copy;
-    if (!feedState || !picksKnown) return;
-    copy = {
-      promotions: feedState.promotions,
-      updated: feedState.updated,
-      updated_iso: feedState.updated_iso,
-      tv_picks: picksState
-    };
-    apply(render(copy));
+  function safeImg(url) {
+    var s = String(url || "");
+    if (/^https:\/\/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+$/.test(s) && s.indexOf("..") < 0) return s;
+    if (s.indexOf("/rewards/") === 0 && s.indexOf("..") < 0 && s.indexOf("//") < 0) return s;
+    return "";
   }
 
-  function acceptPicks(data) {
-    if (!data || (data.mode !== "chosen" && data.mode !== "all")) {
-      if (!picksKnown) {
-        picksKnown = true;
-        tryShow();
-      }
+  /* One Highlights card, drawn with tables so an old television can show it. */
+  function posterCard(p, index, visible) {
+    var title = esc(p.title || "Offer");
+    var sub = trim(p.subtitle || "");
+    var price = esc(p.promoPrice || "");
+    var save = trim(p.savingText || "");
+    var showSave = save && save !== "Special offer";
+    var normal = trim(p.normalText || "");
+    var ends = esc(p.expiryText || "While stocks last");
+    var img = safeImg(p.image);
+    var upload = p.kind === "upload";
+    var html = "";
+    html += '<div id="tvposter' + index + '" style="display:' + (visible ? "block" : "none") + ';">\n';
+    html += '<table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
+    html += '<td align="center" valign="middle" bgcolor="#0b1c14" style="padding:18px 12px;">\n';
+    html += '<table width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff">\n';
+    if (!upload) {
+      html += '<tr><td align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
+      html += '<img src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
+      html += "</td></tr>\n";
+    }
+    html += '<tr><td align="center" valign="middle" bgcolor="#ffffff" height="430" style="position:relative;padding:10px;">\n';
+    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0">\n';
+    else html += '<div style="font-size:28px;color:#5c564c;padding:48px;">No picture</div>\n';
+    if (upload && p.addLogo) {
+      html += '<div style="position:absolute;left:16px;top:16px;background:#ffffff;padding:4px;">\n';
+      html += '<img src="/rewards/logo.png" width="110" height="63" alt="Birkhill Stores" border="0"></div>\n';
+    }
+    if (showSave) {
+      html += '<div style="position:absolute;right:18px;top:18px;width:118px;height:118px;background:#f07f12;border:4px solid #ffffff;border-radius:59px;-webkit-border-radius:59px;overflow:hidden;">\n';
+      html += '<table width="118" height="118" cellpadding="8" cellspacing="0" border="0"><tr><td align="center" valign="middle" style="color:#ffffff;font-size:20px;line-height:1.15;font-weight:bold;">' + esc(save) + "</td></tr></table>\n";
+      html += "</div>\n";
+    }
+    html += "</td></tr>\n";
+    html += '<tr><td align="center" bgcolor="#d7261e" style="padding:14px 18px 16px 18px;">\n';
+    html += '<div style="font-size:26px;line-height:1.2;font-weight:bold;color:#ffffff;">' + title;
+    if (sub) html += ' <span style="font-weight:normal;">· ' + esc(sub) + "</span>";
+    html += "</div>\n";
+    html += '<div style="font-size:54px;line-height:1.05;font-weight:bold;color:#ffd21f;margin-top:4px;">' + price + "</div>\n";
+    html += '<div style="margin-top:8px;font-size:20px;line-height:1.3;color:#ffffff;">';
+    if (normal) html += '<span style="text-decoration:line-through;">' + esc(normal) + "</span> ";
+    html += '<span style="background:#ffffff;color:#0f4a2e;font-weight:bold;padding:3px 10px;">' + ends + "</span>";
+    html += "</div>\n</td></tr>\n";
+    html += '<tr><td align="center" bgcolor="#0f4a2e" style="padding:10px 14px;font-size:18px;line-height:1.35;color:#ffffff;">';
+    html += "4-8 Fir Road, Eckington, Sheffield, S21 4BY<br>Open 7 AM to 9 PM, 7 days a week";
+    html += "</td></tr>\n</table>\n</td></tr></table>\n</div>\n";
+    return html;
+  }
+
+  function posterKey(posters) {
+    var i;
+    var parts = [];
+    for (i = 0; i < posters.length; i++) {
+      parts.push(String(posters[i].id || i) + "|" + String(posters[i].promoPrice || "") + "|" + String(posters[i].image || ""));
+    }
+    return parts.join("\n");
+  }
+
+  function showPoster(i) {
+    var k;
+    var el;
+    if (!slideCount) return;
+    slideIndex = i % slideCount;
+    if (slideIndex < 0) slideIndex = slideIndex + slideCount;
+    for (k = 0; k < slideCount; k++) {
+      el = document.getElementById("tvposter" + k);
+      if (el) el.style.display = k === slideIndex ? "block" : "none";
+    }
+  }
+
+  function armSlides() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = null;
+    if (slideCount < 2) return;
+    slideTimer = setInterval(function () { showPoster(slideIndex + 1); }, SLIDE_MS);
+  }
+
+  function hideSlides() {
+    var stage;
+    var nodes;
+    var i;
+    var node;
+    slidesOn = false;
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = null;
+    slideCount = 0;
+    slideKey = "";
+    stage = document.getElementById("slides");
+    if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+    if (typeof document === "undefined" || !document.body) return;
+    nodes = document.body.childNodes;
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      if (node && node.style && node.id !== "slides") node.style.display = "";
+    }
+  }
+
+  function showSlides(posters) {
+    var stage;
+    var html;
+    var i;
+    var nodes;
+    var node;
+    var key = posterKey(posters);
+    if (slidesOn && key === slideKey) return;
+    if (typeof document === "undefined" || !document.body) return;
+    html = "";
+    for (i = 0; i < posters.length; i++) html += posterCard(posters[i], i, i === 0);
+    stage = document.getElementById("slides");
+    if (!stage) {
+      stage = document.createElement("div");
+      stage.id = "slides";
+      document.body.insertBefore(stage, document.body.firstChild);
+    }
+    stage.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;background:#0b1c14;";
+    stage.innerHTML = html;
+    nodes = document.body.childNodes;
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      if (node && node.style && node !== stage) node.style.display = "none";
+    }
+    slideCount = posters.length;
+    slideKey = key;
+    slideIndex = 0;
+    slidesOn = true;
+    showPoster(0);
+    armSlides();
+  }
+
+  function acceptHighlights(data) {
+    var posters = data && data.posters;
+    if (!posters || !posters.length) {
+      if (typeof document !== "undefined") hideSlides();
       return;
     }
-    picksState = data;
-    picksKnown = true;
-    tryShow();
+    showSlides(posters);
   }
 
   function loadFeed() {
     var xhr;
-    var url;
     try {
       xhr = new XMLHttpRequest();
     } catch (e) {
       return;
     }
-    url = "/rewards/promotions.json?t=" + new Date().getTime();
     try {
-      xhr.open("GET", url, true);
+      xhr.open("GET", "/rewards/promotions.json?t=" + new Date().getTime(), true);
     } catch (e2) {
       return;
     }
@@ -320,15 +412,13 @@ var BirkhillTv = (function () {
     } catch (e3) {}
     xhr.onreadystatechange = function () {
       var data;
-      if (xhr.readyState !== 4) return;
-      if (xhr.status !== 200) return;
+      if (xhr.readyState !== 4 || xhr.status !== 200) return;
       try {
         data = JSON.parse(xhr.responseText);
       } catch (err) {
         return;
       }
-      feedState = data;
-      tryShow();
+      apply(render(data));
     };
     try {
       xhr.send(null);
@@ -336,48 +426,45 @@ var BirkhillTv = (function () {
   }
 
   /* Script tag, not fetch. Old Samsung browsers load cross-origin scripts and do not speak CORS. */
-  function loadPicks() {
+  function loadHighlights() {
     var s;
     var head;
     var old;
-    function unblock() {
-      if (picksKnown) return;
-      picksKnown = true;
-      tryShow();
-    }
     if (typeof document === "undefined" || !document.createElement) return;
     head = document.getElementsByTagName("head")[0];
     if (!head) return;
-    old = document.getElementById("tv-picks-script");
+    old = document.getElementById("tv-highlights-script");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     s = document.createElement("script");
-    s.id = "tv-picks-script";
+    s.id = "tv-highlights-script";
     try { s.async = false; } catch (e) {}
-    s.onload = function () { setTimeout(unblock, 300); };
-    s.onerror = function () { unblock(); };
-    s.onreadystatechange = function () {
-      if (s.readyState === "loaded" || s.readyState === "complete") setTimeout(unblock, 300);
-    };
-    s.src = PICKS_URL + "?t=" + new Date().getTime();
+    s.src = HIGHLIGHTS_URL + "?t=" + new Date().getTime();
     head.appendChild(s);
-    setTimeout(unblock, 8000);
   }
 
   function boot() {
     loadFeed();
-    loadPicks();
+    loadHighlights();
     setInterval(function () {
       loadFeed();
-      loadPicks();
+      loadHighlights();
     }, 120000);
   }
 
-  return { render: render, apply: apply, boot: boot, acceptPicks: acceptPicks, esc: esc };
+  return {
+    render: render,
+    apply: apply,
+    boot: boot,
+    acceptHighlights: acceptHighlights,
+    posterCard: posterCard,
+    safeImg: safeImg,
+    esc: esc
+  };
 })();
 
-function BirkhillTvPicks(data) {
-  if (typeof BirkhillTv !== "undefined" && BirkhillTv && BirkhillTv.acceptPicks) {
-    BirkhillTv.acceptPicks(data);
+function BirkhillTvHighlights(data) {
+  if (typeof BirkhillTv !== "undefined" && BirkhillTv && BirkhillTv.acceptHighlights) {
+    BirkhillTv.acceptHighlights(data);
   }
 }
 

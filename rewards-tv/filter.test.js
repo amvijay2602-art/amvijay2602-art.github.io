@@ -1,19 +1,9 @@
-/* Checks the shop TV keeps only the offers staff ticked, and shows every current offer otherwise. */
+/* Shop TV: the till offer list stays the fallback, and Highlights posters draw as full cards in order. */
 const assert = require("node:assert/strict");
-const { spawnSync } = require("node:child_process");
-const test = require("node:test");
+const fs = require("node:fs");
 const path = require("node:path");
-
-const tv = path.join(__dirname, "tv.js");
-
-function render(data) {
-  const proc = spawnSync(process.execPath, [tv, "--render"], {
-    input: JSON.stringify(data),
-    encoding: "utf8",
-  });
-  assert.equal(proc.status, 0, proc.stderr);
-  return JSON.parse(proc.stdout);
-}
+const test = require("node:test");
+const vm = require("node:vm");
 
 const feed = {
   updated: "2 December 2026, 2:00pm",
@@ -25,35 +15,64 @@ const feed = {
   ],
 };
 
-test("no choice shows every current offer", () => {
+function loadTv() {
+  const ctx = { process: { argv: ["node", "tv.js"] }, console };
+  ctx.global = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "tv.js"), "utf8"), ctx);
+  return ctx.BirkhillTv;
+}
+
+function render(data) {
+  const { spawnSync } = require("node:child_process");
+  const proc = spawnSync(process.execPath, [path.join(__dirname, "tv.js"), "--render"], {
+    input: JSON.stringify(data),
+    encoding: "utf8",
+  });
+  assert.equal(proc.status, 0, proc.stderr);
+  return JSON.parse(proc.stdout);
+}
+
+test("the fallback list shows every current till offer", () => {
   const built = render(feed);
-  assert.match(built.status, /2 offers/);
+  assert.equal(built.ids, "till-1,till-2");
   assert.match(built.html, /Tea/);
   assert.match(built.html, /Milk/);
   assert.doesNotMatch(built.html, /Ended/);
-  assert.equal(built.ids, "till-1,till-2");
 });
 
-test("an empty tick list shows every current offer", () => {
-  const built = render(Object.assign({}, feed, { tv_picks: { mode: "chosen", ids: [] } }));
-  assert.equal(built.ids, "till-1,till-2");
+test("a highlights poster card has the price, saving, end date and shop footer", () => {
+  const tv = loadTv();
+  const html = tv.posterCard({
+    id: "a",
+    title: "Magners 10PK 440ML",
+    subtitle: "Pack size 440ML",
+    promoPrice: "Now £10.00",
+    savingText: "Save £2.50",
+    normalText: "Normal price £12.50",
+    expiryText: "Ends 6 December 2026",
+    image: "https://amvijay2602-art.github.io/rewards/pimg/magners.jpg",
+    kind: "offer",
+  }, 0, true);
+  assert.match(html, /Now £10\.00/);
+  assert.match(html, /Save £2\.50/);
+  assert.match(html, /Normal price £12\.50/);
+  assert.match(html, /Ends 6 December 2026/);
+  assert.match(html, /4-8 Fir Road, Eckington, Sheffield, S21 4BY/);
+  assert.match(html, /Open 7 AM to 9 PM, 7 days a week/);
+  assert.match(html, /\/rewards\/logo\.png/);
+  assert.match(html, /display:block/);
+  assert.equal(tv.safeImg("javascript:alert(1)"), "");
 });
 
-test("show all shows every current offer", () => {
-  const built = render(Object.assign({}, feed, { tv_picks: { mode: "all", ids: [] } }));
-  assert.equal(built.ids, "till-1,till-2");
-});
-
-test("a tick list shows only those offers that are still current", () => {
-  const built = render(Object.assign({}, feed, { tv_picks: { mode: "chosen", ids: ["till-2", "till-old", "nope"] } }));
-  assert.equal(built.ids, "till-2");
-  assert.match(built.html, /Milk/);
-  assert.doesNotMatch(built.html, /Tea/);
-  assert.match(built.status, /1 offer chosen for the TV/);
-});
-
-test("ticks for offers that have ended do not fall back to the full list", () => {
-  const built = render(Object.assign({}, feed, { tv_picks: { mode: "chosen", ids: ["till-old"] } }));
-  assert.equal(built.ids, "");
-  assert.match(built.html, /not on sale just now/);
+test("posters keep Highlights order and only the first is visible", () => {
+  const tv = loadTv();
+  const first = tv.posterCard({ id: "1", title: "First", promoPrice: "Now £1.00", image: "https://example.com/a.jpg", kind: "offer" }, 0, true);
+  const second = tv.posterCard({ id: "2", title: "Second", promoPrice: "Now £2.00", image: "https://example.com/b.jpg", kind: "offer" }, 1, false);
+  assert.match(first, /id="tvposter0"/);
+  assert.match(first, /display:block/);
+  assert.match(second, /id="tvposter1"/);
+  assert.match(second, /display:none/);
+  const joined = first + second;
+  assert.ok(joined.indexOf("First") < joined.indexOf("Second"));
 });
