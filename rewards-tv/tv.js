@@ -1,8 +1,9 @@
 /* Birkhill Rewards Club, shop TV.
    ES5 only. Loaded by rewards-tv/index.html.
    Reads the same till feed as the phone page: /rewards/promotions.json
-   If this file fails to parse or the request fails, the offers already
-   printed in index.html stay on screen. */
+   Then loads the staff TV choice with a script tag (no fetch, no CORS).
+   If this file fails to parse, or either request fails, or nothing is ticked,
+   the offers already printed in index.html stay on screen. */
 var BirkhillTv = (function () {
   "use strict";
 
@@ -142,9 +143,29 @@ var BirkhillTv = (function () {
       "</td></tr></table>\n";
   }
 
+  /* null means show every current offer. A chosen list with no ids is the same. */
+  function chosenMap(picks) {
+    var map = {};
+    var ids;
+    var i;
+    var id;
+    var n = 0;
+    if (!picks || picks.mode !== "chosen") return null;
+    ids = picks.ids;
+    if (!ids || !ids.length) return null;
+    for (i = 0; i < ids.length; i++) {
+      id = String(ids[i] || "");
+      if (!id || map[id]) continue;
+      map[id] = 1;
+      n++;
+    }
+    return n ? map : null;
+  }
+
   function render(data, nowMs) {
     var promos = (data && data.promotions) || [];
     var now = (nowMs || nowMs === 0) ? nowMs : new Date().getTime();
+    var picked = chosenMap(data && data.tv_picks);
     var list = [];
     var groups = [];
     var i;
@@ -160,6 +181,7 @@ var BirkhillTv = (function () {
     for (i = 0; i < promos.length; i++) {
       p = promos[i];
       if (!isCurrent(p, now)) continue;
+      if (picked && !picked[String(p.id || "")]) continue;
       list.push(p);
     }
 
@@ -210,11 +232,18 @@ var BirkhillTv = (function () {
     }
 
     if (!list.length) {
-      html = '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">No current promotions just now.</div>';
+      html = picked
+        ? '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">The offers chosen for the TV are not on sale just now. Tick current offers in the Rewards staff app, or clear the ticks to show every offer.</div>'
+        : '<div style="padding:28px 36px;font-size:36px;line-height:1.3;color:#ffffff;">No current promotions just now.</div>';
     }
 
     when = data && data.updated ? String(data.updated) : "";
-    msg = when ? ("Updated " + when + ", from the till. " + list.length + " offers.") : (list.length + " offers.");
+    if (picked) {
+      msg = list.length + (list.length === 1 ? " offer chosen for the TV." : " offers chosen for the TV.");
+      if (when) msg += " Updated " + when + ", from the till.";
+    } else {
+      msg = when ? ("Updated " + when + ", from the till. " + list.length + " offers.") : (list.length + " offers.");
+    }
 
     return {
       html: html,
@@ -242,7 +271,37 @@ var BirkhillTv = (function () {
     if (status) status.innerHTML = esc(built.status);
   }
 
-  function boot() {
+  var PICKS_URL = "https://rewards-club-staging-production.up.railway.app/api/club/tv-picks.js";
+  var picksState = null;
+  var picksKnown = false;
+  var feedState = null;
+
+  function tryShow() {
+    var copy;
+    if (!feedState || !picksKnown) return;
+    copy = {
+      promotions: feedState.promotions,
+      updated: feedState.updated,
+      updated_iso: feedState.updated_iso,
+      tv_picks: picksState
+    };
+    apply(render(copy));
+  }
+
+  function acceptPicks(data) {
+    if (!data || (data.mode !== "chosen" && data.mode !== "all")) {
+      if (!picksKnown) {
+        picksKnown = true;
+        tryShow();
+      }
+      return;
+    }
+    picksState = data;
+    picksKnown = true;
+    tryShow();
+  }
+
+  function loadFeed() {
     var xhr;
     var url;
     try {
@@ -265,16 +324,62 @@ var BirkhillTv = (function () {
       if (xhr.status !== 200) return;
       try {
         data = JSON.parse(xhr.responseText);
-        apply(render(data));
-      } catch (err) {}
+      } catch (err) {
+        return;
+      }
+      feedState = data;
+      tryShow();
     };
     try {
       xhr.send(null);
     } catch (e4) {}
   }
 
-  return { render: render, apply: apply, boot: boot, esc: esc };
+  /* Script tag, not fetch. Old Samsung browsers load cross-origin scripts and do not speak CORS. */
+  function loadPicks() {
+    var s;
+    var head;
+    var old;
+    function unblock() {
+      if (picksKnown) return;
+      picksKnown = true;
+      tryShow();
+    }
+    if (typeof document === "undefined" || !document.createElement) return;
+    head = document.getElementsByTagName("head")[0];
+    if (!head) return;
+    old = document.getElementById("tv-picks-script");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    s = document.createElement("script");
+    s.id = "tv-picks-script";
+    try { s.async = false; } catch (e) {}
+    s.onload = function () { setTimeout(unblock, 300); };
+    s.onerror = function () { unblock(); };
+    s.onreadystatechange = function () {
+      if (s.readyState === "loaded" || s.readyState === "complete") setTimeout(unblock, 300);
+    };
+    s.src = PICKS_URL + "?t=" + new Date().getTime();
+    head.appendChild(s);
+    setTimeout(unblock, 8000);
+  }
+
+  function boot() {
+    loadFeed();
+    loadPicks();
+    setInterval(function () {
+      loadFeed();
+      loadPicks();
+    }, 120000);
+  }
+
+  return { render: render, apply: apply, boot: boot, acceptPicks: acceptPicks, esc: esc };
 })();
+
+function BirkhillTvPicks(data) {
+  if (typeof BirkhillTv !== "undefined" && BirkhillTv && BirkhillTv.acceptPicks) {
+    BirkhillTv.acceptPicks(data);
+  }
+}
 
 if (typeof document !== "undefined" && document.getElementById) {
   BirkhillTv.boot();

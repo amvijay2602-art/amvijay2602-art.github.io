@@ -37,7 +37,9 @@ PAGE = """<!DOCTYPE html>
   Shop TV page for the old Samsung browser in the store (about 2012-2015).
   Do not add CSS variables, flex, grid, calc, max, min, env, or ES6.
   The offers below are real HTML, so they show when JavaScript does not run.
-  tv.js reloads /rewards/promotions.json when the till feed changes.
+  tv.js reloads /rewards/promotions.json when the till feed changes,
+  then keeps only the offers staff ticked for the TV.
+  If that choice is missing or empty, every current offer stays.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
 <table width="100%" cellpadding="0" cellspacing="0" border="0">
@@ -60,7 +62,7 @@ ___OFFERS___
 </div>
 
 <div style="padding:8px 36px 48px 36px;font-size:26px;line-height:1.4;color:#d7f3e3;">
-  Offers come from the till. Move down with the remote to see every offer. This screen reloads every 10 minutes.
+  Offers come from the till. Staff choose which ones appear here. If none are chosen, every current offer is shown. Move down with the remote. This screen checks again every 2 minutes and reloads every 10 minutes.
 </div>
 
 <script src="tv.js"></script>
