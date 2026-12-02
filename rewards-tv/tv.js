@@ -481,10 +481,13 @@ var BirkhillTv = (function () {
   }
 
   var ADVERT_VOL = 0.5;
-  var ADVERT_CLIPS = ["advert.mp4", "advert2.mp4"];
+  var ADVERT_CLIPS = ["advert.mp4", "advert2.mp4", "advert3.mp4"];
   var advertIndex = 0;
   var advertEndedHooked = false;
   var mediaUnlocked = false;
+  var advertWatchdog = null;
+  var advertStallTimer = null;
+  var advertAdvanceAt = 0;
 
   function duckAdvertForChime() {
     var v;
@@ -516,6 +519,52 @@ var BirkhillTv = (function () {
     } catch (e) {}
   }
 
+  function clearAdvertWatchdog() {
+    if (advertWatchdog) {
+      clearTimeout(advertWatchdog);
+      advertWatchdog = null;
+    }
+  }
+
+  function clearAdvertStallTimer() {
+    if (advertStallTimer) {
+      clearTimeout(advertStallTimer);
+      advertStallTimer = null;
+    }
+  }
+
+  function advertWatchdogMs(v) {
+    var ms = 0;
+    try {
+      if (v && v.duration && isFinite(v.duration) && v.duration > 0) {
+        ms = Math.round((v.duration + 3) * 1000);
+      }
+    } catch (e) {}
+    if (!ms) ms = 60000;
+    return ms;
+  }
+
+  function armAdvertWatchdog(v) {
+    clearAdvertWatchdog();
+    advertWatchdog = setTimeout(function () {
+      advertWatchdog = null;
+      onAdvertEnded();
+    }, advertWatchdogMs(v));
+  }
+
+  function ensureAdvertWatchdog(v) {
+    if (advertWatchdog) return;
+    armAdvertWatchdog(v);
+  }
+
+  function onAdvertStalled() {
+    if (advertStallTimer) return;
+    advertStallTimer = setTimeout(function () {
+      advertStallTimer = null;
+      onAdvertEnded();
+    }, 8000);
+  }
+
   function loadAdvertClip(i, shouldPlay) {
     var v;
     var p;
@@ -528,6 +577,7 @@ var BirkhillTv = (function () {
     try { v.src = ADVERT_CLIPS[advertIndex]; } catch (e2) {}
     try { if (typeof v.load === "function") v.load(); } catch (e3) {}
     applyAdvertAudio(v);
+    armAdvertWatchdog(v);
     if (shouldPlay && typeof v.play === "function") {
       p = v.play();
       if (p && typeof p.then === "function") {
@@ -537,6 +587,12 @@ var BirkhillTv = (function () {
   }
 
   function onAdvertEnded() {
+    var now;
+    try { now = new Date().getTime(); } catch (e) { now = 0; }
+    if (advertAdvanceAt && now && now - advertAdvanceAt < 1500) return;
+    if (now) advertAdvanceAt = now;
+    clearAdvertWatchdog();
+    clearAdvertStallTimer();
     loadAdvertClip(advertIndex + 1, true);
   }
 
@@ -547,6 +603,15 @@ var BirkhillTv = (function () {
     v = document.getElementById("advert");
     if (!v || !v.addEventListener) return;
     v.addEventListener("ended", function () { onAdvertEnded(); }, false);
+    v.addEventListener("error", function () { onAdvertEnded(); }, false);
+    v.addEventListener("stalled", function () { onAdvertStalled(); }, false);
+    v.addEventListener("playing", function () { clearAdvertStallTimer(); }, false);
+    v.addEventListener("loadedmetadata", function () {
+      try {
+        if (v.currentTime && v.currentTime > 1) return;
+      } catch (e0) {}
+      armAdvertWatchdog(v);
+    }, false);
     advertEndedHooked = true;
   }
 
@@ -597,6 +662,7 @@ var BirkhillTv = (function () {
       try { v.loop = false; } catch (e0) {}
       try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
       applyAdvertAudio(v);
+      ensureAdvertWatchdog(v);
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {
