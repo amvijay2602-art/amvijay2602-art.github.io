@@ -356,7 +356,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime") node.style.display = "";
+      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox") node.style.display = "";
     }
   }
 
@@ -377,12 +377,12 @@ var BirkhillTv = (function () {
       stage.id = "slides";
       document.body.insertBefore(stage, document.body.firstChild);
     }
-    stage.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;background:#0b1c14;z-index:2;";
+    stage.style.cssText = "position:absolute;left:0;top:0;width:66%;height:100%;background:#0b1c14;z-index:2;";
     stage.innerHTML = html;
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime") node.style.display = "none";
+      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox") node.style.display = "none";
     }
     slideCount = posters.length;
     slideKey = key;
@@ -480,12 +480,27 @@ var BirkhillTv = (function () {
     return a;
   }
 
+  var ADVERT_VOL = 0.5;
+
+  function duckAdvertForChime() {
+    var v;
+    try {
+      v = document.getElementById("advert");
+      if (!v || v.muted) return;
+      try { v.volume = 0.15; } catch (e0) {}
+      setTimeout(function () {
+        try { if (v && !v.muted) v.volume = ADVERT_VOL; } catch (e1) {}
+      }, 850);
+    } catch (e) {}
+  }
+
   function playChime() {
     var a;
     var p;
     try {
       a = ensureChime();
       if (!a) return;
+      duckAdvertForChime();
       try { a.pause(); } catch (e0) {}
       try { a.currentTime = 0; } catch (e1) {}
       if (typeof a.play === "function") {
@@ -497,14 +512,53 @@ var BirkhillTv = (function () {
     } catch (e) {}
   }
 
+  /* Keep the hidden keep-awake layer muted once the visible advert has sound,
+     so a quiet hum does not play under the shop advert. */
   function unlockKeepAwake() {
     var v;
     var p;
     try {
       v = document.getElementById("keepawake");
       if (!v) return;
+      try { v.muted = true; } catch (e0) {}
+      try { v.loop = true; } catch (e2) {}
+      if (typeof v.play === "function") {
+        p = v.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function playAdvert() {
+    var v;
+    var p;
+    try {
+      v = document.getElementById("advert");
+      if (!v) return;
+      try { v.loop = true; } catch (e0) {}
+      if (chimeUnlocked) {
+        try { v.muted = false; } catch (e1) {}
+        try { v.volume = ADVERT_VOL; } catch (e2) {}
+      }
+      if (typeof v.play === "function") {
+        p = v.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function unlockAdvert() {
+    var v;
+    var p;
+    try {
+      v = document.getElementById("advert");
+      if (!v) return;
       try { v.muted = false; } catch (e0) {}
-      try { v.volume = 0.25; } catch (e1) {}
+      try { v.volume = ADVERT_VOL; } catch (e1) {}
       try { v.loop = true; } catch (e2) {}
       if (typeof v.play === "function") {
         p = v.play();
@@ -541,6 +595,7 @@ var BirkhillTv = (function () {
 
   function unlockMedia() {
     unlockChime();
+    unlockAdvert();
     unlockKeepAwake();
   }
 
@@ -551,9 +606,8 @@ var BirkhillTv = (function () {
   }
 
   /* Fire Stick screensaver starts after a few minutes unless it thinks media is playing.
-     A full-screen looping video plus a Screen Wake Lock (when the browser has one) keep the set awake.
-     The video starts muted so autoplay can begin; after a remote button it stays unmuted
-     at a very low volume so Fire OS treats it as real playback. Do not re-mute it.
+     The visible looping advert is the main keep-awake signal after a remote button unmutes it.
+     A muted full-screen keep-awake video stays behind the posters as a backup.
      ES5 only; every new API is feature-detected and wrapped in try/catch. */
   function playKeepAwake() {
     var v;
@@ -562,10 +616,7 @@ var BirkhillTv = (function () {
       v = document.getElementById("keepawake");
       if (!v) return;
       try { v.loop = true; } catch (e2) {}
-      if (chimeUnlocked) {
-        try { v.muted = false; } catch (e1) {}
-        try { v.volume = 0.25; } catch (e1b) {}
-      }
+      try { v.muted = true; } catch (e1) {}
       if (typeof v.play === "function") {
         p = v.play();
         if (p && typeof p.then === "function") {
@@ -588,6 +639,7 @@ var BirkhillTv = (function () {
 
   function keepAwake() {
     playKeepAwake();
+    playAdvert();
     requestWakeLock();
   }
 
@@ -613,7 +665,10 @@ var BirkhillTv = (function () {
       loadFeed();
       loadHighlights();
     }, 120000);
-    setInterval(playKeepAwake, 30000);
+    setInterval(function () {
+      playKeepAwake();
+      playAdvert();
+    }, 30000);
   }
 
   return {
