@@ -1,54 +1,8 @@
 {
- "updated": "2 December 2026, 9:36pm",
- "updated_iso": "2026-12-02T21:36:41+00:00",
+ "updated": "3 December 2026, 7:38am",
+ "updated_iso": "2026-12-03T07:38:14+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15156",
-   "source": "till",
-   "title": "Starburst Red Chews 65P",
-   "deal": "3 for \u00a31.00",
-   "normal": "\u00a30.65 each",
-   "end": "2 December 2026",
-   "end_iso": "2026-12-02T23:59:59+00:00",
-   "start_iso": "2026-11-21T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/4009900549851.jpg",
-   "note": "",
-   "pack": "45G",
-   "barcode": "4009900549851",
-   "barcodes": [
-    "4009900549851"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Starburst Red Chews 45G",
-   "promo_name": "3 For \u00a31 O/d",
-   "kind": "multi",
-   "qty": 3,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "0.65",
-   "save": "0.95",
-   "lines": [
-    {
-     "name": "Starburst Red Chews 65P",
-     "barcode": "4009900549851",
-     "price": "0.65",
-     "size": "45G",
-     "picture": "img/4009900549851.jpg",
-     "photo": "pimg/4009900549851.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4009900549851.jpg"
-   ],
-   "picture_ratios": [
-    5.825
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-15117",
    "source": "till",
