@@ -272,14 +272,14 @@ var BirkhillTv = (function () {
     html += '<div id="tvposter' + index + '" style="display:' + (visible ? "block" : "none") + ';">\n';
     html += '<table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
     html += '<td align="center" valign="middle" bgcolor="#0b1c14" style="padding:18px 12px;">\n';
-    html += '<table width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff">\n';
+    html += '<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;">\n';
     if (!upload) {
       html += '<tr><td align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
       html += '<img src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
       html += "</td></tr>\n";
     }
     html += '<tr><td align="center" valign="middle" bgcolor="#ffffff" height="430" style="position:relative;padding:10px;">\n';
-    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0">\n';
+    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0" style="max-width:100%;height:auto;">\n';
     else html += '<div style="font-size:28px;color:#5c564c;padding:48px;">No picture</div>\n';
     if (upload && p.addLogo) {
       html += '<div style="position:absolute;left:16px;top:16px;background:#ffffff;padding:4px;">\n';
@@ -377,7 +377,7 @@ var BirkhillTv = (function () {
       stage.id = "slides";
       document.body.insertBefore(stage, document.body.firstChild);
     }
-    stage.style.cssText = "position:absolute;left:0;top:0;width:" + (advertClipIsBig(advertIndex) ? "48%" : "66%") + ";height:100%;background:#0b1c14;z-index:2;";
+    stage.style.cssText = "position:absolute;left:0;top:0;width:" + (advertClipIsBig(advertIndex) ? "48%" : "66%") + ";height:100%;background:#0b1c14;z-index:2;overflow:hidden;";
     stage.innerHTML = html;
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
@@ -390,6 +390,7 @@ var BirkhillTv = (function () {
     slidesOn = true;
     showPoster(0);
     armSlides();
+    applyAdvertSize(advertIndex);
   }
 
   function acceptHighlights(data) {
