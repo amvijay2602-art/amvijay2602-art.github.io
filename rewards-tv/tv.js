@@ -488,6 +488,9 @@ var BirkhillTv = (function () {
   var advertWatchdog = null;
   var advertStallTimer = null;
   var advertAdvanceAt = 0;
+  var advertFailCount = 0;
+  var advertFailedHour = -1;
+  var advertHourTimerHooked = false;
 
   function duckAdvertForChime() {
     var v;
@@ -548,7 +551,7 @@ var BirkhillTv = (function () {
     clearAdvertWatchdog();
     advertWatchdog = setTimeout(function () {
       advertWatchdog = null;
-      onAdvertEnded();
+      onAdvertFailed();
     }, advertWatchdogMs(v));
   }
 
@@ -561,8 +564,28 @@ var BirkhillTv = (function () {
     if (advertStallTimer) return;
     advertStallTimer = setTimeout(function () {
       advertStallTimer = null;
-      onAdvertEnded();
+      onAdvertFailed();
     }, 8000);
+  }
+
+  /* One clip for the whole wall-clock hour, then the next, cycling.
+     Index is hours-since-epoch in the TV's local time, so a reload keeps
+     the same clip until the hour changes. */
+  function advertHourIndex() {
+    var d;
+    var ms;
+    var hour;
+    var n = ADVERT_CLIPS.length;
+    if (!n) return 0;
+    try { d = new Date(); } catch (e0) { return 0; }
+    try {
+      ms = d.getTime() - (d.getTimezoneOffset() * 60000);
+    } catch (e1) {
+      try { ms = d.getTime(); } catch (e2) { return 0; }
+    }
+    hour = Math.floor(ms / 3600000);
+    if (!isFinite(hour)) hour = 0;
+    return ((hour % n) + n) % n;
   }
 
   function loadAdvertClip(i, shouldPlay) {
@@ -571,7 +594,7 @@ var BirkhillTv = (function () {
     if (typeof document === "undefined") return;
     v = document.getElementById("advert");
     if (!v) return;
-    advertIndex = i % ADVERT_CLIPS.length;
+    advertIndex = ((i % ADVERT_CLIPS.length) + ADVERT_CLIPS.length) % ADVERT_CLIPS.length;
     try { v.loop = false; } catch (e0) {}
     try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
     try { v.src = ADVERT_CLIPS[advertIndex]; } catch (e2) {}
@@ -586,14 +609,89 @@ var BirkhillTv = (function () {
     }
   }
 
-  function onAdvertEnded() {
+  function replayAdvertClip() {
+    var v;
+    var p;
+    var restarted = false;
+    if (typeof document === "undefined") return;
+    v = document.getElementById("advert");
+    if (!v) return;
+    try { v.loop = false; } catch (e0) {}
+    try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
+    try { v.pause(); } catch (e2) {}
+    try {
+      v.currentTime = 0;
+      restarted = true;
+    } catch (e3) {}
+    if (!restarted) {
+      loadAdvertClip(advertIndex, true);
+      return;
+    }
+    applyAdvertAudio(v);
+    armAdvertWatchdog(v);
+    if (typeof v.play === "function") {
+      p = v.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () { applyAdvertAudio(v); }, function () { loadAdvertClip(advertIndex, true); });
+      }
+    }
+  }
+
+  function advertDebounced() {
     var now;
     try { now = new Date().getTime(); } catch (e) { now = 0; }
-    if (advertAdvanceAt && now && now - advertAdvanceAt < 1500) return;
+    if (advertAdvanceAt && now && now - advertAdvanceAt < 1500) return true;
     if (now) advertAdvanceAt = now;
+    return false;
+  }
+
+  function onAdvertEnded() {
+    var wanted;
+    if (advertDebounced()) return;
     clearAdvertWatchdog();
     clearAdvertStallTimer();
+    advertFailCount = 0;
+    wanted = advertHourIndex();
+    if (wanted === advertIndex) {
+      replayAdvertClip();
+    } else {
+      advertFailedHour = -1;
+      loadAdvertClip(wanted, true);
+    }
+  }
+
+  function onAdvertFailed() {
+    var wanted;
+    if (advertDebounced()) return;
+    clearAdvertWatchdog();
+    clearAdvertStallTimer();
+    advertFailCount += 1;
+    if (advertFailCount < 2) {
+      replayAdvertClip();
+      return;
+    }
+    advertFailCount = 0;
+    wanted = advertHourIndex();
+    advertFailedHour = wanted;
     loadAdvertClip(advertIndex + 1, true);
+  }
+
+  function syncAdvertToHour() {
+    var wanted;
+    wanted = advertHourIndex();
+    if (wanted === advertFailedHour) return;
+    if (wanted !== advertIndex) {
+      advertFailCount = 0;
+      advertFailedHour = -1;
+      loadAdvertClip(wanted, true);
+    }
+  }
+
+  function watchAdvertHour() {
+    if (advertHourTimerHooked) return;
+    if (typeof setInterval !== "function") return;
+    advertHourTimerHooked = true;
+    setInterval(function () { syncAdvertToHour(); }, 60000);
   }
 
   function hookAdvertEnded() {
@@ -603,7 +701,7 @@ var BirkhillTv = (function () {
     v = document.getElementById("advert");
     if (!v || !v.addEventListener) return;
     v.addEventListener("ended", function () { onAdvertEnded(); }, false);
-    v.addEventListener("error", function () { onAdvertEnded(); }, false);
+    v.addEventListener("error", function () { onAdvertFailed(); }, false);
     v.addEventListener("stalled", function () { onAdvertStalled(); }, false);
     v.addEventListener("playing", function () { clearAdvertStallTimer(); }, false);
     v.addEventListener("loadedmetadata", function () {
@@ -659,6 +757,8 @@ var BirkhillTv = (function () {
       v = document.getElementById("advert");
       if (!v) return;
       hookAdvertEnded();
+      watchAdvertHour();
+      syncAdvertToHour();
       try { v.loop = false; } catch (e0) {}
       try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
       applyAdvertAudio(v);
