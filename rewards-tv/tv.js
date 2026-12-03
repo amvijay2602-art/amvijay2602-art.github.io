@@ -272,14 +272,14 @@ var BirkhillTv = (function () {
     html += '<div id="tvposter' + index + '" style="display:' + (visible ? "block" : "none") + ';">\n';
     html += '<table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
     html += '<td align="center" valign="middle" bgcolor="#0b1c14" style="padding:18px 12px;">\n';
-    html += '<table width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff">\n';
+    html += '<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;">\n';
     if (!upload) {
       html += '<tr><td align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
       html += '<img src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
       html += "</td></tr>\n";
     }
     html += '<tr><td align="center" valign="middle" bgcolor="#ffffff" height="430" style="position:relative;padding:10px;">\n';
-    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0">\n';
+    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0" style="max-width:100%;height:auto;">\n';
     else html += '<div style="font-size:28px;color:#5c564c;padding:48px;">No picture</div>\n';
     if (upload && p.addLogo) {
       html += '<div style="position:absolute;left:16px;top:16px;background:#ffffff;padding:4px;">\n';
@@ -377,7 +377,7 @@ var BirkhillTv = (function () {
       stage.id = "slides";
       document.body.insertBefore(stage, document.body.firstChild);
     }
-    stage.style.cssText = "position:absolute;left:0;top:0;width:66%;height:100%;background:#0b1c14;z-index:2;";
+    stage.style.cssText = "position:absolute;left:0;top:0;width:" + (advertClipIsBig(advertIndex) ? "48%" : "66%") + ";height:100%;background:#0b1c14;z-index:2;overflow:hidden;";
     stage.innerHTML = html;
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
@@ -390,6 +390,7 @@ var BirkhillTv = (function () {
     slidesOn = true;
     showPoster(0);
     armSlides();
+    applyAdvertSize(advertIndex);
   }
 
   function acceptHighlights(data) {
@@ -481,7 +482,12 @@ var BirkhillTv = (function () {
   }
 
   var ADVERT_VOL = 0.5;
-  var ADVERT_CLIPS = ["advert.mp4", "advert2.mp4", "advert3.mp4"];
+  var ADVERT_CLIPS = [
+    { src: "advert.mp4", big: false },
+    { src: "advert2.mp4", big: false },
+    { src: "advert3.mp4", big: false },
+    { src: "advert4.mp4", big: true }
+  ];
   var advertIndex = 0;
   var advertEndedHooked = false;
   var mediaUnlocked = false;
@@ -570,7 +576,67 @@ var BirkhillTv = (function () {
 
   /* One clip for the whole wall-clock hour, then the next, cycling.
      Index is hours-since-epoch in the TV's local time, so a reload keeps
-     the same clip until the hour changes. */
+     the same clip until the hour changes.
+     Each entry may be a filename string or { src: "file.mp4", big: true }.
+     big:true grows the corner box to about half the screen. */
+  function advertClipSrc(i) {
+    var c;
+    var n = ADVERT_CLIPS.length;
+    if (!n) return "";
+    i = ((i % n) + n) % n;
+    c = ADVERT_CLIPS[i];
+    if (typeof c === "string") return c;
+    return (c && c.src) ? c.src : "";
+  }
+
+  function advertClipIsBig(i) {
+    var c;
+    var n = ADVERT_CLIPS.length;
+    if (!n) return false;
+    i = ((i % n) + n) % n;
+    c = ADVERT_CLIPS[i];
+    if (!c || typeof c === "string") return false;
+    return !!c.big;
+  }
+
+  function setBodyClass(name, on) {
+    var body;
+    var cn;
+    var has;
+    var parts;
+    var i;
+    var out;
+    if (typeof document === "undefined" || !document.body) return;
+    body = document.body;
+    cn = body.className ? String(body.className) : "";
+    has = (" " + cn + " ").indexOf(" " + name + " ") !== -1;
+    if (on && !has) {
+      body.className = cn ? (cn + " " + name) : name;
+    } else if (!on && has) {
+      parts = cn.split(/\s+/);
+      out = [];
+      for (i = 0; i < parts.length; i++) {
+        if (parts[i] && parts[i] !== name) out.push(parts[i]);
+      }
+      body.className = out.join(" ");
+    }
+  }
+
+  function applyAdvertSize(i) {
+    var big = advertClipIsBig(i);
+    var stage;
+    var content;
+    setBodyClass("advertbig", big);
+    try {
+      stage = document.getElementById("slides");
+      if (stage && stage.style) stage.style.width = big ? "48%" : "66%";
+    } catch (e0) {}
+    try {
+      content = document.getElementById("tvcontent");
+      if (content && content.style) content.style.paddingRight = big ? "52%" : "34%";
+    } catch (e1) {}
+  }
+
   function advertHourIndex() {
     var d;
     var ms;
@@ -597,8 +663,9 @@ var BirkhillTv = (function () {
     advertIndex = ((i % ADVERT_CLIPS.length) + ADVERT_CLIPS.length) % ADVERT_CLIPS.length;
     try { v.loop = false; } catch (e0) {}
     try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
-    try { v.src = ADVERT_CLIPS[advertIndex]; } catch (e2) {}
+    try { v.src = advertClipSrc(advertIndex); } catch (e2) {}
     try { if (typeof v.load === "function") v.load(); } catch (e3) {}
+    applyAdvertSize(advertIndex);
     applyAdvertAudio(v);
     armAdvertWatchdog(v);
     if (shouldPlay && typeof v.play === "function") {
@@ -759,6 +826,7 @@ var BirkhillTv = (function () {
       hookAdvertEnded();
       watchAdvertHour();
       syncAdvertToHour();
+      applyAdvertSize(advertIndex);
       try { v.loop = false; } catch (e0) {}
       try { if (v.removeAttribute) v.removeAttribute("loop"); } catch (e1) {}
       applyAdvertAudio(v);
