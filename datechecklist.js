@@ -173,11 +173,15 @@
     groups.forEach(function (g) {
       if (!g.due) return;
       dueKeys[g.key] = 1;
-      opts.push({ key: g.key, name: g.name + " (due today)", kind: g.kind || (g.key === "bread" ? "bread" : "list"), days: g.days, pids: g.pids, id: g.id, group: g });
+      opts.push({ key: g.key, name: g.name + " (due today)", kind: g.kind || (g.key === "bread" ? "bread" : g.key === "shortlife" ? "shortlife" : "list"), days: g.days, pids: g.pids, id: g.id, group: g });
     });
     if (!dueKeys.bread) {
       var bread = groups.filter(function (g) { return g.key === "bread"; })[0];
       if (bread) opts.push({ key: "bread", name: bread.name + " (next " + (bread.next || "") + ")", kind: "bread", days: bread.days, pids: bread.pids, group: bread });
+    }
+    if (!dueKeys.shortlife) {
+      var sl = groups.filter(function (g) { return g.key === "shortlife"; })[0];
+      if (sl) opts.push({ key: "shortlife", name: sl.name + " (next " + (sl.next || "") + ")", kind: "shortlife", days: sl.days, pids: sl.pids, group: sl });
     }
     customLists().forEach(function (L) {
       if (dueKeys[L.key]) return;
@@ -258,7 +262,7 @@
     if (!el || !DATA) return;
     var groups = liveGroups();
     var due = groups.filter(function (g) { return g.due; });
-    var off = groups.filter(function (g) { return !g.due && (g.key === "bread" || String(g.key || "").indexOf("list:") === 0); });
+    var off = groups.filter(function (g) { return !g.due && (g.key === "bread" || g.key === "shortlife" || String(g.key || "").indexOf("list:") === 0); });
     el.classList.remove("hidden");
     var h = "";
     if (due.length) {
