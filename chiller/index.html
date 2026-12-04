@@ -1126,6 +1126,8 @@
       text-align: right;
       color: #7f0000;
     }
+      /* Date stock update (staged 4 Dec 2026): staff tick when the shelf count is ALL the stock */
+    .all-stock{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:10px 12px;border:2px solid #17643F;border-radius:12px;background:#f3faf5;font-size:16px;font-weight:700;color:#18342A}.all-stock input{width:26px;height:26px;flex:0 0 26px;accent-color:#17643F}
   </style>
 
 
@@ -1552,7 +1554,7 @@
   <script src="../secure-data.js"></script>
   <script src="../login.js"></script>
   <script src="../scanned-list.js"></script>
-  <script src="../datecount.js?v=20261123sk"></script>
+  <script src="../datecount.js?v=20261204all"></script>
   <script src="../barcode-scan.js"></script>
   <script>
     const ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
@@ -2429,6 +2431,7 @@
           '<div class="dc-qty-wrap"><span class="dc-qty-label">On shelf now (count all)</span><div class="dc-qty"><button type="button" class="dc-minus" aria-label="One less">&minus;</button>' +
           '<input class="dc-shelf p20-shelf" type="number" inputmode="numeric" min="0" step="1" placeholder="How many?" aria-label="Quantity on shelf" value="' + shelfNow + '">' +
           '<button type="button" class="dc-plus" aria-label="One more">+</button></div></div></div>' +
+          '<label class="all-stock"><input type="checkbox" class="p20-all"> This is all the stock (none in the back room)</label>' +
           '<label class="p20-photo">📷 ' + photoHint + '<input class="p20-photo-input" type="file" accept="image/*" capture="environment"></label>' +
           (p20Photos[key] ? '<img class="p20-photoprev" alt="Date photo" src="' + p20Photos[key] + '" style="display:block">' : '<img class="p20-photoprev" alt="Date photo">') +
           '<div class="p20-actions four">' +
@@ -2511,7 +2514,7 @@
       if (shelfRaw !== "" && !isNaN(Number(shelfRaw)) && Number(shelfRaw) === 0) {
         // Zero count: Out of Stock, skip the date, save and go to the next product. Till not changed.
         p20SetErr(li, "");
-        if (dc) dc.count(dcItemP20(item), 0, "", "OOS", 0);
+        if (dc) dc.count(dcItemP20(item), 0, "", "OOS", 0, { all: !!(li.querySelector(".p20-all") && li.querySelector(".p20-all").checked) });
         p20Results[n] = { result: "OOS", date: "", qty: "0", shelf: 0, time: nowLondonTime(), at: Date.now() };
         p20SaveResults();
         addDateListItem({ name: item.name, barcode: item.barcode || "", lines: [], result: "OOS", time: nowLondonTime(), at: Date.now() });
@@ -2542,7 +2545,7 @@
         if (item.expected_qty != null && item.expected_qty !== "" && item.dated_qty) {
           postDateConfirm(item, item.expected_qty, Number(shelfRaw), item.dated_qty, item.sold_since);
         }
-        if (dc) dc.count(dcItemP20(item), Number(shelfRaw), dateVal, result, Number(qtyVal));
+        if (dc) dc.count(dcItemP20(item), Number(shelfRaw), dateVal, result, Number(qtyVal), { all: !!(li.querySelector(".p20-all") && li.querySelector(".p20-all").checked) });
         p20Results[n] = { result: result, date: dateVal, qty: qtyVal, shelf: Number(shelfRaw), time: nowLondonTime(), at: Date.now() };
         dcUpdate();
         p20SaveResults();

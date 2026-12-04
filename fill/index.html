@@ -265,7 +265,12 @@
   }
   function renderSetup() {
     var T = FL.trial, ls = localSets(), host = $("setupPanel");
-    var html = "<div class='card'><h2>Set up shelves</h2><div class='rm' style='font-size:.85rem'>One line per product. <b>Shelf holds</b> is how many fit on the shelf when it is full. <b>Fill when down to</b> is when to ask for a fill (blank = half the shelf). <b>Back room</b> is optional: leave it blank and it is worked out from the till stock. Saving counts the shelf as full now.</div></div>";
+    // Back room now (4 Dec 2026): till stock minus Shelf holds, never below 0; till stock when Shelf holds is blank.
+    // Shown greyed as the placeholder only: a typed number still overrides it, and a typed 0 still means no back room stock.
+    function backNow(stock, cap) { var st = Math.max(0, Number(stock) || 0), c = parseInt(cap, 10); return c >= 1 ? Math.max(0, st - c) : st; }
+    function backHint(stock, cap) { var c = parseInt(cap, 10), st = Number(stock) || 0;
+      return "Back room now: " + backNow(stock, cap) + (c >= 1 ? " (till " + st + " minus shelf " + c + ")" : " (till stock, no Shelf holds yet)"); }
+    var html = "<div class='card'><h2>Set up shelves</h2><div class='rm' style='font-size:.85rem'>One line per product. <b>Shelf holds</b> is how many fit on the shelf when it is full. <b>Fill when down to</b> is when to ask for a fill (blank = half the shelf). <b>Back room</b> is optional: the grey number is the till stock minus Shelf holds. Leave it blank to use that, or type your own count. Saving counts the shelf as full now.</div></div>";
     (T.items || []).forEach(function (it) {
       var cur = ls[String(it.pid)] || (it.cap ? { cap: it.cap, fillat: it.fillat, back: it.setup_back } : null);
       var lsx = ls[String(it.pid)], isNb = lsx ? !!lsx.noback : it.status === "noback";
@@ -276,7 +281,8 @@
         "<div class='rm' style='margin-top:-2px'>Tick if nothing is kept in a store room. Shelf holds is not needed, and it is left off the fill lists until you untick it.</div>" +
         "<div class='in" + (isNb ? " off" : "") + "'><label>Shelf holds<input type='number' inputmode='numeric' min='1' step='1' data-f='cap' value='" + (cur ? cur.cap : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
         "<label>Fill when down to<input type='number' inputmode='numeric' min='0' step='1' data-f='fillat' placeholder='half' value='" + (cur ? cur.fillat : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
-        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='derived' value='" + (cur && cur.back > 0 ? cur.back : "") + "'" + (isNb ? " disabled" : "") + "></label></div>" +
+        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='" + backNow(it.stock, cur ? cur.cap : "") + "' value='" + (cur && cur.back > 0 ? cur.back : "") + "'" + (isNb ? " disabled" : "") + "></label></div>" +
+        "<div class='rm bkhint' data-bkhint style='margin-top:4px;font-size:.95rem'>" + backHint(it.stock, cur ? cur.cap : "") + "</div>" +
         "<button class='tbtn sv' type='button' data-save='" + it.pid + "'>Save setup</button><div class='srmsg'></div></div>";
     });
     html += "<button class='tbtn sec' type='button' id='closeSetup' style='width:100%;margin-bottom:12px'>Back to the fill list</button><div class='pmeta'>Saved as an append-only SHELFSET row in the shop sheet. The newest row for a product wins. Nothing is written to the till.</div>";
@@ -286,6 +292,14 @@
       cb.onchange = function () {
         var r = cb.closest("[data-srow]"); Array.prototype.forEach.call(r.querySelectorAll("input[type=number]"), function (i) { i.disabled = cb.checked; });
         r.querySelector(".in").classList.toggle("off", cb.checked);
+      };
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("input[data-f=cap]"), function (inp) {
+      inp.oninput = function () {
+        var r = inp.closest("[data-srow]"), it = T.items.filter(function (x) { return String(x.pid) === r.getAttribute("data-srow"); })[0];
+        if (!it) return;
+        r.querySelector("[data-f=back]").placeholder = backNow(it.stock, inp.value);
+        r.querySelector("[data-bkhint]").textContent = backHint(it.stock, inp.value);
       };
     });
     Array.prototype.forEach.call(host.querySelectorAll("[data-save]"), function (b) {

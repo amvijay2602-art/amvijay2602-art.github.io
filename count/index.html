@@ -99,6 +99,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
 .big { font-size:1.6rem; font-weight:800; color:var(--g); }
 .zoom img { width:100%; height:auto; border-radius:12px; }
 @media (min-width:700px) { .wtc { grid-template-columns:220px 1fr; } .pic { width:220px; height:220px; } .dgrid { grid-template-columns:1fr 1fr; } .stats { grid-template-columns:repeat(6,1fr); } }
+.all-stock{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:10px 12px;border:2px solid #17643F;border-radius:12px;background:#f3faf5;font-size:16px;font-weight:700;color:#18342A}.all-stock input{width:26px;height:26px;flex:0 0 26px;accent-color:#17643F}
 </style>
   <link rel="stylesheet" href="../scanned-list.css">
 </head>
@@ -169,6 +170,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
       <h3>How many? Count the shelf and the back room</h3>
       <div class="muted" id="oosHint">If you count 0, the date is skipped and this is saved as Out of Stock.</div>
       <div class="qty"><button id="minus" aria-label="Minus one">&minus;</button><input type="text" id="countIn" inputmode="numeric" autocomplete="off" aria-label="Counted quantity"><button id="plus" aria-label="Plus one">+</button></div>
+      <label class="all-stock"><input type="checkbox" id="allIn"> This is all the stock (none in the back room)</label>
       <div id="diffMsg"></div>
       <button class="btn warn hidden" id="recountBtn">Recount</button>
       <label class="f" for="heldIn">Held or removed (damaged, out of date), part of the total. Optional</label>
@@ -251,7 +253,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
   <script src="../secure-data.js"></script>
   <script src="../login.js"></script>
   <script src="../scanned-list.js"></script>
-  <script src="../datecount.js?v=20261123sk"></script>
+  <script src="../datecount.js?v=20261204all"></script>
 <script src="../discontinue.js?v=20261125dc"></script>
 <script src="../notfound.js?v=20261129nf"></script>
 <script>
@@ -1027,6 +1029,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
   function commit(r) {
     if (busy) return; busy = true;
     var it = item(), prevR = S.res[it.id];
+    r.all = r.status !== "skip" && !!($("allIn") && $("allIn").checked); if ($("allIn")) $("allIn").checked = false;
     r.scan = cur.scan || "skip"; r.code = cur.code || ""; r.dtype = r.status === "skip" ? "" : cur.dtype;
     r.batches = r.status === "skip" ? [] : cur.batches.filter(function (b) { return b.d; }).map(function (b) { return { d: b.d, q: b.q, u: b.u }; });
     r.till = Number(it.q) || 0; r.at = new Date().toISOString(); r.atText = londonTime(); r.staff = S.staff;
@@ -1037,7 +1040,7 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
     var first = r.batches[0];
     row("COUNT", [S.id, S.key, S.name, it.id, it.b[0] || "", it.n, it.s, "till " + r.till, "count " + (r.status === "skip" ? "SKIP" : r.count), "bb " + (first ? first.d : "none"),
       "scan " + r.scan + (r.code && r.scan !== "ok" ? "@" + r.code : ""), S.staff, "dtype " + (r.dtype || "-"), "batches " + r.batches.map(function (b) { return b.d + ":" + b.q; }).join(";"),
-      "held " + (r.held || 0), "note " + (r.note || ""), "edit " + (prevR ? "yes" : "no"), "stock " + (r.stock || "-"), "v2"], r.status === "skip" ? 0 : r.count, first ? first.d : londonISO());
+      "held " + (r.held || 0), "note " + (r.note || ""), "edit " + (prevR ? "yes" : "no"), "stock " + (r.stock || "-"), "all " + (r.all ? "yes" : "no"), "v2"], r.status === "skip" ? 0 : r.count, first ? first.d : londonISO());
     var bn = function (u) { for (var i = 0; i < r.batches.length; i++) if (r.batches[i].u === u) return i + 1; return 0; };
     r.photos = (r.status === "skip" ? cur.photos.filter(function (ph) { return !ph.nw; }) : cur.photos).map(function (ph) {
       if (ph.nw) { var n = bn(ph.u), b = n ? r.batches[n - 1] : null;

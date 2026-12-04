@@ -147,16 +147,16 @@
       "scan " + (r.st === "skip" ? "skip" : (item.scan || "ok")), s.staff, "dtype " + (r.st === "skip" ? "-" : (oos ? "oos" : (r.date ? "useby" : "nodate"))),
       "batches " + (r.st === "counted" && r.date ? r.date + ":" + bq : ""), "held " + (r.held || 0),
       "note " + (r.st === "skip" ? "Skipped at date check" : (oos ? "Out of Stock, date skipped" : "Date check " + (r.result || "OK"))), "edit " + (edit ? "yes" : "no"),
-      "stock " + (oos ? "Out of Stock" : "-"), "v2"],
+      "stock " + (oos ? "Out of Stock" : "-"), "all " + (r.all ? "yes" : "no"), "v2"],   // all yes: staff say this is all the stock (no back room)
       r.st === "skip" ? 0 : r.count, r.date || londonISO());
   };
-  DC.prototype.count = function (item, qty, dateIso, result, batchQty) {
+  DC.prototype.count = function (item, qty, dateIso, result, batchQty, opts) {
     var s = this.ensure(); var prev = s.res[item.key];
     var q = Math.max(0, Math.round(Number(qty) || 0));
     var b = batchQty == null || batchQty === "" ? q : Math.max(0, Number(batchQty) || 0);
     if (q === 0) dateIso = "";   // zero count never carries a date
     var r = { st: "counted", count: q, date: dateIso || "", result: result || "OK", batch: Math.min(b, q), held: result === "REMOVE" ? Math.min(b, q) : 0,
-              name: item.name, inList: !!item.inList || !!(prev && prev.inList), at: Date.now() };
+              name: item.name, inList: !!item.inList || !!(prev && prev.inList), at: Date.now(), all: !!(opts && opts.all) };
     s.res[item.key] = r; this.save(s); this._row(s, item, r, !!prev);
     this._hist(s, item, r, "Done");
     return r;
