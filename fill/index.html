@@ -86,6 +86,7 @@
     .srow .in label { flex: 1; font-size: .72rem; font-weight: 800; color: #5b6573; }
     .srow .in input { width: 100%; min-height: 44px; border: 1px solid #c9d6ce; border-radius: 10px; padding: 6px; font-size: 16px; font-weight: 800; text-align: center; margin-top: 2px; background: #fffdf5; }
     .srow .sv { width: 100%; margin-top: 8px; }
+    .srow .in.off { opacity: .45; }
   </style>
   <link rel="stylesheet" href="../scanned-list.css">
 </head>
@@ -189,7 +190,11 @@
     var pid = String(it.pid), ls = localSets()[pid], ld = localDone()[pid], pend = pendingPids()[pid], b = basisMs();
     var setNew = ls && (Date.parse(ls.t) > b || pend), doneNew = ld && (Date.parse(ld.t) > b || pend);
     var o = Object.assign({}, it);
-    if (setNew && (!doneNew || Date.parse(ls.t) >= Date.parse(ld.t))) {
+    if (setNew && ls.noback) {
+      o.status = "noback"; o.noback_by = ls.by; o.noback_display = "just now"; o.stock_at_mark = ls.stock; o.fill = 0;
+    } else if (setNew && ls.clear) {
+      ["cap", "fillat", "shelf", "back", "fill", "since", "anchor", "setup_back"].forEach(function (k) { delete o[k]; }); o.status = "needs_setup";
+    } else if (setNew && (!doneNew || Date.parse(ls.t) >= Date.parse(ld.t))) {
       o.cap = ls.cap; o.fillat = ls.fillat; o.shelf = ls.cap; o.setup_back = ls.back; o.back_basis = ls.back != null ? "counted" : "derived";
       o.back = ls.back != null ? ls.back : Math.max(0, it.stock - ls.cap); o.fill = 0; o.status = "ok"; o.since = 0; o.local = "setup saved just now, shelf counted as full";
     } else if (doneNew && it.cap) {
@@ -218,17 +223,35 @@
       return "<div class='tcard need'>" + head + "<div class='rf' style='color:#8a4b08'>Shelf low, back room empty</div><div class='rm'>Check the store room, or order more.</div></div></div>" + bar + f3 + "<div class='rm'>" + esc(since) + warn + "</div></div>";
     return "<div class='tcard'>" + head + "<div class='rm'>Shelf about " + o.shelf + " of " + o.cap + " (fill at " + o.fillat + "). Back room " + o.back + ". " + esc(since) + warn + "</div></div><span class='tag'>OK</span></div></div>";
   }
+  function nobackCard(o) {
+    var hint = (o.stock_at_mark != null && o.stock > o.stock_at_mark) ? "<div class='msg warn' style='margin-top:6px'>Stock arrived? Till stock is now " + o.stock + " (was " + o.stock_at_mark + " when marked). Tap Set up to put it back on a shelf.</div>" : "";
+    return "<div class='tcard' style='margin:0 0 8px'><div class='top'><div class='rb'><div class='rn'>" + esc(o.name) + "</div><div class='rm'>Marked no back room stock by " + esc(o.noback_by || "staff") + " " + esc(o.noback_display || "") + " &middot; till stock " + o.stock + "</div></div>" +
+      "<button class='tbtn sec' type='button' data-nbundo='" + o.pid + "' data-n='" + esc(o.name) + "'>Undo</button><button class='tbtn' type='button' data-setup='" + o.pid + "'>Set up</button></div>" + hint + "</div>";
+  }
+  function clearNoback(pid) {
+    var all = (FL.trial.items || []).concat(FL.noback_other || []), it = all.filter(function (x) { return String(x.pid) === String(pid); })[0]; if (!it) return;
+    if (!confirm("Put " + it.name + " back to Needs setup?")) return;
+    var by = clean(staff() || "staff");
+    row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | clear | Fill list | " + by, 0);
+    var d = jget(K.set, {}); d[pid] = { t: new Date().toISOString(), clear: true, by: by, name: it.name }; jset(K.set, d);
+    render();
+  }
   function trialDue(o) { return o.status === "due"; }
   function renderTrial() {
     var T = FL.trial; var host = $("trial");
     if (!T || !T.items || !T.items.length) { host.innerHTML = ""; return 0; }
     var items = T.items.map(eff), due = items.filter(trialDue), noback = items.filter(function (o) { return o.status === "due_no_back"; }),
         need = items.filter(function (o) { return o.status === "needs_setup"; }), ok = items.filter(function (o) { return o.status === "ok"; });
+    var nb = items.filter(function (o) { return o.status === "noback"; }).concat((FL.noback_other || []).filter(function (o) { return !(localSets()[String(o.pid)] && localSets()[String(o.pid)].clear && Date.parse(localSets()[String(o.pid)].t) > basisMs()); }));
     var html = "<div class='tsec'><div class='thead'><h2>" + esc(T.title || "Shelf trial") + "</h2><span class='count' style='float:none'>" + due.length + "</span><button class='tbtn sec' type='button' id='openSetup'>Set up shelves</button></div>";
     if (need.length) html += "<div class='pmeta' style='padding:0 14px 8px'>" + need.length + " of " + items.length + " lines need setup before they can ask for a fill.</div>";
     var order = due.sort(function (a, b) { return b.sold7 - a.sold7; }).concat(noback, need, ok);
-    html += order.map(trialCard).join("") + "</div>";
+    html += order.map(trialCard).join("");
+    if (nb.length) html += "<details class='nbk' style='margin:0 10px 8px'><summary style='font-weight:800;padding:10px 4px;min-height:44px;cursor:pointer'>No back room stock (" + nb.length + ")</summary>" + nb.map(nobackCard).join("") +
+      "<div class='pmeta'>These are left off the fill lists. Undo puts a line back to Needs setup. Or tick off No back room stock on Set up shelves and enter the shelf.</div></details>";
+    html += "</div>";
     host.innerHTML = html;
+    Array.prototype.forEach.call(host.querySelectorAll("[data-nbundo]"), function (b) { b.onclick = function () { clearNoback(b.getAttribute("data-nbundo")); }; });
     $("openSetup").onclick = function () { focusPid = null; showSetup(true); };
     Array.prototype.forEach.call(host.querySelectorAll("[data-setup]"), function (b) { b.onclick = function () { focusPid = b.getAttribute("data-setup"); showSetup(true); }; });
     Array.prototype.forEach.call(host.querySelectorAll("[data-tdone]"), function (b) {
@@ -245,21 +268,40 @@
     var html = "<div class='card'><h2>Set up shelves</h2><div class='rm' style='font-size:.85rem'>One line per product. <b>Shelf holds</b> is how many fit on the shelf when it is full. <b>Fill when down to</b> is when to ask for a fill (blank = half the shelf). <b>Back room</b> is optional: leave it blank and it is worked out from the till stock. Saving counts the shelf as full now.</div></div>";
     (T.items || []).forEach(function (it) {
       var cur = ls[String(it.pid)] || (it.cap ? { cap: it.cap, fillat: it.fillat, back: it.setup_back } : null);
+      var lsx = ls[String(it.pid)], isNb = lsx ? !!lsx.noback : it.status === "noback";
+      if (cur && (cur.noback || cur.clear)) cur = null;
       var pic = it.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(it.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
       html += "<div class='srow' data-srow='" + it.pid + "'><div class='top' style='display:flex;gap:10px;align-items:center'><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(it.name) + "</div><div class='rm'>" + esc(it.area) + " &middot; barcode " + esc(it.bc) + "<br>Pack of " + (it.pack || "?") + " &middot; till stock " + it.stock + " &middot; sold " + it.sold7 + " in 7 days</div></div></div>" +
-        "<div class='in'><label>Shelf holds<input type='number' inputmode='numeric' min='1' step='1' data-f='cap' value='" + (cur ? cur.cap : "") + "'></label>" +
-        "<label>Fill when down to<input type='number' inputmode='numeric' min='0' step='1' data-f='fillat' placeholder='half' value='" + (cur ? cur.fillat : "") + "'></label>" +
-        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='derived' value='" + (cur && cur.back != null ? cur.back : "") + "'></label></div>" +
+        "<label class='nbl' style='display:flex;gap:10px;align-items:center;margin-top:8px;min-height:44px;font-weight:800;font-size:.95rem'><input type='checkbox' data-f='noback' style='width:26px;height:26px;min-height:0'" + (isNb ? " checked" : "") + "> No back room stock</label>" +
+        "<div class='rm' style='margin-top:-2px'>Tick if nothing is kept in a store room. Shelf holds is not needed, and it is left off the fill lists until you untick it.</div>" +
+        "<div class='in" + (isNb ? " off" : "") + "'><label>Shelf holds<input type='number' inputmode='numeric' min='1' step='1' data-f='cap' value='" + (cur ? cur.cap : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
+        "<label>Fill when down to<input type='number' inputmode='numeric' min='0' step='1' data-f='fillat' placeholder='half' value='" + (cur ? cur.fillat : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
+        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='derived' value='" + (cur && cur.back > 0 ? cur.back : "") + "'" + (isNb ? " disabled" : "") + "></label></div>" +
         "<button class='tbtn sv' type='button' data-save='" + it.pid + "'>Save setup</button><div class='srmsg'></div></div>";
     });
     html += "<button class='tbtn sec' type='button' id='closeSetup' style='width:100%;margin-bottom:12px'>Back to the fill list</button><div class='pmeta'>Saved as an append-only SHELFSET row in the shop sheet. The newest row for a product wins. Nothing is written to the till.</div>";
     host.innerHTML = html;
     $("closeSetup").onclick = function () { showSetup(false); };
+    Array.prototype.forEach.call(host.querySelectorAll("input[data-f=noback]"), function (cb) {
+      cb.onchange = function () {
+        var r = cb.closest("[data-srow]"); Array.prototype.forEach.call(r.querySelectorAll("input[type=number]"), function (i) { i.disabled = cb.checked; });
+        r.querySelector(".in").classList.toggle("off", cb.checked);
+      };
+    });
     Array.prototype.forEach.call(host.querySelectorAll("[data-save]"), function (b) {
       b.onclick = function () {
         var pid = b.getAttribute("data-save"), rowEl = host.querySelector("[data-srow='" + pid + "']"), msg = rowEl.querySelector(".srmsg");
         var cap = parseInt(rowEl.querySelector("[data-f=cap]").value, 10), fa = rowEl.querySelector("[data-f=fillat]").value.trim(), bk = rowEl.querySelector("[data-f=back]").value.trim();
         var it = T.items.filter(function (x) { return String(x.pid) === pid; })[0];
+        var nbox = rowEl.querySelector("[data-f=noback]").checked, backZero = bk !== "" && parseInt(bk, 10) === 0;
+        if (nbox || backZero) {   // no back room stock (a typed back room of 0 means the same)
+          var by0 = clean(staff() || "staff");
+          row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | noback | stock " + it.stock + " | Fill list | " + by0, 0);
+          var d0 = jget(K.set, {}); d0[pid] = { t: new Date().toISOString(), noback: true, stock: it.stock, by: by0, name: it.name }; jset(K.set, d0);
+          var ld0 = jget(K.done, {}); delete ld0[pid]; jset(K.done, ld0);
+          msg.innerHTML = "<div class='msg ok'>Saved \u2713 No back room stock. It is off the fill list until you set the shelf up again, or tap Undo on the main page.</div>";
+          rowEl.querySelector("[data-f=noback]").checked = true; return;
+        }
         if (!(cap >= 1)) { msg.innerHTML = "<div class='msg err'>Enter how many fit on the shelf (1 or more).</div>"; return; }
         var fillat = fa === "" ? Math.floor(cap / 2) : parseInt(fa, 10);
         if (!(fillat >= 0) || fillat >= cap) { msg.innerHTML = "<div class='msg err'>Fill when down to must be less than the shelf holds.</div>"; return; }
