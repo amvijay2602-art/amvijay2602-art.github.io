@@ -35,6 +35,7 @@
     if (/\/paper\/?$/.test(p)) return "paper";
     if (/\/stockin\/?$/.test(p)) return "stockin";
     if (/\/shelf\/?$/.test(p)) return "shelf";
+    if (/\/fill\/?$/.test(p)) return "fill";
     return "home";
   }
   function stockUrl() {
