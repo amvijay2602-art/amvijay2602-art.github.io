@@ -87,6 +87,20 @@
     .srow .in input { width: 100%; min-height: 44px; border: 1px solid #c9d6ce; border-radius: 10px; padding: 6px; font-size: 16px; font-weight: 800; text-align: center; margin-top: 2px; background: #fffdf5; }
     .srow .sv { width: 100%; margin-top: 8px; }
     .srow .in.off { opacity: .45; }
+    .dpick { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); padding: 12px; margin: 0 0 12px; }
+    .dpick h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-bottom: 6px; }
+    .chip { flex: 0 0 auto; scroll-snap-align: start; border: 2px solid var(--bk-line); background: #eef5f0; color: var(--bk-ink); border-radius: 999px; padding: 8px 12px; min-height: 44px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .chip.on { background: var(--bk-g); border-color: var(--bk-g); color: #fff; }
+    .chip.done { background: #e8f6ec; border-color: #9bcfae; color: #1b7a3d; }
+    .chip.on.done { background: var(--bk-g); color: #fff; border-color: var(--bk-g); }
+    .chip .c { background: var(--bk-o); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 13px; }
+    .chip.done .c { background: #1b7a3d; } .chip.on .c { background: #fff; color: var(--bk-g); }
+    .dcard { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 12px; padding-bottom: 4px; }
+    .dcard .dh { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; } .dcard .dh h2 { margin: 0; flex: 1; font-size: 1.12rem; }
+    .dbtn { width: calc(100% - 20px); margin: 4px 10px 10px; min-height: 56px; border: 0; border-radius: 14px; background: var(--bk-g); color: #fff; font-weight: 800; font-size: 1.05rem; }
+    .dbtn.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); }
+    .rm, .pmeta, .how { font-size: 14px; }
   </style>
   <link rel="stylesheet" href="../scanned-list.css">
 </head>
@@ -96,6 +110,7 @@
   <div class="sub" id="sub">Shelves to top up from the store room, busiest first</div>
   <div id="pill" class="pill hidden"></div>
   <div id="notice"></div>
+  <div id="deptPick" class="dpick hidden"></div>
   <div id="setupPanel" class="hidden"></div>
   <div id="trial"></div>
   <div id="areas"></div>
@@ -120,7 +135,7 @@
 (function () {
   "use strict";
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
-  var K = { queue: "birkhill-fill-queue-v1", done: "birkhill-fill-done-v1", set: "birkhill-fill-set-v1" };
+  var K = { queue: "birkhill-fill-queue-v1", done: "birkhill-fill-done-v1", set: "birkhill-fill-set-v1", dept: "birkhill-fill-dept-v1", dsel: "birkhill-fill-dsel-v1" };
   var SHOW = 12, shown = {};
   function $(id) { return document.getElementById(id); }
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -237,12 +252,15 @@
     render();
   }
   function trialDue(o) { return o.status === "due"; }
-  function renderTrial() {
+  function renderTrial(fd) {
     var T = FL.trial; var host = $("trial");
     if (!T || !T.items || !T.items.length) { host.innerHTML = ""; return 0; }
-    var items = T.items.map(eff), due = items.filter(trialDue), noback = items.filter(function (o) { return o.status === "due_no_back"; }),
+    if (fd && !T.items.some(function (o) { return dg(o) === fd; })) { host.innerHTML = ""; return 0; }
+    var items = T.items.map(eff);
+    if (fd) items = items.filter(function (o) { return dg(o) === fd; });
+    var due = items.filter(trialDue), noback = items.filter(function (o) { return o.status === "due_no_back"; }),
         need = items.filter(function (o) { return o.status === "needs_setup"; }), ok = items.filter(function (o) { return o.status === "ok"; });
-    var nb = items.filter(function (o) { return o.status === "noback"; }).concat((FL.noback_other || []).filter(function (o) { return !(localSets()[String(o.pid)] && localSets()[String(o.pid)].clear && Date.parse(localSets()[String(o.pid)].t) > basisMs()); }));
+    var nb = items.filter(function (o) { return o.status === "noback"; }).concat(fd ? [] : (FL.noback_other || []).filter(function (o) { return !(localSets()[String(o.pid)] && localSets()[String(o.pid)].clear && Date.parse(localSets()[String(o.pid)].t) > basisMs()); }));
     var html = "<div class='tsec'><div class='thead'><h2>" + esc(T.title || "Shelf trial") + "</h2><span class='count' style='float:none'>" + due.length + "</span><button class='tbtn sec' type='button' id='openSetup'>Set up shelves</button></div>";
     if (need.length) html += "<div class='pmeta' style='padding:0 14px 8px'>" + need.length + " of " + items.length + " lines need setup before they can ask for a fill.</div>";
     var order = due.sort(function (a, b) { return b.sold7 - a.sold7; }).concat(noback, need, ok);
@@ -260,7 +278,7 @@
     return due.length;
   }
   function showSetup(on) {
-    setupOpen = on; $("setupPanel").classList.toggle("hidden", !on); $("trial").classList.toggle("hidden", on); $("areas").classList.toggle("hidden", on);
+    setupOpen = on; $("deptPick").classList.toggle("hidden", on); $("setupPanel").classList.toggle("hidden", !on); $("trial").classList.toggle("hidden", on); $("areas").classList.toggle("hidden", on);
     if (on) { renderSetup(); window.scrollTo(0, 0); if (focusPid) { var el = document.querySelector("[data-srow='" + focusPid + "']"); if (el) el.scrollIntoView({ block: "center" }); } } else render();
   }
   function renderSetup() {
@@ -337,11 +355,88 @@
     return "<li><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(it.name) + "</div><div class='rf'>Fill " + it.fill + " from store</div>" +
       "<div class='rm'>" + esc(meta.join("  \u00b7  ")) + "</div></div><button class='tick' type='button' data-pid='" + it.pid + "'>&#10003; Done</button></li>";
   }
+
+  // ---- fill by department (merged till departments, one scrolling row of chips)
+  function dg(o) { return o.dgroup || o.dept || "Other"; }
+  function londonDay(ms) { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms)); }
+  function curDept() { var s = jget(K.dsel, null); return (s && s.date === londonISO() && s.name) ? s.name : "All"; }
+  function setDept(n) { jset(K.dsel, { date: londonISO(), name: n }); render(); }
+  function urgency(it) { return (it.since || 0) / Math.max(1, it.case || 1); }
+  // Department done today: the published FILLDEPT rows, plus anything saved on this phone that the data has not caught up with.
+  function deptPending(name) {
+    var p = false; jget(K.queue, []).forEach(function (o) { var n = o.name || ""; if (n.indexOf("FILLDEPT: " + name + " |") === 0 || n.indexOf("FILLDEPTUNDO: " + name + " |") === 0) p = true; });
+    return p;
+  }
+  function deptDone(name) {
+    var today = londonISO(), l = jget(K.dept, {})[name];
+    if (l && londonDay(Date.parse(l.t)) === today && (Date.parse(l.t) > basisMs() || deptPending(name))) return l.on ? { by: l.by, left: l.left, time: londonTime(new Date(l.t)), local: true } : null;
+    if (FL.today !== today) return null;   // the published list is from another day
+    var s = (FL.dept_done || {})[name]; return s ? { by: s.by, left: s.left, time: s.time } : null;
+  }
+  function markDept(name, left) {
+    if (left > 0 && !confirm(left + " line" + (left === 1 ? " is" : "s are") + " not ticked. They stay on the list. Mark " + name + " done for today anyway?")) return;
+    var by = clean(staff() || "staff");
+    row("FILLDEPT: " + clean(name) + " | Fill list | " + by, left);
+    var d = jget(K.dept, {}); d[name] = { t: new Date().toISOString(), on: true, by: by, left: left }; jset(K.dept, d); render();
+  }
+  function unmarkDept(name) {
+    var by = clean(staff() || "staff");
+    row("FILLDEPTUNDO: " + clean(name) + " | Fill list | " + by, 0);
+    var d = jget(K.dept, {}); d[name] = { t: new Date().toISOString(), on: false, by: by, left: 0 }; jset(K.dept, d); render();
+  }
+  function deptLines() {   // every line to fill right now, estimate list plus due trial lines, with its department
+    var est = [];
+    FL.areas.forEach(function (a) { a.items.forEach(function (it) { if (!hiddenLocally(String(it.pid))) est.push(it); }); });
+    var tdue = ((FL.trial && FL.trial.items) || []).map(eff).filter(trialDue);
+    return { est: est, tdue: tdue };
+  }
+  function renderPicker(L, sel) {
+    var counts = {}, order = [];
+    L.est.concat(L.tdue).forEach(function (o) { var k = dg(o); if (!(k in counts)) { counts[k] = 0; order.push(k); } counts[k]++; });
+    order.sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    var total = L.est.length + L.tdue.length, host = $("deptPick");
+    if (!order.length || setupOpen) { host.classList.add("hidden"); return; }
+    host.classList.remove("hidden");
+    var html = "<h2>Fill by department</h2><div class='chips' id='chipRow'><button type='button' class='chip" + (sel === "All" ? " on" : "") + "' data-d='All'>All <span class='c'>" + total + "</span></button>";
+    order.forEach(function (k) {
+      var dn = deptDone(k);
+      html += "<button type='button' class='chip" + (sel === k ? " on" : "") + (dn ? " done" : "") + "' data-d='" + esc(k) + "'>" + (dn ? "&#10003; " : "") + esc(k) + " <span class='c'>" + counts[k] + "</span></button>";
+    });
+    host.innerHTML = html + "</div>";
+    var row0 = $("chipRow"); Array.prototype.forEach.call(row0.querySelectorAll(".chip"), function (b) { b.onclick = function () { setDept(b.getAttribute("data-d")); }; });
+    var on = row0.querySelector(".chip.on"); if (on && on.scrollIntoView) { try { row0.scrollLeft = Math.max(0, on.offsetLeft - 12); } catch (e) {} }
+  }
+  function deptView(L, sel, byPid) {
+    var lines = L.est.filter(function (it) { return dg(it) === sel; }).sort(function (a, b) { return urgency(b) - urgency(a); });
+    var tcount = L.tdue.filter(function (o) { return dg(o) === sel; }).length, left = lines.length + tcount, dn = deptDone(sel);
+    lines.forEach(function (it) { byPid[it.pid] = it; });
+    var html = "<div class='dcard'><div class='dh'><h2>" + esc(sel) + "</h2><span class='count' style='float:none'>" + left + " to fill</span></div>";
+    if (lines.length) html += "<div class='pmeta' style='padding:0 14px 8px'>Most urgent first: units sold since the last fill or delivery, compared with a case.</div><ul class='fl'>" + lines.map(itemHtml).join("") + "</ul>";
+    else if (!tcount) html += "<div class='empty' style='padding:4px 14px 12px'>Nothing left to fill in " + esc(sel) + ".</div>";
+    if (dn) html += "<div class='msg ok' style='margin:4px 10px 8px'>&#10003; " + esc(sel) + " marked done today by " + esc(dn.by || "staff") + " at " + esc(dn.time) + (dn.local ? " (sending)" : "") + (left ? ". " + left + " line" + (left === 1 ? " is" : "s are") + " still on the list." : "") + "</div><button class='dbtn sec' type='button' data-dundo='1'>Untick " + esc(sel) + "</button>";
+    else html += (left ? "<div class='msg warn' style='margin:4px 10px 8px'>" + left + " line" + (left === 1 ? "" : "s") + " not ticked. They stay on the list.</div>" : "") + "<button class='dbtn' type='button' data-ddone='1'>&#10003; Done with this department</button>";
+    return { html: html + "</div>", left: left };
+  }
+
   function render() {
     if (!FL) return;
     var host = $("areas"), total = 0, html = "";
-    var tdue = renderTrial(); total += tdue;
+    var L = deptLines(), sel = curDept();
+    var known = {}; L.est.concat(L.tdue).forEach(function (o) { known[dg(o)] = 1; });
+    var doneAny = ((FL.dept_done && Object.keys(FL.dept_done)) || []).concat(Object.keys(jget(K.dept, {})));
+    if (sel !== "All" && !known[sel] && doneAny.indexOf(sel) < 0) sel = "All";
+    renderPicker(L, sel);
     var byPid = {};
+    if (sel !== "All") {
+      var tdueSel = renderTrial(sel);
+      var V = deptView(L, sel, byPid);
+      host.innerHTML = V.html; $("sub").textContent = V.left + " item" + (V.left === 1 ? "" : "s") + " to fill in " + sel + ", most urgent first";
+      Array.prototype.forEach.call(host.querySelectorAll("button.tick"), function (b) { b.onclick = function () { var it = byPid[b.getAttribute("data-pid")]; if (it) markDone(it); }; });
+      var bd = host.querySelector("[data-ddone]"); if (bd) bd.onclick = function () { markDept(sel, V.left); };
+      var bu = host.querySelector("[data-dundo]"); if (bu) bu.onclick = function () { unmarkDept(sel); };
+      renderDone(); return;
+    }
+    var tdue = renderTrial(); total += tdue;
     FL.areas.forEach(function (a) {
       var items = a.items.filter(function (it) { return !hiddenLocally(String(it.pid)); });
       items.forEach(function (it) { byPid[it.pid] = it; });
