@@ -1,6 +1,6 @@
 {
- "updated": "4 December 2026, 6:49pm",
- "updated_iso": "2026-12-04T18:49:30+00:00",
+ "updated": "4 December 2026, 9:36pm",
+ "updated_iso": "2026-12-04T21:36:44+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -16463,6 +16463,52 @@
    ],
    "picture_ratios": [
     3.75
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15173",
+   "source": "till",
+   "title": "King Pot Noodle Bombay Badbo",
+   "deal": "Now \u00a31.00",
+   "normal": "\u00a31.99 each",
+   "end": "5 January 2027",
+   "end_iso": "2027-01-05T23:59:59+00:00",
+   "start_iso": "2026-12-04T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/5000118203695.jpg",
+   "note": "",
+   "pack": "114G",
+   "barcode": "5000118203695",
+   "barcodes": [
+    "5000118203695"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "King Pot Noodle Bombay Badbo 114G",
+   "promo_name": "Now Only \u00a31 O/d",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.99",
+   "save": "0.99",
+   "lines": [
+    {
+     "name": "King Pot Noodle Bombay Badbo",
+     "barcode": "5000118203695",
+     "price": "1.99",
+     "size": "114G",
+     "picture": "img/5000118203695.jpg",
+     "photo": "pimg/5000118203695.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000118203695.jpg"
+   ],
+   "picture_ratios": [
+    0.959
    ],
    "photo_source": "Parfetts"
   },
