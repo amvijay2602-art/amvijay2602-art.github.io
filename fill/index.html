@@ -65,6 +65,27 @@
     .how { font-size: .84rem; color: #3b4a43; line-height: 1.4; }
     .how b { color: var(--bk-ink); }
     .job-sync-bar { display: none !important; }
+    .tcard { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin: 0 10px 8px; background: #fff; }
+    .tcard .top { display: flex; gap: 10px; align-items: center; }
+    .tcard.need { background: #fffaf0; border-color: #e2b65a; }
+    .bar { height: 12px; background: #e6eee9; border-radius: 6px; overflow: hidden; margin: 8px 0 2px; position: relative; }
+    .bar i { display: block; height: 100%; background: var(--bk-g); } .bar i.low { background: var(--bk-o); }
+    .bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: #18342A; }
+    .facts3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .facts3 div { background: #f4f7f4; border-radius: 10px; padding: 5px 6px; text-align: center; }
+    .facts3 b { display: block; font-size: 1.05rem; } .facts3 span { font-size: .65rem; color: #5b6573; font-weight: 700; }
+    .tag { display: inline-block; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #eef5f0; color: var(--bk-g); }
+    .tag.need { background: #fef3c7; color: #8a4b08; }
+    .tbtn { border: 0; border-radius: 12px; background: var(--bk-g); color: #fff; font-weight: 800; padding: 8px 12px; min-height: 44px; font-size: .9rem; }
+    .tbtn.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); }
+    .thead { display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px; }
+    .thead h2 { margin: 0; font-size: 1.08rem; flex: 1; }
+    .tsec { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 12px; padding-bottom: 4px; }
+    .srow { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin-bottom: 10px; background: #fff; }
+    .srow .in { display: flex; gap: 8px; margin-top: 8px; }
+    .srow .in label { flex: 1; font-size: .72rem; font-weight: 800; color: #5b6573; }
+    .srow .in input { width: 100%; min-height: 44px; border: 1px solid #c9d6ce; border-radius: 10px; padding: 6px; font-size: 16px; font-weight: 800; text-align: center; margin-top: 2px; background: #fffdf5; }
+    .srow .sv { width: 100%; margin-top: 8px; }
   </style>
   <link rel="stylesheet" href="../scanned-list.css">
 </head>
@@ -74,6 +95,8 @@
   <div class="sub" id="sub">Shelves to top up from the store room, busiest first</div>
   <div id="pill" class="pill hidden"></div>
   <div id="notice"></div>
+  <div id="setupPanel" class="hidden"></div>
+  <div id="trial"></div>
   <div id="areas"></div>
   <div class="card hidden" id="doneCard">
     <h2>Recently done <span class="count" id="doneCount">0</span></h2>
@@ -96,7 +119,7 @@
 (function () {
   "use strict";
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
-  var K = { queue: "birkhill-fill-queue-v1", done: "birkhill-fill-done-v1" };
+  var K = { queue: "birkhill-fill-queue-v1", done: "birkhill-fill-done-v1", set: "birkhill-fill-set-v1" };
   var SHOW = 12, shown = {};
   function $(id) { return document.getElementById(id); }
   function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
@@ -156,6 +179,101 @@
   }
   function isUndone(pid, tIso) { var u = jget(K.done + "-undone", {})[pid]; return u && Date.parse(u) > Date.parse(tIso); }
 
+
+  // ---- shelf trial (5 lines): shelf capacity + back room set up on this page
+  var setupOpen = false, focusPid = null;
+  function basisMs() { return Date.parse(FL.camera_fetched_at || "") || Date.parse(FL.generated_iso || "") || 0; }
+  function localSets() { var d = jget(K.set, {}), cut = Date.now() - 3 * 86400000, out = {}; Object.keys(d).forEach(function (k) { if (Date.parse(d[k].t) > cut) out[k] = d[k]; }); return out; }
+  // Effective trial item: the published numbers, plus anything saved on this phone that the data has not caught up with yet.
+  function eff(it) {
+    var pid = String(it.pid), ls = localSets()[pid], ld = localDone()[pid], pend = pendingPids()[pid], b = basisMs();
+    var setNew = ls && (Date.parse(ls.t) > b || pend), doneNew = ld && (Date.parse(ld.t) > b || pend);
+    var o = Object.assign({}, it);
+    if (setNew && (!doneNew || Date.parse(ls.t) >= Date.parse(ld.t))) {
+      o.cap = ls.cap; o.fillat = ls.fillat; o.shelf = ls.cap; o.setup_back = ls.back; o.back_basis = ls.back != null ? "counted" : "derived";
+      o.back = ls.back != null ? ls.back : Math.max(0, it.stock - ls.cap); o.fill = 0; o.status = "ok"; o.since = 0; o.local = "setup saved just now, shelf counted as full";
+    } else if (doneNew && it.cap) {
+      o.shelf = it.cap; o.back = it.back_basis === "counted" ? Math.max(0, it.back - (ld.qty || 0)) : Math.max(0, it.stock - it.cap);
+      o.fill = 0; o.status = "ok"; o.since = 0; o.local = "filled just now";
+    }
+    return o;
+  }
+  function trialCard(o) {
+    var pic = o.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(o.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
+    var head = "<div class='top'><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(o.name) + "</div>";
+    var facts = "Pack of " + (o.pack || "?") + " &middot; till stock " + o.stock + " &middot; sold " + o.sold7 + " in 7 days (today " + o.today + ")";
+    if (o.status === "needs_setup")
+      return "<div class='tcard need'>" + head + "<div class='rf' style='color:#8a4b08'>Needs setup</div><div class='rm'>" + facts + "</div></div><button class='tbtn' type='button' data-setup='" + o.pid + "'>Set up</button></div>" +
+        "<div class='rm'>Enter how many fit on the shelf. No numbers are guessed.</div></div>";
+    var pct = Math.max(0, Math.min(100, Math.round(100 * o.shelf / o.cap))), tp = Math.round(100 * o.fillat / o.cap);
+    var bar = "<div class='bar'><i class='" + (o.status !== "ok" ? "low" : "") + "' style='width:" + pct + "%'></i><b style='left:" + tp + "%'></b></div>";
+    var f3 = "<div class='facts3'><div><b>" + o.shelf + " / " + o.cap + "</b><span>on shelf now (est.)</span></div><div><b>" + o.back + "</b><span>back room " + (o.back_basis === "counted" ? "(counted)" : "(stock " + o.stock + " minus shelf)") + "</span></div><div><b>" + o.fillat + "</b><span>fill when down to</span></div></div>";
+    var since = o.local ? o.local : "sold " + o.since + " since " + (o.anchor_kind === "filled" ? "filled " : "set up ") + o.anchor_display;
+    var warn = o.missed ? " &middot; <b>sold more than the shelf holds, tap Done more often or check the setup</b>" : "";
+    if (o.status === "due") {
+      var capped = o.fill < (o.cap - o.shelf) ? " &middot; <b>back room only has " + o.back + "</b>" : "";
+      return "<div class='tcard'>" + head + "<div class='rf'>Fill " + o.fill + " from store</div></div><button class='tick' type='button' data-tdone='" + o.pid + "'>&#10003; Done</button></div>" + bar + f3 + "<div class='rm'>" + esc(since) + capped + warn + "</div></div>";
+    }
+    if (o.status === "due_no_back")
+      return "<div class='tcard need'>" + head + "<div class='rf' style='color:#8a4b08'>Shelf low, back room empty</div><div class='rm'>Check the store room, or order more.</div></div></div>" + bar + f3 + "<div class='rm'>" + esc(since) + warn + "</div></div>";
+    return "<div class='tcard'>" + head + "<div class='rm'>Shelf about " + o.shelf + " of " + o.cap + " (fill at " + o.fillat + "). Back room " + o.back + ". " + esc(since) + warn + "</div></div><span class='tag'>OK</span></div></div>";
+  }
+  function trialDue(o) { return o.status === "due"; }
+  function renderTrial() {
+    var T = FL.trial; var host = $("trial");
+    if (!T || !T.items || !T.items.length) { host.innerHTML = ""; return 0; }
+    var items = T.items.map(eff), due = items.filter(trialDue), noback = items.filter(function (o) { return o.status === "due_no_back"; }),
+        need = items.filter(function (o) { return o.status === "needs_setup"; }), ok = items.filter(function (o) { return o.status === "ok"; });
+    var html = "<div class='tsec'><div class='thead'><h2>" + esc(T.title || "Shelf trial") + "</h2><span class='count' style='float:none'>" + due.length + "</span><button class='tbtn sec' type='button' id='openSetup'>Set up shelves</button></div>";
+    if (need.length) html += "<div class='pmeta' style='padding:0 14px 8px'>" + need.length + " of " + items.length + " lines need setup before they can ask for a fill.</div>";
+    var order = due.sort(function (a, b) { return b.sold7 - a.sold7; }).concat(noback, need, ok);
+    html += order.map(trialCard).join("") + "</div>";
+    host.innerHTML = html;
+    $("openSetup").onclick = function () { focusPid = null; showSetup(true); };
+    Array.prototype.forEach.call(host.querySelectorAll("[data-setup]"), function (b) { b.onclick = function () { focusPid = b.getAttribute("data-setup"); showSetup(true); }; });
+    Array.prototype.forEach.call(host.querySelectorAll("[data-tdone]"), function (b) {
+      b.onclick = function () { var o = items.filter(function (x) { return String(x.pid) === b.getAttribute("data-tdone"); })[0]; if (o) markDone(o); };
+    });
+    return due.length;
+  }
+  function showSetup(on) {
+    setupOpen = on; $("setupPanel").classList.toggle("hidden", !on); $("trial").classList.toggle("hidden", on); $("areas").classList.toggle("hidden", on);
+    if (on) { renderSetup(); window.scrollTo(0, 0); if (focusPid) { var el = document.querySelector("[data-srow='" + focusPid + "']"); if (el) el.scrollIntoView({ block: "center" }); } } else render();
+  }
+  function renderSetup() {
+    var T = FL.trial, ls = localSets(), host = $("setupPanel");
+    var html = "<div class='card'><h2>Set up shelves</h2><div class='rm' style='font-size:.85rem'>One line per product. <b>Shelf holds</b> is how many fit on the shelf when it is full. <b>Fill when down to</b> is when to ask for a fill (blank = half the shelf). <b>Back room</b> is optional: leave it blank and it is worked out from the till stock. Saving counts the shelf as full now.</div></div>";
+    (T.items || []).forEach(function (it) {
+      var cur = ls[String(it.pid)] || (it.cap ? { cap: it.cap, fillat: it.fillat, back: it.setup_back } : null);
+      var pic = it.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(it.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
+      html += "<div class='srow' data-srow='" + it.pid + "'><div class='top' style='display:flex;gap:10px;align-items:center'><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(it.name) + "</div><div class='rm'>" + esc(it.area) + " &middot; barcode " + esc(it.bc) + "<br>Pack of " + (it.pack || "?") + " &middot; till stock " + it.stock + " &middot; sold " + it.sold7 + " in 7 days</div></div></div>" +
+        "<div class='in'><label>Shelf holds<input type='number' inputmode='numeric' min='1' step='1' data-f='cap' value='" + (cur ? cur.cap : "") + "'></label>" +
+        "<label>Fill when down to<input type='number' inputmode='numeric' min='0' step='1' data-f='fillat' placeholder='half' value='" + (cur ? cur.fillat : "") + "'></label>" +
+        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='derived' value='" + (cur && cur.back != null ? cur.back : "") + "'></label></div>" +
+        "<button class='tbtn sv' type='button' data-save='" + it.pid + "'>Save setup</button><div class='srmsg'></div></div>";
+    });
+    html += "<button class='tbtn sec' type='button' id='closeSetup' style='width:100%;margin-bottom:12px'>Back to the fill list</button><div class='pmeta'>Saved as an append-only SHELFSET row in the shop sheet. The newest row for a product wins. Nothing is written to the till.</div>";
+    host.innerHTML = html;
+    $("closeSetup").onclick = function () { showSetup(false); };
+    Array.prototype.forEach.call(host.querySelectorAll("[data-save]"), function (b) {
+      b.onclick = function () {
+        var pid = b.getAttribute("data-save"), rowEl = host.querySelector("[data-srow='" + pid + "']"), msg = rowEl.querySelector(".srmsg");
+        var cap = parseInt(rowEl.querySelector("[data-f=cap]").value, 10), fa = rowEl.querySelector("[data-f=fillat]").value.trim(), bk = rowEl.querySelector("[data-f=back]").value.trim();
+        var it = T.items.filter(function (x) { return String(x.pid) === pid; })[0];
+        if (!(cap >= 1)) { msg.innerHTML = "<div class='msg err'>Enter how many fit on the shelf (1 or more).</div>"; return; }
+        var fillat = fa === "" ? Math.floor(cap / 2) : parseInt(fa, 10);
+        if (!(fillat >= 0) || fillat >= cap) { msg.innerHTML = "<div class='msg err'>Fill when down to must be less than the shelf holds.</div>"; return; }
+        var back = bk === "" ? null : parseInt(bk, 10);
+        if (back !== null && !(back >= 0)) { msg.innerHTML = "<div class='msg err'>Back room must be 0 or more, or leave it blank.</div>"; return; }
+        var by = clean(staff() || "staff");
+        row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | shelf " + cap + " | fillat " + fillat + " | back " + (back === null ? "-" : back) + " | Fill list | " + by, 0);
+        var d = jget(K.set, {}); d[pid] = { t: new Date().toISOString(), cap: cap, fillat: fillat, back: back, by: by, name: it.name }; jset(K.set, d);
+        var ld = jget(K.done, {}); delete ld[pid]; jset(K.done, ld);
+        msg.innerHTML = "<div class='msg ok'>Saved \u2713 The shelf is counted as full now. It will ask for a fill once it has sold down to " + fillat + ".</div>";
+      };
+    });
+  }
+
   function itemHtml(it) {
     var pic = it.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(it.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
     var since = it.reset_kind === "filled" ? "sold " + it.since + " since filled " + it.reset : it.reset_kind === "delivery" ? "sold " + it.since + " since delivery " + it.reset : "sold " + it.since + " in the last 7 days";
@@ -166,6 +284,7 @@
   function render() {
     if (!FL) return;
     var host = $("areas"), total = 0, html = "";
+    var tdue = renderTrial(); total += tdue;
     var byPid = {};
     FL.areas.forEach(function (a) {
       var items = a.items.filter(function (it) { return !hiddenLocally(String(it.pid)); });
@@ -177,7 +296,7 @@
         items.slice(0, n).map(itemHtml).join("") + "</ul>" +
         (items.length > n ? "<button class='more' type='button' data-more='" + esc(a.name) + "'>Show " + (items.length - n) + " more</button>" : "") + "</details>";
     });
-    host.innerHTML = html || "<div class='card'><div class='empty'>Nothing to fill right now. Check again after the next update.</div></div>";
+    host.innerHTML = html || (tdue ? "" : "<div class='card'><div class='empty'>Nothing to fill right now. Check again after the next update.</div></div>");
     $("sub").textContent = total + " item" + (total === 1 ? "" : "s") + " to fill from the store room, busiest first";
     Array.prototype.forEach.call(host.querySelectorAll("button.tick"), function (b) { b.onclick = function () { var it = byPid[b.getAttribute("data-pid")]; if (it) markDone(it); }; });
     Array.prototype.forEach.call(host.querySelectorAll("button.more"), function (b) { b.onclick = function () { shown[b.getAttribute("data-more")] = 999; render(); }; });
