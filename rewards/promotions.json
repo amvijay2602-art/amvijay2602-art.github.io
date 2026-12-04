@@ -1,6 +1,6 @@
 {
- "updated": "4 December 2026, 2:26pm",
- "updated_iso": "2026-12-04T14:26:53+00:00",
+ "updated": "4 December 2026, 4:09pm",
+ "updated_iso": "2026-12-04T16:09:33+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -17987,6 +17987,48 @@
    "end": null,
    "end_iso": null,
    "start_iso": "2026-12-02T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "img/5000382122289.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5000382122289",
+   "barcodes": [
+    "5000382122289"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Irn-bru 330ML",
+   "promo_name": "2 For \u00a31.20",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.20",
+   "normal_price": "0.90",
+   "save": "0.60",
+   "lines": [
+    {
+     "name": "Irn-bru 330ML",
+     "barcode": "5000382122289",
+     "price": "0.90",
+     "size": "",
+     "picture": "img/5000382122289.jpg",
+     "photo": ""
+    }
+   ],
+   "pictures": [],
+   "picture_ratios": [],
+   "photo_source": ""
+  },
+  {
+   "id": "till-15172",
+   "source": "till",
+   "title": "Irn-bru 330ML",
+   "deal": "2 for \u00a31.20",
+   "normal": "\u00a30.90 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-04T00:00:00+00:00",
    "department": "Soft drinks",
    "dept_key": "soft_drinks",
    "picture": "img/5000382122289.jpg",
