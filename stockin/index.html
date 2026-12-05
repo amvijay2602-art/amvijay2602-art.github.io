@@ -145,7 +145,7 @@
 <body>
 <main>
   <h1>Deliveries and Suppliers</h1>
-  <div class="sub" id="sub">Stock In drafts, approval and posting to the till</div>
+  <div class="sub" id="sub">Stock In drafts. Nothing is posted to the till</div>
   <div id="stockinSyncBar" class="si-sync-bar">
     <button type="button" id="stockinSyncBtn" class="si-sync-btn">Synchronize</button>
     <p id="stockinSyncMeta" class="si-sync-meta">Last synced: not yet</p>
@@ -350,7 +350,7 @@
       BYID[p.id] = p; p.b.forEach(function (b) { var k = bkey(b); if (k && (!BYBC[k] || BYBC[k].q === 0)) BYBC[k] = p; });
     });
     _offline = false;
-    $("dataNote").textContent = "Updated " + SI.generated_display + ". " + (SI.writes_enabled ? "Deliveries save to the till as drafts." : "Till posting is switched off on the box.");
+    $("dataNote").textContent = "Updated " + SI.generated_display + ". " + (SI.writes_enabled ? "A draft goes to the till only after you press Finish." : "Till posting is switched off on the box.");
     sweepLocal();
   }
   function loadTry(n) {
@@ -439,7 +439,7 @@
       tile("drafts", c.drafts, "Drafts", "Saved, not sent to the till") + tile("approval", c.approval, "Pending Approval", "Till drafts waiting to be finished") +
       tile("errors", c.errors, "Posting Errors", "Fix or send again") + tile("posted", posted, "Posted Deliveries", "In the till, stock before and after") +
       tile("suppliers", (SI.suppliers || []).length, "Suppliers", "Profiles and till link") + tile("reports", "&#128202;", "Supplier Reports", "Spend, deliveries, audit log") + "</div>" +
-      "<div class='card' style='margin-top:12px'><h2>How it works</h2><div class='m'>Invoice in &gt; compared with the till &gt; saved on the till as a draft automatically (no manager approval) &gt; finish it on the till Stock In screen &gt; Posted. Nothing here adds stock or changes a selling price. Invoices already on the till, or with every line left out, are closed automatically. Quick item scans still go in the Chiller app Stock In tab; Grok Bot can turn a day's scans into a draft here.</div></div>";
+      "<div class='card' style='margin-top:12px'><h2>How it works</h2><div class='m'>Invoice in &gt; compared with the till &gt; press Finish &gt; saved on the till as a DRAFT Stock In (no manager approval) &gt; finish it on the till Stock In screen &gt; Posted. Until you press Finish it stays in this app only. Nothing here adds stock or changes a selling price. Invoices already on the till, or with every line left out, are closed automatically. Quick item scans still go in the Chiller app Stock In tab; Grok Bot can turn a day's scans into a draft here.</div></div>";
     each(".tile", function (b) { b.onclick = function () { go(b.getAttribute("data-go")); }; });
     each("[data-sup]", function (b) { b.onclick = function () { go("sup", b.getAttribute("data-sup")); }; });
   };
@@ -460,14 +460,14 @@
   function bindOpen() { each(".item[data-id]", function (el) { el.onclick = function () { openDoc(el.getAttribute("data-id")); }; }); }
   VIEWS.drafts = function () {
     var td = (SI.till_drafts || []).slice(0, 15);
-    $("view").innerHTML = "<div class='card'><h2>Drafts</h2><div class='m'>Saved in this app and not yet sent to the till. New invoices are saved to the till as drafts automatically. Invoices already on the till, or with every line left out, are closed and do not stay here. Returns waiting for the driver to collect are here too.</div></div>" +
+    $("view").innerHTML = "<div class='card'><h2>Drafts</h2><div class='m'>Saved in this app and not yet sent to the till. A draft stays in this app only until you press Finish. Invoices already on the till, or with every line left out, are closed and do not stay here. Returns waiting for the driver to collect are here too.</div></div>" +
       docList(function (d) { return ["draft", "local", "recorded"].indexOf(status(d)) >= 0; }, "No drafts.") +
       "<div class='card'><h2>Drafts saved in the GloPOS Manager app</h2><div class='m'>Already in the till's own draft list, not posted. Finish them on the till's Stock In screen. Do not key the same invoice again.</div>" +
       (td.length ? "<table class='t'><tr><th>No.</th><th>Ref</th><th>Date</th><th class='n'>Lines</th><th class='n'>Ex VAT</th></tr>" + td.map(function (t) { return "<tr><td>" + t.id + "</td><td>" + esc(t.ref) + "</td><td>" + ukDate(t.date) + "</td><td class='n'>" + t.lines + "</td><td class='n'>" + money(t.ex) + "</td></tr>"; }).join("") + "</table>" : "<div class='empty'>None.</div>") + "</div>";
     bindOpen();
   };
   VIEWS.approval = function () {
-    $("view").innerHTML = "<div class='card'><h2>Pending Approval</h2><div class='m'>New invoices are saved to the till as drafts automatically, with no manager approval. This list shows deliveries being saved, and drafts already on the till waiting to be finished on the till's Stock In screen. Stock is not added until then. Returns still need a manager.</div></div>" +
+    $("view").innerHTML = "<div class='card'><h2>Pending Approval</h2><div class='m'>A delivery is saved to the till as a draft only after you press Finish (no manager approval). This list shows deliveries being saved, and drafts already on the till waiting to be finished on the till's Stock In screen. Stock is not added until then. Returns still need a manager.</div></div>" +
       docList(function (d) { return ["pending_approval", "approved", "sending", "till_draft"].indexOf(status(d)) >= 0; }, "Nothing waiting.");
     bindOpen();
   };
@@ -484,16 +484,16 @@
 
   // ---------------- Supplier choice + per-supplier invoice check (VJ t1379u / t1380u, 23 Nov 2026)
   var SUPFLOWS = [
-    { k: "parfetts", sid: "SUP-001", name: "Parfetts", st: "ok", tag: "Invoice check + till sync", how: "Load the Parfetts invoice file (EDN / Invoice Data CSV). The app compares every line with the till Stock In draft. Grok Bot fixes the till draft (draft only) at the next update." },
-    { k: "eden", sid: "SUP-005", name: "Eden Farm", st: "ok", tag: "Delivery check + scanner", how: "Eden EDN delivery check: expected against received, problems, expiry dates with batches, Confirm Item and Confirm Full Delivery, then a delivery report. The Invoice Scanner still makes the till draft. Nothing is posted to the till." },
-    { k: "dhamecha", sid: "SUP-002", name: "Dhamecha", st: "part", tag: "Invoice Scanner works", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and saves a till DRAFT automatically. Unmatched lines are listed for checking." },
+    { k: "parfetts", sid: "SUP-001", name: "Parfetts", st: "ok", tag: "Invoice check + till sync", how: "Load the Parfetts invoice file (EDN / Invoice Data CSV). The app compares every line with the till Stock In draft. Once you have pressed Finish, Grok Bot can fix the till draft (draft only) at the next update." },
+    { k: "eden", sid: "SUP-005", name: "Eden Farm", st: "ok", tag: "Delivery check + scanner", how: "Eden EDN delivery check: expected against received, problems, expiry dates with batches, Confirm Item and Confirm Full Delivery, then a delivery report. The Invoice Scanner makes the app draft; press Finish to save it on the till as a draft. Nothing is posted to the till." },
+    { k: "dhamecha", sid: "SUP-002", name: "Dhamecha", st: "part", tag: "Invoice Scanner works", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking." },
     { k: "booker", sid: "SUP-006", name: "Booker", st: "ok", tag: "Invoice Scanner + Booker account check", how: "Photo or PDF of the invoice. The scanner reads the invoice number, date and total (you can edit them). The box then checks those figures against your Booker account summary: item count, goods at 0% and 20%, VAT and total. The draft shows a Matches Booker tick, or the exact differences, so you can fix the lines before approving. Recent Purchases is used to correct misread codes, names, pack sizes and prices. Stock is never posted and selling prices are never changed. Typing the lines by hand still works." },
     { k: "tns", sid: "SUP-008", name: "TNS Wholesale", st: "ok", tag: "Sign in, upload, or website invoice", how: "Sign in yourself and upload the invoice or EDN file, or use Get invoice from supplier website. Only a Stock In draft is made. Nothing is posted and selling prices are not changed. Typing the lines by hand still works." },
-    { k: "cc", sid: "SUP-004", name: "Country Choice", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and saves a till DRAFT automatically. Unmatched lines are listed for checking. Typing the lines by hand still works." },
-    { k: "galaxy", sid: "", name: "Galaxy", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and saves a till DRAFT automatically. Unmatched lines are listed for checking. A supplier the app does not know yet is added as 'waiting for approval' for a manager." },
+    { k: "cc", sid: "SUP-004", name: "Country Choice", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. Typing the lines by hand still works." },
+    { k: "galaxy", sid: "", name: "Galaxy", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. A supplier the app does not know yet is added as 'waiting for approval' for a manager." },
     { k: "ud", sid: "SUP-003", name: "Unique Dairies", st: "ok", tag: "Milk and bread screen", how: "Use the quick Milk and bread screen for the daily delivery and returns." },
     { k: "inpost", sid: "", name: "InPost (newspapers)", st: "part", tag: "Paper app + Invoice Scanner", how: "Daily newspaper and magazine counts stay in the Paper app. The newspaper invoice can be photographed here like any other supplier." },
-    { k: "other", sid: "", name: "Any other supplier", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and saves a till DRAFT automatically. Unmatched lines are listed for checking. A new supplier is found on the invoice and waits for a manager to approve it (Suppliers tab)." }
+    { k: "other", sid: "", name: "Any other supplier", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. A new supplier is found on the invoice and waits for a manager to approve it (Suppliers tab)." }
   ];
   var STTXT = { ok: "Working", part: "Working (scanner)", manual: "Manual only", soon: "Coming soon" };
   var STCOL = { ok: "#1b7f3b", part: "#1b7f3b", manual: "#b26a00", soon: "#777" };
@@ -514,7 +514,7 @@
   }
   function uploadControl(id) {
     return "<label class='btn sec' style='margin-top:8px;text-align:center;font-size:1.05rem'>Upload the downloaded invoice / EDN file<input id='" + id + "' type='file' accept='" + INV_ACCEPT + "' multiple class='hidden'></label>" +
-      "<div id='" + id + "Msg' class='m' style='margin-top:6px;font-size:14px'>PDF, CSV, EDN, text or XML. The box makes a Stock In draft only. Nothing is posted and selling prices are not changed.</div>";
+      "<div id='" + id + "Msg' class='m' style='margin-top:6px;font-size:14px'>PDF, CSV, EDN, text or XML. The box keeps a draft in the app. Nothing goes to the till until you press Finish. Nothing is posted and selling prices are not changed.</div>";
   }
   function startUpload(sid, files, msgId) {
     if (!files || !files.length) return;
@@ -585,7 +585,7 @@
       "<div id='pfOut'></div></div>";
     h += "<div class='card'><h2>2. Sync Parfetts with the till</h2><div class='m'>Costs, case sizes, unit and case barcodes, products not on the till, and the latest invoice against its Stock In draft.</div><button class='btn' id='pfSync' style='margin-top:8px'>&#128260; Sync Parfetts with till</button></div>";
     var bc = boxChecks("Parfetts").slice(0, 5);
-    h += "<div class='card'><h2>Checked on the box</h2><div class='m'>Every Parfetts invoice on the box is checked against its till draft at each update (about every 30 minutes). Missing or wrong lines are fixed on the till DRAFT only. Never posted.</div>" +
+    h += "<div class='card'><h2>Checked on the box</h2><div class='m'>Every Parfetts invoice on the box is checked at each update (about every 30 minutes) and the findings show here. A till draft is only fixed after you have pressed Finish for that invoice. Never posted.</div>" +
       (bc.length ? bc.map(function (c) {
         var n = c.counts || {}, fx = c.fix || {};
         return "<div class='item' style='cursor:default'><div class='t'>Invoice " + esc(c.invoice) + " &middot; " + esc(ukDate(c.date)) + " &middot; till draft " + esc(c.draft ? c.draft.id : "none yet") + "</div>" +
@@ -639,7 +639,7 @@
       }).join("") + "</table>";
     });
     if (R.posted) h += "<div class='note'>This invoice is already posted on the till. Nothing more to do.</div>";
-    else if (!R.draft) h += "<button class='btn' id='pfMake' style='margin-top:10px'>Create the Stock In draft from this invoice</button><div class='m'>Opens the draft here. Send it and it is saved on the till as a DRAFT (never posted).</div>";
+    else if (!R.draft) h += "<button class='btn' id='pfMake' style='margin-top:10px'>Create the Stock In draft from this invoice</button><div class='m'>Opens the draft here. Press Finish and it is saved on the till as a DRAFT (never posted).</div>";
     else if (R.c.missing || R.c.wrong) h += "<button class='btn' id='pfFix' style='margin-top:10px'>Send to Grok Bot to fix the till draft</button><div class='m'>Grok Bot adds the missing lines and corrects wrong ones on till draft " + R.draft.id + " at the next update. Draft only, never posted. Lines not on the till are listed for Vijay, not created.</div>";
     else h += "<div class='msg ok'>The till draft matches the invoice." + (R.c.not_on_till ? " Lines not on the till are listed above for Vijay." : "") + "</div>";
     h += "<button class='btn sec' id='pfDone' style='margin-top:10px'>Done: save to history and clear</button>";
@@ -672,7 +672,7 @@
     h += "<div class='m'>Last synced " + esc(String(S.at || "").replace("T", " ").slice(0, 16)) + " (UK time). Runs again at every update, about every 30 minutes. Invoices: " + (S.invoices || []).map(function (i) { return esc(i.invoice) + " (" + esc(ukDate(i.date)) + ")"; }).join(", ") + ".</div>" +
       "<table class='t' style='margin-top:8px'><tr><td>Lines checked</td><td class='n'>" + s.lines + "</td></tr><tr><td>Cost price changes</td><td class='n'>" + s.cost_changes + "</td></tr><tr><td>Case size changes</td><td class='n'>" + s.case_size_changes + "</td></tr><tr><td>Not on the till</td><td class='n'>" + s.not_on_till + "</td></tr><tr><td>Unit barcode on more than one product</td><td class='n'>" + s.unit_conflicts + "</td></tr><tr><td>Case barcodes safe to add</td><td class='n'>" + s.case_missing + "</td></tr><tr><td>Case barcode conflicts</td><td class='n'>" + s.case_conflicts + "</td></tr><tr><td>Needs Vijay's yes (price, new product)</td><td class='n'>" + s.needs_yes + "</td></tr></table></div>";
     var dc = (S.draft_checks || [])[0];
-    if (dc) { var n = dc.counts || {}; h += "<div class='card'><h2>Latest invoice vs Stock In draft</h2><div class='m'>Invoice " + esc(dc.invoice) + ": till draft " + esc(dc.draft || "none") + ". Right " + (n.right || 0) + ", missing " + (n.missing || 0) + ", wrong " + (n.wrong || 0) + ", not on the till " + (n.not_on_till || 0) + ", not supplied " + (n.not_supplied || 0) + ". The draft is built and fixed automatically (draft only, never posted).</div></div>"; }
+    if (dc) { var n = dc.counts || {}; h += "<div class='card'><h2>Latest invoice vs Stock In draft</h2><div class='m'>Invoice " + esc(dc.invoice) + ": till draft " + esc(dc.draft || "none") + ". Right " + (n.right || 0) + ", missing " + (n.missing || 0) + ", wrong " + (n.wrong || 0) + ", not on the till " + (n.not_on_till || 0) + ", not supplied " + (n.not_supplied || 0) + ". A till draft is only made or fixed after Finish (draft only, never posted).</div></div>"; }
     var rows = S.rows || [];
     function sec(title, list, fn) { if (!list.length) return ""; return "<div class='card'><h2>" + title + " (" + list.length + ")</h2><table class='t'>" + list.map(fn).join("") + "</table></div>"; }
     function nm(r) { return "<td>" + esc(r.till_name || r.desc) + "<div class='lm'>" + esc(r.unit_bc) + (r.case_bc ? " &middot; case " + esc(r.case_bc) : "") + "</div></td>"; }
@@ -700,7 +700,7 @@
       "<div class='row'><div><label class='f'>Delivery date</label><input id='nDate' type='date' value='" + londonISO() + "'></div><div><label class='f'>Staff name</label><input id='nStaff' type='text' value='" + esc(staff()) + "'></div></div>" +
       "<label class='f'>Parfetts or Eden EDN file, or a CSV of barcode, cases, case size, case cost, VAT (optional)</label><input id='nFile' type='file' accept='.csv,text/csv'>" +
       "<button class='btn' id='nWeb' style='margin-top:10px'>Get invoice from supplier website</button>" +
-      "<div class='m' style='margin-top:6px'>After you pick the supplier, this asks the shop computer to log in, download the invoice and make a Stock In draft only. Invoice number and date are optional. Nothing is posted and selling prices are not changed.</div>" +
+      "<div class='m' style='margin-top:6px'>After you pick the supplier, this asks the shop computer to log in, download the invoice and keep a draft in the app only. Nothing goes to the till until you press Finish. Invoice number and date are optional. Nothing is posted and selling prices are not changed.</div>" +
       "<button class='btn sec' id='nScan' style='margin-top:10px'>&#129534; Invoice Scanner: photo or PDF of the invoice</button>" +
       "<div class='m' style='margin-top:6px'>Dhamecha and Eden Farm invoices: use the Invoice Scanner. GloPOS Stock In Templates: send them to Grok Bot and it makes the draft here.</div>" +
       "<button class='btn' id='nGo' style='margin-top:12px'>Start draft</button><div id='nMsg'></div></div>" + fetchCard();
@@ -1007,8 +1007,8 @@
     var d = cur.doc, s = status(d), m = mgr(), h = "";
     if (editable(d)) {
       var unread = (d.scan && d.scan.unreadable) || (!(d.lines || []).length && d.source === "Invoice scan");
-      h += "<button class='btn sec' id='aSave'>Save draft (does not change the till)</button>";
-      if (!unread) h += "<button class='btn' id='aSend' style='margin-top:8px'>Check products and save to the till as a draft</button>";
+      h += "<button class='btn sec' id='aSave'>Save draft (in the app only, not sent to the till)</button>";
+      if (!unread) h += "<button class='btn' id='aSend' style='margin-top:8px'>Finish: save a DRAFT Stock In on the till</button><div class='m'>Nothing goes to the till until you press Finish. It is saved as a draft only, never posted.</div>";
       if (["draft", "local", "needs_fix"].indexOf(s) >= 0) h += "<button class='btn small sec' id='aDiscard' style='margin-top:8px'>Discard draft</button>";
     }
     if (s === "recorded" && d.kind === "return") h += "<div class='m'>Tap when the driver has taken the returns. Change a quantity first if it is different.</div>" + d.lines.map(function (l, i) { return "<div class='row' style='align-items:center'><div>" + esc(l.name) + "</div><input data-ri='" + i + "' type='number' value='" + esc(l.ret) + "' style='flex:0 0 90px'></div>"; }).join("") + "<button class='btn o' id='aRconf' style='margin-top:8px'>Confirm return collected</button>";
@@ -1020,7 +1020,7 @@
     $("acts").innerHTML = h;
     var b = function (id, fn) { if ($(id)) $(id).onclick = fn; };
     function bump() { d.rev = Math.max(d.rev || 0, (docsById()[d.id] || {}).rev || 0) + 1; }
-    b("aSave", function () { bump(); sendDraft(d); d.unsent = false; d.localStatus = "draft"; saveLocal(d); say("aMsg", "Draft saved. The till is not changed.", "ok"); renderTabs(); });
+    b("aSave", function () { bump(); sendDraft(d); d.unsent = false; d.localStatus = "draft"; saveLocal(d); say("aMsg", "Draft saved in the app only. Nothing is sent to the till.", "ok"); renderTabs(); });
     b("aSend", function () {
       var hit = tillHit(d);
       var allOut = (d.lines || []).length && (d.lines || []).every(function (l) { return l.leave_out; });
@@ -1262,7 +1262,7 @@
       var ih = (SI.invoice_history || {})[s.id] || [], c = s.contact || {}, ss = supSt(s), pr = procOf(s), nm = Object.keys((SI.codes || {})[s.id] || {}).length;
       h += "<div class='card'><div style='font-weight:800'>" + esc(s.name) + " <span class='st " + SSCLS[ss] + "'>" + esc(SSTXT[ss]) + "</span> <span class='st " + (s.till_id ? "posted" : "pending_approval") + "'>" + (s.till_id ? "Till supplier " + s.till_id + " " + esc(s.till_name) : "Not in till") + "</span></div>" +
         (ss === "pending_approval" ? "<div class='note'>Found on an invoice by Grok" + ((s.found_on || [])[0] ? " (" + esc(s.found_on[0].source) + ")" : "") + ". VAT no " + esc(s.vat_no || "-") + ". Check the details, then approve or reject.</div>" : "") +
-        "<div class='m'>Invoice reading: " + esc(READERS[pr.reader] || pr.reader) + " &middot; till draft " + (pr.till_draft ? "automatic" : "OFF") + " &middot; margin flag under " + pr.min_margin + "% &middot; price change flag over " + pr.price_change_pct + "% &middot; " + nm + " verified product code(s)</div>" +
+        "<div class='m'>Invoice reading: " + esc(READERS[pr.reader] || pr.reader) + " &middot; till draft " + (pr.till_draft ? "after Finish" : "OFF") + " &middot; margin flag under " + pr.min_margin + "% &middot; price change flag over " + pr.price_change_pct + "% &middot; " + nm + " verified product code(s)</div>" +
         "<div class='m'>App ID " + esc(s.id) + " &middot; account " + esc(s.account_no || "-") + " &middot; payment terms " + esc(s.payment_terms || "-") + "</div>" +
         "<div class='m'>Deliveries: " + esc((s.delivery_days || []).join(", ")) + (s.delivery_notes ? " (" + esc(s.delivery_notes) + ")" : "") + "</div>" +
         "<div class='m'>Categories: " + esc((s.categories || []).join(", ")) + "</div>" +
@@ -1333,7 +1333,7 @@
     $("view").innerHTML = "<div class='card'><h2>" + (s.id ? "Edit " + esc(s.name) : "Add a supplier") + "</h2>" + f("fName", "Name", s.name) + f("fAcc", "Account number", s.account_no) + f("fPerson", "Contact person", c.person) + f("fPhone", "Phone", c.phone) + f("fEmail", "Email", c.email) + f("fWeb", "Website", c.website) + f("fAddr", "Address", c.address) +
       f("fCats", "Product categories (comma separated)", (s.categories || []).join(", ")) + f("fDays", "Delivery days (for example Mon, Thu)", (s.delivery_days || []).join(", ")) + f("fDn", "Delivery notes", s.delivery_notes) + f("fTerms", "Payment terms", s.payment_terms) + f("fVat", "Supplier VAT number (helps Grok recognise the invoice)", s.vat_no) + f("fAli", "Other names on their invoices (comma separated)", (s.aliases || []).join(", ")) +
       "<h3 style='margin:14px 0 4px'>Invoice processing</h3><label class='f'>How invoices are read</label><select id='fRead'>" + Object.keys(READERS).map(function (k) { return "<option value='" + k + "'" + (procOf(s).reader === k ? " selected" : "") + ">" + esc(READERS[k]) + "</option>"; }).join("") + "</select>" +
-      "<label class='f'><input id='fTd' type='checkbox'" + (procOf(s).till_draft ? " checked" : "") + " style='width:auto'> Save validated invoices as a till DRAFT automatically (never posts stock)</label>" +
+      "<label class='f'><input id='fTd' type='checkbox'" + (procOf(s).till_draft ? " checked" : "") + " style='width:auto'> Save finished invoices as a till DRAFT (never posts stock)</label>" +
       "<div class='row'><div><label class='f'>Flag margin under %</label><input id='fMg' type='number' step='0.5' value='" + procOf(s).min_margin + "'></div><div><label class='f'>Flag cost change over %</label><input id='fPc' type='number' step='0.5' value='" + procOf(s).price_change_pct + "'></div></div>" +
       "<label class='f'>Invoice import</label><select id='fImp'>" + [["universal", "Invoice Scanner (any layout, Grok)"], ["manual", "Manual entry"], ["parfetts_edn", "Parfetts EDN file"], ["dhamecha_pdf", "Dhamecha PDF invoice"], ["glopos_template", "GloPOS Stock In Template"], ["ud_daily", "Milk and bread daily screen"]].map(function (o) { return "<option value='" + o[0] + "'" + (s.import_type === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" +
       "<button class='btn' id='fSave' style='margin-top:12px'>Save supplier</button><button class='btn sec' id='fCancel' style='margin-top:8px'>Cancel</button><div id='fMsg'></div></div>";
