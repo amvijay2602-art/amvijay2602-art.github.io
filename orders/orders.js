@@ -216,9 +216,30 @@
     var hay = [item.name, item.barcode, item.dept, item.note, item.reason].join(" ").toLowerCase();
     return hay.indexOf(q) >= 0;
   }
-  function visibleLines(data, marks, tab, supplierId, kind, query) {
+  function deptTitle(dept) {
+    if (!dept || dept === "all") return "All";
+    return String(dept).toLowerCase().replace(/(^|[^a-z0-9])([a-z])/g, function (_, a, b) { return a + b.toUpperCase(); });
+  }
+  function deptOptions(data) {
+    var present = {};
+    ((data && data.lines) || []).forEach(function (line) { present[line.dept || "OTHER / TO CHECK"] = 1; });
+    var order = DEPTS.slice();
+    Object.keys(present).forEach(function (d) {
+      if (order.indexOf(d) < 0) order.splice(Math.max(0, order.length - 1), 0, d);
+    });
+    var out = [{ id: "all", name: "All" }];
+    order.forEach(function (d) { if (present[d]) out.push({ id: d, name: deptTitle(d) }); });
+    return out;
+  }
+  function totalCaption(supplierId, dept, data) {
+    var s = supplierName(data, supplierId || "all");
+    if (!dept || dept === "all") return "TOTAL (" + s + ")";
+    return "TOTAL (" + s + " \u00b7 " + deptTitle(dept) + ")";
+  }
+  function visibleLines(data, marks, tab, supplierId, kind, query, dept) {
     return ((data && data.lines) || []).filter(function (line) {
       if (!hasSupplierPrice(line, supplierId)) return false;
+      if (dept && dept !== "all" && (line.dept || "OTHER / TO CHECK") !== dept) return false;
       if (kind && kind !== "all" && line.kind !== kind) return false;
       var state = markOf(marks, line.id).state;
       if (tab === "basket" && state !== "basket") return false;
@@ -370,6 +391,9 @@
     summarise: summarise,
     shareText: shareText,
     supplierOptions: supplierOptions,
+    deptTitle: deptTitle,
+    deptOptions: deptOptions,
+    totalCaption: totalCaption,
     validate: validate
   };
 });

@@ -28,9 +28,15 @@
     .testlab { font-size: .82rem; font-weight: 800; color: #8a5a00; margin: 4px 0 0; }
     main { padding: 8px 12px 16px; max-width: 1100px; margin: 0 auto; }
     .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 8px 0 10px; position: sticky; top: 0; background: #fff; z-index: 5; padding: 4px 0; }
-    .controls label { font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .controls label, .controls .pair { font-weight: 800; display: flex; align-items: center; gap: 8px; }
     select, input[type=number], input[type=search], input[type=text] { min-height: 40px; border: 2px solid #9bb8a3; border-radius: 8px; padding: 6px 8px; font-size: 16px; background: #fff; color: var(--bk-ink); }
-    select { min-width: 160px; font-weight: 800; }
+    select { min-width: 148px; font-weight: 800; }
+    .dd { position: relative; display: inline-block; }
+    .dd-btn { min-height: 40px; min-width: 148px; border: 2px solid #9bb8a3; border-radius: 8px; background: #fff; color: var(--bk-ink); font-weight: 800; font-size: 16px; text-align: left; padding: 6px 28px 6px 8px; position: relative; }
+    .dd-btn:after { content: ""; position: absolute; right: 10px; top: 16px; border: 5px solid transparent; border-top-color: var(--bk-ink); }
+    .dd-list { position: absolute; left: 0; top: 100%; z-index: 30; min-width: 100%; max-height: 280px; overflow: auto; background: #fff; border: 2px solid #9bb8a3; border-radius: 8px; box-shadow: 0 8px 20px rgba(24,52,42,.16); }
+    .dd-opt { display: block; width: 100%; text-align: left; background: #fff; color: var(--bk-ink); border: 0; border-radius: 0; min-height: 40px; font-weight: 700; padding: 8px 10px; }
+    .dd-opt.on { background: #eef5f0; color: var(--bk-g); }
     input.cover { width: 72px; text-align: center; font-weight: 800; }
     .banner { border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; font-weight: 800; }
     .banner.bad { background: #fdecec; color: #8e1b1b; }
@@ -111,7 +117,9 @@
   (function () {
     var O = window.BirkhillOrders;
     var $ = function (id) { return document.getElementById(id); };
-    var DATA = null, SAMPLE = false, VIEW = "list", SUP = "parfetts", COVER = 10, ADD_Q = "", ADD_OPEN = false;
+    var DATA = null, SAMPLE = false, VIEW = "list", SUP = "parfetts", DEPT = "all", DEPT_OPEN = false, COVER = 10, ADD_Q = "", ADD_OPEN = false;
+    var DEPT_KEY = "birkhill-orders-dept-v1";
+    try { var savedDept = localStorage.getItem(DEPT_KEY); if (savedDept) DEPT = savedDept; } catch (e) {}
     function staff() {
       try { if (window.BirkhillLogin && BirkhillLogin.name()) return BirkhillLogin.name(); } catch (e) {}
       try { return localStorage.getItem("birkhill-staff-name") || ""; } catch (e2) { return ""; }
@@ -163,21 +171,30 @@
     }
     function tableHtml(lines) {
       var groups = O.groupByDept(lines);
-      if (!groups.length) return "<p class='empty'>No lines for " + esc(O.supplierName(DATA, SUP)) + ".</p>";
+      if (!groups.length) return "<p class='empty'>No lines for " + esc(O.supplierName(DATA, SUP)) + (DEPT && DEPT !== "all" ? " in " + esc(O.deptTitle(DEPT)) : "") + ".</p>";
       return groups.map(function (g) {
         var bag = O.deptMoney(g.lines, marks(), SUP, COVER);
         return "<section class='dept'><div class='depthead'><span>" + esc(g.dept) + "</span><span class='sub'>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " &nbsp; " + O.money(bag.ex || 0) + "</span></div><div class='hscroll'><table class='grid'><thead><tr><th>Item</th><th class='n'>Stock</th><th class='n'>Sold/day</th><th class='n'>Days</th><th>Order</th><th class='n'>Parf</th><th class='n'>Dham</th></tr></thead><tbody>" + g.lines.map(rowHtml).join("") + "</tbody></table></div></section>";
       }).join("");
     }
+    function saveDept(id) {
+      DEPT = id || "all";
+      try { localStorage.setItem(DEPT_KEY, DEPT); } catch (e) {}
+    }
     function controls() {
       var opts = O.supplierOptions(DATA).map(function (s) {
         return "<option value='" + esc(s.id) + "'" + (s.id === SUP ? " selected" : "") + ">" + esc(s.name) + "</option>";
       }).join("");
-      return "<div class='controls'><label>Supplier: <select id='supplierPick'>" + opts + "</select></label><label>Target cover: <input id='cover' class='cover' type='number' min='1' max='90' step='1' value='" + esc(COVER) + "'> days</label></div>";
+      var dept = "<div class='dd'><button type='button' class='dd-btn' id='deptBtn' aria-haspopup='listbox' aria-expanded='" + (DEPT_OPEN ? "true" : "false") + "'>" + esc(O.deptTitle(DEPT)) + "</button>";
+      if (DEPT_OPEN) dept += "<div class='dd-list' id='deptList' role='listbox'>" + O.deptOptions(DATA).map(function (d) {
+        return "<button type='button' class='dd-opt" + (d.id === DEPT ? " on" : "") + "' role='option' data-dept='" + esc(d.id) + "'>" + esc(d.name) + "</button>";
+      }).join("") + "</div>";
+      dept += "</div>";
+      return "<div class='controls'><label>Supplier: <select id='supplierPick'>" + opts + "</select></label><div class='pair'><span class='lbl'>Department:</span> " + dept + "</div><label>Target cover: <input id='cover' class='cover' type='number' min='1' max='90' step='1' value='" + esc(COVER) + "'> days</label></div>";
     }
     function totalLine(lines) {
       var bag = O.deptMoney(lines, marks(), SUP, COVER);
-      return "<div class='total' id='grand'><span>TOTAL (" + esc(O.supplierName(DATA, SUP)) + ")</span><span>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " &nbsp; " + O.money(bag.ex || 0) + " ex VAT</span></div>";
+      return "<div class='total' id='grand'><span>" + esc(O.totalCaption(SUP, DEPT, DATA)) + "</span><span>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " &nbsp; " + O.money(bag.ex || 0) + " ex VAT</span></div>";
     }
     function tabs() {
       return "<div class='suptabs' id='supTabs'>" + O.supplierOptions(DATA).map(function (s) {
@@ -226,14 +243,14 @@
           return "<p><b>" + esc(p.name) + "</b><br><span class='note'>" + esc(p.note || "Info only.") + "</span></p>";
         }).join("") : "<p class='empty'>None.</p>") + "<button type='button' class='sec' data-view='list'>Back to the list</button></div>";
       }
-      var lines = O.visibleLines(DATA, marks(), "basket", SUP, "all", "");
+      var lines = O.visibleLines(DATA, marks(), "basket", SUP, "all", "", DEPT);
       return "<div class='card'><b>In the basket on this phone</b>" + (lines.length ? "<div class='hscroll'><table class='grid'><tbody>" + lines.map(rowHtml).join("") + "</tbody></table></div>" : "<p class='empty'>Nothing ticked yet. Use the tick beside the order quantity.</p>") + "<button type='button' class='sec' data-view='list'>Back to the list</button></div>";
     }
     function render() {
       if (!DATA) return;
       var y = window.scrollY || 0;
       $("headDate").textContent = O.headDate(DATA.list_date);
-      var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "");
+      var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "", DEPT);
       var body = controls();
       if (VIEW === "list") body += tableHtml(lines) + totalLine(lines) + "<button type='button' class='big' id='addOpen'>+ Add item</button>" + addPanel();
       else body += altView();
@@ -264,12 +281,16 @@
             rows += "<tr><td>" + esc(line.name) + "</td><td>" + esc(q) + "</td><td>" + (O.finite(line.parfetts_case_ex_vat) == null ? "" : O.money(line.parfetts_case_ex_vat)) + "</td><td>" + (cost == null ? "" : O.money(cost)) + "</td></tr>";
           });
         });
-        return "<section class='pprint'><h2>BIRKHILL ORDER LIST — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.headDate(DATA.list_date)) + ". Target cover: " + COVER + " days. Test list. Nothing is ordered.</p><table><tr><th>Item</th><th>Order</th><th>Case</th><th>Line</th></tr>" + rows + "<tr><td colspan='4'><b>TOTAL (" + esc(O.supplierName(DATA, id)) + ") " + n + " items " + O.money(total) + " ex VAT</b></td></tr></table></section>";
+        return "<section class='pprint'><h2>BIRKHILL ORDER LIST — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.headDate(DATA.list_date)) + ". Target cover: " + COVER + " days. Test list. Nothing is ordered.</p><table><tr><th>Item</th><th>Order</th><th>Case</th><th>Line</th></tr>" + rows + "<tr><td colspan='4'><b>" + esc(O.totalCaption(id, DEPT, DATA)) + " " + n + " items " + O.money(total) + " ex VAT</b></td></tr></table></section>";
       }).join("");
     }
     function bind() {
       var pick = $("supplierPick");
       if (pick) pick.onchange = function () { SUP = pick.value; VIEW = "list"; render(); };
+      if ($("deptBtn")) $("deptBtn").onclick = function (e) { if (e.stopPropagation) e.stopPropagation(); DEPT_OPEN = !DEPT_OPEN; render(); };
+      Array.prototype.forEach.call(document.querySelectorAll("[data-dept]"), function (b) {
+        b.onclick = function (e) { if (e.stopPropagation) e.stopPropagation(); saveDept(b.getAttribute("data-dept")); DEPT_OPEN = false; VIEW = "list"; render(); };
+      });
       var cover = $("cover");
       if (cover) cover.onchange = cover.oninput = function () {
         var n = parseInt(cover.value, 10);
@@ -292,7 +313,7 @@
         render();
       };
       if ($("shareBtn")) $("shareBtn").onclick = function () {
-        var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "");
+        var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "", DEPT);
         if (!lines.length) { alert("Nothing to share for this supplier."); return; }
         window.open("https://wa.me/?text=" + encodeURIComponent(O.shareText(DATA, lines, SUP, marks(), COVER)), "_blank");
       };
@@ -346,6 +367,9 @@
       (jget(keyFor("added")) || []).forEach(function (line) {
         if (!DATA.lines.some(function (l) { return l.id === line.id; })) DATA.lines.push(line);
       });
+      var known = {};
+      O.deptOptions(DATA).forEach(function (d) { known[d.id] = 1; });
+      if (!known[DEPT]) saveDept("all");
       $("badBanner").classList.add("hidden");
       render();
     }

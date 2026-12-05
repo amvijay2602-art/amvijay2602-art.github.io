@@ -81,6 +81,21 @@ test("target cover turns sold-per-day and stock into cases", () => {
   assert.equal(Orders.effQty(beer, { [beer.id]: { state: "open", qty: 1 } }, 14), 1);
 });
 
+test("a department filter combines with the supplier and names the total", () => {
+  const lines = Orders.visibleLines(sample, {}, "open", "parfetts", "all", "", "SOFT DRINKS");
+  assert.ok(lines.length > 0);
+  lines.forEach((l) => {
+    assert.equal(l.dept, "SOFT DRINKS");
+    assert.ok(l.parfetts_case_ex_vat != null);
+  });
+  const opts = Orders.deptOptions(sample);
+  assert.equal(opts[0].id, "all");
+  assert.ok(opts.some((o) => o.id === "SOFT DRINKS" && o.name === "Soft Drinks"));
+  assert.equal(opts.some((o) => o.id === "FROZEN"), false);
+  assert.equal(Orders.totalCaption("parfetts", "SOFT DRINKS", sample), "TOTAL (Parfetts · Soft Drinks)");
+  assert.equal(Orders.totalCaption("parfetts", "all", sample), "TOTAL (Parfetts)");
+});
+
 test("a supplier share list names the supplier and the lines", () => {
   const lines = Orders.visibleLines(sample, {}, "open", "parfetts", "all", "");
   const text = Orders.shareText(sample, lines, "parfetts", {});
