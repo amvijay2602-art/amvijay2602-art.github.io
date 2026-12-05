@@ -17,96 +17,90 @@
   <script src="../secure-data.js"></script>
   <script src="../login.js"></script>
   <style>
-    :root { --bk-g:#17643F; --bk-gd:#0f4a2e; --bk-o:#E86B2A; --bk-bg:#F4F7F4; --bk-ink:#18342A; --bk-line:#d5e3da; --muted:#5b6573; }
+    :root { --bk-g:#17643F; --bk-o:#E86B2A; --bk-bg:#F4F7F4; --bk-ink:#18342A; --bk-line:#d5e3da; --muted:#5b6573; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-           background: var(--bk-bg); color: var(--bk-ink);
-           padding: env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom)); }
-    header { background: linear-gradient(135deg, var(--bk-g), #1d7a4e); color: #fff; padding: 16px 16px 18px; border-radius: 0 0 22px 22px; }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    header .sub { opacity: .92; font-size: .95rem; margin-top: 4px; }
-    header a { color: #fff; font-weight: 700; text-decoration: none; }
-    .bk-logo { display: block; height: 44px; width: auto; background: #fff; border-radius: 12px; padding: 4px 8px; margin: 0 0 8px; }
-    main { padding: 14px; max-width: 720px; margin: 0 auto; }
-    .card { background: #fff; border-radius: 18px; padding: 14px; margin: 0 0 12px; box-shadow: 0 1px 4px rgba(24,52,42,.10); }
-    .card h2 { margin: 0 0 8px; font-size: 1.08rem; }
-    .note { color: var(--muted); font-size: .92rem; margin: 6px 0; line-height: 1.4; }
-    .banner { border-radius: 14px; padding: 12px; margin: 0 0 12px; font-weight: 800; line-height: 1.35; }
-    .banner.test { background: #fff4d6; border: 2px solid #e0a800; color: #5a4300; }
-    .banner.sample { background: #e8f1fb; border: 2px solid #7aa2d6; color: #1e3a5f; }
-    .banner.bad { background: #fdecec; border: 2px solid #e7a3a3; color: #8e1b1b; }
-    .banner.ok { background: #e8f6ec; border: 2px solid #9bcfae; color: #14532d; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stat { background: #eef5f0; border-radius: 12px; padding: 8px; }
-    .stat b { display: block; font-size: 1.15rem; }
-    .stat span { font-size: .75rem; color: var(--muted); font-weight: 700; }
-    label.f { display: block; font-weight: 800; font-size: .85rem; margin: 0 0 4px; }
-    select, input[type=search], input[type=text] { width: 100%; min-height: 48px; border: 2px solid #9bb8a3; border-radius: 12px; padding: 10px 12px; font-size: 16px; background: #fff; color: var(--bk-ink); }
-    .tabs, .chips { display: flex; gap: 6px; overflow-x: auto; margin: 10px 0; }
-    .tab, .chip { flex: 0 0 auto; border: 2px solid var(--bk-g); background: #fff; color: var(--bk-g); border-radius: 20px; padding: 8px 12px; font-weight: 800; font-size: .88rem; min-height: 44px; }
-    .tab.on, .chip.on { background: var(--bk-g); color: #fff; }
-    button, .btn { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 10px 12px; background: var(--bk-g); color: #fff; min-height: 48px; }
-    button.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); }
-    button.on { background: var(--bk-o); color: #fff; }
-    button.warn { background: #fdecec; color: #8e1b1b; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-    details.dept { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 10px; }
-    details.dept > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; gap: 8px; align-items: center; min-height: 52px; font-weight: 800; }
-    details.dept > summary::-webkit-details-marker { display: none; }
-    details.dept > summary .nm { flex: 1; }
-    details.dept > summary .meta { font-weight: 800; color: var(--bk-g); font-size: .92rem; }
-    .line { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin: 0 10px 8px; background: #fff; }
-    .line.basket { border-color: #9bcfae; background: #f4fbf6; }
-    .line.skip { opacity: .72; }
-    .ln { font-weight: 800; font-size: 1.02rem; line-height: 1.25; }
-    .meta { color: var(--muted); font-size: .86rem; margin-top: 4px; line-height: 1.35; }
-    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .72rem; font-weight: 800; margin-right: 4px; background: #eef5f0; color: var(--bk-g); }
-    .pill.promo { background: #fff1e6; color: #9a3d0c; }
-    .days { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: .78rem; font-weight: 800; margin-left: 4px; }
-    .days.red { background: #fdecec; color: #b71c1c; }
-    .days.amber { background: #fff4d6; color: #8a5a00; }
-    .prices { display: flex; gap: 8px; margin-top: 8px; }
-    .px { flex: 1; border: 1px solid var(--bk-line); border-radius: 12px; padding: 8px; background: #f7faf8; }
-    .px b { display: block; font-size: 1rem; }
-    .px .who { font-size: .75rem; font-weight: 800; color: var(--muted); }
-    .px.cheap { border-color: var(--bk-g); background: #e8f6ec; }
-    .tick { color: var(--bk-g); font-weight: 900; }
-    .q { display: flex; align-items: center; gap: 6px; }
-    .q button { width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; }
-    .q b { min-width: 2.2em; text-align: center; font-size: 1.15rem; }
-    .cost { margin-left: auto; font-weight: 800; }
-    .hit { display: flex; gap: 8px; align-items: center; border-top: 1px solid #e3ebe6; padding: 8px 0; }
+    body { margin: 0; font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: var(--bk-ink); padding: 0 0 12px; }
+    .bk-logo { display: block; height: 36px; width: auto; background: #fff; border-radius: 8px; padding: 2px 6px; }
+    header.top { padding: 10px 12px 0; max-width: 1100px; margin: 0 auto; }
+    .titleline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--bk-ink); padding-bottom: 4px; }
+    .sheet-title { margin: 0; font-size: 1.15rem; letter-spacing: .04em; font-weight: 800; }
+    #headDate { font-weight: 800; white-space: nowrap; }
+    .testlab { font-size: .82rem; font-weight: 800; color: #8a5a00; margin: 4px 0 0; }
+    main { padding: 8px 12px 16px; max-width: 1100px; margin: 0 auto; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin: 8px 0 10px; position: sticky; top: 0; background: #fff; z-index: 5; padding: 4px 0; }
+    .controls label { font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    select, input[type=number], input[type=search], input[type=text] { min-height: 40px; border: 2px solid #9bb8a3; border-radius: 8px; padding: 6px 8px; font-size: 16px; background: #fff; color: var(--bk-ink); }
+    select { min-width: 160px; font-weight: 800; }
+    input.cover { width: 72px; text-align: center; font-weight: 800; }
+    .banner { border-radius: 10px; padding: 8px 10px; margin: 0 0 8px; font-weight: 800; }
+    .banner.bad { background: #fdecec; color: #8e1b1b; }
+    .banner.ok { background: #e8f6ec; color: #14532d; }
+    .dept { margin: 0 0 14px; }
+    .depthead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-weight: 800; border-bottom: 2px solid var(--bk-ink); padding: 2px 0 3px; }
+    .depthead .sub { font-weight: 800; white-space: nowrap; }
+    .hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.grid { width: 100%; border-collapse: collapse; font-size: 11px; }
+    table.grid th { text-align: left; font-size: 10px; color: var(--muted); font-weight: 800; padding: 3px 2px; border-bottom: 1px solid var(--bk-line); white-space: nowrap; }
+    table.grid td { padding: 4px 2px; border-bottom: 1px solid #e6eee9; vertical-align: middle; }
+    table.grid td.item { font-weight: 800; max-width: 120px; }
+    table.grid td.item .pk { display: block; font-weight: 700; color: var(--muted); font-size: 10px; }
+    td.n, th.n { text-align: right; white-space: nowrap; }
+    .days { display: inline-block; min-width: 2.4em; text-align: center; border-radius: 999px; padding: 1px 6px; font-weight: 800; }
+    .days.red { background: #f8d0d0; color: #9b1c1c; }
+    .days.amber { background: #ffe0b2; color: #8a4b08; }
+    td.px.cheap { font-weight: 900; color: var(--bk-g); }
+    .ord { white-space: nowrap; }
+    .ord button { width: 20px; min-height: 22px; height: 22px; padding: 0; border-radius: 6px; border: 1px solid var(--bk-line); background: #eef5f0; color: var(--bk-g); font-weight: 900; font-size: 13px; }
+    #bkAddToHomeBar, #bkAddToHomeBtn { display: none !important; }
+    .ord b { display: inline-block; min-width: 1.4em; text-align: center; }
+    .ord button.on { background: var(--bk-o); color: #fff; border-color: var(--bk-o); }
+    .total { display: flex; justify-content: space-between; gap: 8px; font-weight: 900; font-size: 1.05rem; border-top: 2px solid var(--bk-ink); margin-top: 6px; padding-top: 8px; }
+    button.big, button.sec, .suptab { font: inherit; font-weight: 800; border-radius: 10px; min-height: 44px; border: 0; }
+    button.big { background: var(--bk-g); color: #fff; padding: 10px 14px; margin-top: 10px; }
+    button.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); padding: 8px 12px; }
+    .owner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    .owner span { font-weight: 800; margin-right: 4px; }
+    .suptabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; border-top: 1px solid var(--bk-line); }
+    .suptab { flex: 0 0 auto; background: #fff; color: var(--bk-ink); border: 2px solid var(--bk-line); padding: 8px 12px; }
+    .suptab.on { background: var(--bk-g); color: #fff; border-color: var(--bk-g); }
+    .card { background: var(--bk-bg); border-radius: 12px; padding: 10px; margin: 8px 0; }
+    .hit { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--bk-line); padding: 8px 0; }
     .hit .nm { flex: 1; font-weight: 800; }
+    .note { color: var(--muted); font-size: .88rem; }
     .empty { color: var(--muted); padding: 8px 0; }
     .hidden { display: none !important; }
     .print-only { display: none; }
-    body.bk-has-nav { padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+    body.bk-has-nav { padding-bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
     .bk-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: grid; background: #fff; border-top: 1px solid var(--bk-line); box-shadow: 0 -2px 8px rgba(24,52,42,.08); padding-bottom: env(safe-area-inset-bottom); }
-    .bk-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 56px; color: var(--bk-ink); text-decoration: none; font: 700 11px/1.1 system-ui, sans-serif; gap: 2px; text-align: center; }
-    .bk-nav a .i { font-size: 18px; line-height: 1; }
+    .bk-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; color: var(--bk-ink); text-decoration: none; font: 700 11px/1.1 system-ui, sans-serif; gap: 2px; text-align: center; }
+    .bk-nav a .i { font-size: 18px; }
     .bk-nav a.on { color: var(--bk-g); box-shadow: inset 0 3px 0 var(--bk-g); }
+    @media (max-width: 520px) {
+      table.grid { font-size: 11px; }
+      .sheet-title { font-size: 1rem; }
+    }
     @media print {
       body > *:not(#printRoot) { display: none !important; }
       #printRoot { display: block !important; }
       body { background: #fff; padding: 0; }
-      .pprint { break-after: page; page-break-after: always; padding: 12px 8px 24px; }
+      .pprint { break-after: page; page-break-after: always; padding: 8px; }
       .pprint:last-child { break-after: auto; page-break-after: auto; }
-      .pprint h2 { margin: 0 0 8px; font-size: 16pt; }
+      .pprint h2 { margin: 0 0 6px; }
       .pprint table { width: 100%; border-collapse: collapse; font-size: 11pt; }
-      .pprint td, .pprint th { border-bottom: 1px solid #ccc; padding: 4px 6px; text-align: left; vertical-align: top; }
+      .pprint td, .pprint th { border-bottom: 1px solid #ccc; padding: 3px 5px; text-align: left; }
       .pprint .dept { font-weight: 800; background: #eef5f0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="../">&larr; Home</a>
-    <h1>Orders <span style="font-weight:700;font-size:.85rem;background:#fff;color:#9a3d0c;border-radius:999px;padding:2px 8px;vertical-align:middle">test</span></h1>
-    <div class="sub" id="headSub">Suggested order. Nothing is sent.</div>
+  <header class="top">
+    <div class="titleline">
+      <div class="sheet-title">BIRKHILL ORDER LIST</div>
+      <div id="headDate"></div>
+    </div>
+    <div class="testlab">Test list. Nothing is ordered.</div>
   </header>
   <main>
-    <div class="banner test">TEST. This screen does not send an order and does not change the till. Ticks stay on this phone. Vijay checks the basket and pays.</div>
-    <div id="sampleBanner" class="banner sample hidden">This is a sample list, so you can try the screen. It is not a live order.</div>
     <div id="badBanner" class="banner bad hidden"></div>
     <div id="okBanner" class="banner ok hidden"></div>
     <div id="app"></div>
@@ -117,7 +111,7 @@
   (function () {
     var O = window.BirkhillOrders;
     var $ = function (id) { return document.getElementById(id); };
-    var DATA = null, SAMPLE = false, TAB = "open", SUP = "all", KIND = "all", QUERY = "", ADD_Q = "", ADD_OPEN = false, CLOSED = {};
+    var DATA = null, SAMPLE = false, VIEW = "list", SUP = "parfetts", COVER = 10, ADD_Q = "", ADD_OPEN = false;
     function staff() {
       try { if (window.BirkhillLogin && BirkhillLogin.name()) return BirkhillLogin.name(); } catch (e) {}
       try { return localStorage.getItem("birkhill-staff-name") || ""; } catch (e2) { return ""; }
@@ -128,6 +122,12 @@
     function marks() { return (DATA && jget(keyFor("marks"))) || {}; }
     function saveMarks(m) { jset(keyFor("marks"), m); }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function numTxt(n) {
+      if (n == null || !isFinite(n)) return "";
+      var r = Math.round(n * 100) / 100;
+      if (Math.abs(r - Math.round(r)) < 0.001) return String(Math.round(r));
+      return String(r);
+    }
     function setMark(id, patch) {
       var m = marks();
       var cur = m[id] || { state: "open", qty: null };
@@ -137,141 +137,109 @@
       else m[id] = cur;
       saveMarks(m); render();
     }
-    function priceCell(label, amount, cheap) {
-      var txt = amount == null ? "No price" : O.money(amount);
-      return "<div class='px" + (cheap ? " cheap" : "") + "'><span class='who'>" + esc(label) + (cheap ? " <span class='tick'>\u2713</span>" : "") + "</span><b>" + esc(txt) + "</b></div>";
-    }
-    function lineHtml(line) {
+    function rowHtml(line) {
       var m = O.markOf(marks(), line.id);
-      var qty = O.effQty(line, marks());
-      var cost = O.lineCost(line, qty, SUP);
+      var qty = O.effQty(line, marks(), COVER);
       var days = O.daysLeft(line);
       var tone = O.daysTone(days);
       var side = O.cheaperSide(line);
-      var cls = "line" + (m.state === "basket" ? " basket" : m.state === "skip" ? " skip" : "");
-      var h = "<article class='" + cls + "' data-id='" + esc(line.id) + "'>";
-      h += "<div class='ln'>" + esc(line.name) + "</div>";
-      h += "<div class='meta'><span class='pill " + esc(line.kind) + "'>" + esc(O.kindLabel(line.kind)) + "</span>";
-      if (line.barcode) h += " " + esc(line.barcode);
-      if (days == null) h += " <span class='days'>Days left not known</span>";
-      else h += " <span class='days " + tone + "'>" + esc(String(days)) + " days left</span>";
-      h += "</div><div class='meta'>Till stock " + (line.stock == null || line.stock === "" ? "not loaded" : esc(line.stock));
-      if (line.sold_per_day) h += " · sold " + esc(line.sold_per_day) + " a day";
-      if (line.pack_label) h += " · " + esc(line.pack_label);
-      h += " · usual " + esc(O.supplierName(DATA, line.usual_supplier));
-      h += "</div>";
-      h += "<div class='prices'>" + priceCell("Parfetts", O.finite(line.parfetts_case_ex_vat), side === "parfetts" || side === "same") + priceCell("Dhamecha", O.finite(line.dhamecha_case_ex_vat), side === "dhamecha" || side === "same") + "</div>";
-      if (line.note) h += "<div class='meta'>" + esc(line.note) + "</div>";
-      if (line.added_by) h += "<div class='meta'>Added by " + esc(line.added_by) + "</div>";
-      h += "<div class='row'><div class='q'><button type='button' data-act='down' aria-label='Fewer'>\u2212</button><b>" + esc(qty) + "</b><button type='button' data-act='up' aria-label='More'>+</button></div>";
-      h += "<span class='cost'>" + (cost == null ? "No price" : O.money(cost) + " ex VAT") + "</span></div>";
-      h += "<div class='row'>";
-      h += "<button type='button' data-act='basket' class='" + (m.state === "basket" ? "on" : "sec") + "'>" + (m.state === "basket" ? "In the basket" : "In basket") + "</button>";
-      h += "<button type='button' data-act='skip' class='" + (m.state === "skip" ? "warn" : "sec") + "'>" + (m.state === "skip" ? "Left out" : "Skip") + "</button>";
-      if (m.state !== "open" || m.qty != null) h += "<button type='button' class='sec' data-act='reset'>Reset</button>";
-      h += "</div></article>";
+      var pf = O.finite(line.parfetts_case_ex_vat);
+      var dh = O.finite(line.dhamecha_case_ex_vat);
+      function cell(amount, on) {
+        if (amount == null) return "<td class='n px'>\u2014</td>";
+        return "<td class='n px" + (on ? " cheap" : "") + "'>" + O.money(amount) + (on ? "\u2713" : "") + "</td>";
+      }
+      var h = "<tr data-id='" + esc(line.id) + "'>";
+      h += "<td class='item'>" + esc(line.name) + (line.pack_label ? "<span class='pk'>" + esc(line.pack_label) + "</span>" : "") + (line.added_by ? "<span class='pk'>Added by " + esc(line.added_by) + "</span>" : "") + "</td>";
+      h += "<td class='n'>" + (line.stock == null || line.stock === "" ? "\u2014" : esc(line.stock)) + "</td>";
+      h += "<td class='n'>" + (line.sold_per_day == null ? "\u2014" : esc(numTxt(line.sold_per_day))) + "</td>";
+      h += "<td class='n'>" + (days == null ? "\u2014" : "<span class='days " + tone + "'>" + (Math.round(days * 10) / 10).toFixed(1) + "</span>") + "</td>";
+      h += "<td class='ord'><button type='button' data-act='down' aria-label='Fewer'>\u2212</button><b>" + esc(qty) + "</b><button type='button' data-act='up' aria-label='More'>+</button>";
+      h += "<button type='button' data-act='basket' class='" + (m.state === "basket" ? "on" : "") + "' aria-label='In the basket'>\u2713</button></td>";
+      h += cell(pf, side === "parfetts" || side === "same");
+      h += cell(dh, side === "dhamecha" || side === "same");
+      h += "</tr>";
       return h;
     }
-    function deptBlock(group) {
-      var bag = O.deptMoney(group.lines, marks(), SUP);
-      var open = CLOSED[group.dept] ? "" : " open";
-      var h = "<details class='dept' data-dept='" + esc(group.dept) + "'" + open + "><summary><span class='nm'>" + esc(group.dept) + "</span><span class='meta'>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " · " + (bag.ex ? O.money(bag.ex) : "\u00a30.00") + (bag.unknown ? " · " + bag.unknown + " no price" : "") + "</span></summary>";
-      h += group.lines.map(lineHtml).join("");
-      h += "</details>";
-      return h;
+    function tableHtml(lines) {
+      var groups = O.groupByDept(lines);
+      if (!groups.length) return "<p class='empty'>No lines for " + esc(O.supplierName(DATA, SUP)) + ".</p>";
+      return groups.map(function (g) {
+        var bag = O.deptMoney(g.lines, marks(), SUP, COVER);
+        return "<section class='dept'><div class='depthead'><span>" + esc(g.dept) + "</span><span class='sub'>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " &nbsp; " + O.money(bag.ex || 0) + "</span></div><div class='hscroll'><table class='grid'><thead><tr><th>Item</th><th class='n'>Stock</th><th class='n'>Sold/day</th><th class='n'>Days</th><th>Order</th><th class='n'>Parf</th><th class='n'>Dham</th></tr></thead><tbody>" + g.lines.map(rowHtml).join("") + "</tbody></table></div></section>";
+      }).join("");
     }
-    function optionsHtml() {
-      return O.supplierOptions(DATA).map(function (s) {
+    function controls() {
+      var opts = O.supplierOptions(DATA).map(function (s) {
         return "<option value='" + esc(s.id) + "'" + (s.id === SUP ? " selected" : "") + ">" + esc(s.name) + "</option>";
       }).join("");
+      return "<div class='controls'><label>Supplier: <select id='supplierPick'>" + opts + "</select></label><label>Target cover: <input id='cover' class='cover' type='number' min='1' max='90' step='1' value='" + esc(COVER) + "'> days</label></div>";
+    }
+    function totalLine(lines) {
+      var bag = O.deptMoney(lines, marks(), SUP, COVER);
+      return "<div class='total' id='grand'><span>TOTAL (" + esc(O.supplierName(DATA, SUP)) + ")</span><span>" + bag.lines + (bag.lines === 1 ? " item" : " items") + " &nbsp; " + O.money(bag.ex || 0) + " ex VAT</span></div>";
+    }
+    function tabs() {
+      return "<div class='suptabs' id='supTabs'>" + O.supplierOptions(DATA).map(function (s) {
+        return "<button type='button' class='suptab" + (s.id === SUP ? " on" : "") + "' data-sup='" + esc(s.id) + "'>" + esc(s.name) + "</button>";
+      }).join("") + "</div>";
+    }
+    function ownerRow() {
+      var ap = jget(keyFor("approved"));
+      var h = "<div class='owner'><span>Owner</span><button type='button' class='sec' id='approveBtn'>Approve</button><button type='button' class='sec' id='shareBtn'>Share</button><button type='button' class='sec' id='printBtn'>Print</button>";
+      h += "<button type='button' class='sec' data-view='problems'>Stock problems</button><button type='button' class='sec' data-view='tobacco'>Tobacco</button><button type='button' class='sec' data-view='basket'>Basket</button></div>";
+      if (ap && ap.by) h += "<p class='note'>Approved on this phone by " + esc(ap.by) + ". Nothing was sent.</p>";
+      return h;
     }
     function addPanel() {
       if (!ADD_OPEN) return "";
-      var q = ADD_Q;
       var pool = (DATA.catalog || []).concat(DATA.lines || []);
-      var hits = [];
-      var seen = {};
-      if (q.trim()) {
-        pool.forEach(function (item) {
-          var key = item.barcode || item.name;
-          if (seen[key] || !O.matchesQuery(item, q)) return;
-          seen[key] = 1;
-          hits.push(item);
-        });
-      }
+      var hits = [], seen = {};
+      if (ADD_Q.trim()) pool.forEach(function (item) {
+        var key = item.barcode || item.name;
+        if (seen[key] || !O.matchesQuery(item, ADD_Q)) return;
+        seen[key] = 1; hits.push(item);
+      });
       hits = hits.slice(0, 8);
-      var h = "<div class='card' id='addPanel'><h2>Add an item</h2><div class='note'>Search by name or barcode. The line records " + esc(staff() || "the signed-in name") + ".</div>";
-      h += "<input id='addQ' type='search' placeholder='Name or barcode' value='" + esc(q) + "'>";
-      if (!hits.length && q.trim()) h += "<div class='empty'>No match in this list. Type the name and barcode below.</div>";
+      var h = "<div class='card' id='addPanel'><b>Add an item</b><p class='note'>Search by name or barcode. The line records " + esc(staff() || "the signed-in name") + ".</p>";
+      h += "<input id='addQ' type='search' placeholder='Name or barcode' value='" + esc(ADD_Q) + "'>";
       hits.forEach(function (item) {
         var on = (DATA.lines || []).some(function (l) { return l.barcode && l.barcode === item.barcode; });
-        h += "<div class='hit'><div class='nm'>" + esc(item.name) + "<div class='meta'>" + esc(item.barcode || "") + " · " + esc(item.dept || "") + "</div></div>";
-        if (on) h += "<span class='pill'>On the list</span>";
-        else h += "<button type='button' class='sec' data-add='" + esc(item.id) + "'>Add</button>";
-        h += "</div>";
+        h += "<div class='hit'><div class='nm'>" + esc(item.name) + "<div class='note'>" + esc(item.barcode || "") + " · " + esc(item.dept || "") + "</div></div>";
+        h += on ? "<span class='note'>On the list</span>" : "<button type='button' class='sec' data-add='" + esc(item.id) + "'>Add</button></div>";
       });
-      h += "<div class='note'>Or type a line that is not in the file.</div>";
-      h += "<input id='addName' type='text' placeholder='Product name' autocomplete='off'>";
-      h += "<input id='addBc' type='text' placeholder='Barcode' inputmode='numeric' autocomplete='off' style='margin-top:8px'>";
-      h += "<div class='row'><button type='button' id='addManual'>Add this line</button><button type='button' class='sec' id='addClose'>Close</button></div></div>";
+      h += "<input id='addName' type='text' placeholder='Product name' autocomplete='off' style='margin-top:8px'>";
+      h += "<input id='addBc' type='text' placeholder='Barcode' autocomplete='off' style='margin-top:8px'>";
+      h += "<div class='owner'><button type='button' class='big' id='addManual'>Add this line</button><button type='button' class='sec' id='addClose'>Close</button></div></div>";
       return h;
+    }
+    function altView() {
+      if (VIEW === "problems") {
+        var probs = DATA.problems || [];
+        return "<div class='card'><b>Stock problems</b><p class='note'>Not ordered. This screen does not change the till.</p>" + (probs.length ? probs.map(function (p) {
+          return "<p><b>" + esc(p.name) + "</b><br><span class='note'>" + esc(p.dept || "") + (p.barcode ? " · " + esc(p.barcode) : "") + " · Till stock " + esc(p.stock) + ". " + esc(p.reason || "") + "</span></p>";
+        }).join("") : "<p class='empty'>None.</p>") + "<button type='button' class='sec' data-view='list'>Back to the list</button></div>";
+      }
+      if (VIEW === "tobacco") {
+        var tob = DATA.tobacco || [];
+        return "<div class='card'><b>Tobacco, vapes and nicotine</b><p class='note'>Info only. Not ordered from this screen.</p>" + (tob.length ? tob.map(function (p) {
+          return "<p><b>" + esc(p.name) + "</b><br><span class='note'>" + esc(p.note || "Info only.") + "</span></p>";
+        }).join("") : "<p class='empty'>None.</p>") + "<button type='button' class='sec' data-view='list'>Back to the list</button></div>";
+      }
+      var lines = O.visibleLines(DATA, marks(), "basket", SUP, "all", "");
+      return "<div class='card'><b>In the basket on this phone</b>" + (lines.length ? "<div class='hscroll'><table class='grid'><tbody>" + lines.map(rowHtml).join("") + "</tbody></table></div>" : "<p class='empty'>Nothing ticked yet. Use the tick beside the order quantity.</p>") + "<button type='button' class='sec' data-view='list'>Back to the list</button></div>";
     }
     function render() {
       if (!DATA) return;
       var y = window.scrollY || 0;
-      var sum = O.summarise(DATA, marks(), SUP);
-      var lines = O.visibleLines(DATA, marks(), TAB === "problems" || TAB === "tobacco" ? "open" : TAB, SUP, KIND, QUERY);
-      $("headSub").textContent = (SAMPLE ? "Sample list. " : "") + sum.lines + " lines on this view. Nothing is sent.";
-      var who = SUP === "all" ? "All suppliers, cheaper case price" : O.supplierName(DATA, SUP);
-      var top = "<div class='card'><h2>" + esc(DATA.title || "Order list") + "</h2>";
-      top += "<div class='note'>List date " + esc(O.ukDate(DATA.list_date)) + (DATA.generated_display ? ". Made " + esc(DATA.generated_display) + "." : ".") + "</div>";
-      if (DATA.note) top += "<div class='note'>" + esc(DATA.note) + "</div>";
-      top += "<label class='f' for='supplierPick'>Supplier</label><select id='supplierPick'>" + optionsHtml() + "</select>";
-      top += "<div class='stats' style='margin-top:10px'><div class='stat'><b>" + sum.lines + "</b><span>lines in this view</span></div>";
-      top += "<div class='stat'><b>" + O.money(sum.ex || 0) + "</b><span>" + esc(who) + (sum.unknown ? ", " + sum.unknown + " with no price" : "") + "</span></div>";
-      top += "<div class='stat'><b>" + sum.basket + "</b><span>in the basket on this phone</span></div>";
-      top += "<div class='stat'><b>" + sum.skipped + "</b><span>left out</span></div></div>";
-      top += "<div class='note'>" + (staff() ? "Signed in as " + esc(staff()) + ". " : "") + "A red days-left badge is under 3 days. Amber is 3 to 7 days. The tick is the cheaper case price.</div>";
-      top += "<div class='row'><button type='button' id='addOpen'>+ Add item</button><button type='button' class='sec' id='clearBtn'>Clear ticks</button></div>";
-      top += "<div class='note' style='margin-top:10px'><b>Owner</b></div>";
-      top += "<div class='row'><button type='button' id='approveBtn'>Approve</button><button type='button' class='sec' id='shareBtn'>Share</button><button type='button' class='sec' id='printBtn'>Print</button></div>";
-      var ap = jget(keyFor("approved"));
-      if (ap && ap.by) top += "<div class='note'>Approved on this phone by " + esc(ap.by) + (ap.at ? " at " + esc(String(ap.at).replace("T", " ").slice(0, 16)) : "") + ". This does not send the order.</div>";
-      top += "</div>";
-      var tabs = "<div class='tabs'>" +
-        "<button type='button' class='tab" + (TAB === "open" ? " on" : "") + "' data-tab='open'>To order</button>" +
-        "<button type='button' class='tab" + (TAB === "basket" ? " on" : "") + "' data-tab='basket'>In the basket (" + sum.basket + ")</button>" +
-        "<button type='button' class='tab" + (TAB === "skip" ? " on" : "") + "' data-tab='skip'>Left out (" + sum.skipped + ")</button>" +
-        "<button type='button' class='tab" + (TAB === "problems" ? " on" : "") + "' data-tab='problems'>Stock problems (" + sum.problems + ")</button>" +
-        "<button type='button' class='tab" + (TAB === "tobacco" ? " on" : "") + "' data-tab='tobacco'>Tobacco (" + sum.tobacco + ")</button></div>";
-      var chips = "";
-      if (TAB === "open" || TAB === "basket") {
-        chips = "<div class='chips'>" + ["all", "promo", "standard", "chilled"].map(function (k) {
-          var label = k === "all" ? "All kinds" : O.kindLabel(k);
-          return "<button type='button' class='chip" + (KIND === k ? " on" : "") + "' data-kind='" + k + "'>" + esc(label) + "</button>";
-        }).join("") + "</div>";
-      }
-      var body = "";
-      if (TAB === "problems") {
-        var probs = (DATA.problems || []).filter(function (p) { return O.matchesQuery(p, QUERY); });
-        body = "<div class='card'><input id='q' type='search' placeholder='Search name or barcode' value='" + esc(QUERY) + "'>" +
-          (probs.length ? probs.map(function (p) {
-            return "<article class='line'><div class='ln'>" + esc(p.name) + "</div><div class='meta'>" + esc(p.dept || "") + (p.barcode ? " · " + esc(p.barcode) : "") + " · Till stock " + esc(p.stock) + "</div><div class='meta'><b>Not ordered.</b> " + esc(p.reason || "") + "</div></article>";
-          }).join("") : "<div class='empty'>No stock problems on this list.</div>") +
-          "<div class='note'>These lines are not ordered. This screen does not change the till.</div></div>";
-      } else if (TAB === "tobacco") {
-        var tob = DATA.tobacco || [];
-        body = "<div class='card'><h2>Tobacco, vapes and nicotine</h2><div class='note'>Info only. These are not ordered from this screen and they are not in the basket.</div>" +
-          (tob.length ? tob.map(function (p) {
-            return "<article class='line'><div class='ln'>" + esc(p.name) + "</div><div class='meta'>" + esc(p.note || "Info only. Not ordered.") + "</div></article>";
-          }).join("") : "<div class='empty'>No tobacco lines on this list.</div>") + "</div>";
-      } else {
-        var groups = O.groupByDept(lines);
-        var list = groups.length ? groups.map(deptBlock).join("") : "<div class='card'><div class='empty'>" + (SUP === "all" ? "No lines match." : "No lines for " + esc(O.supplierName(DATA, SUP)) + " on this view.") + "</div></div>";
-        body = "<div class='card' style='padding-bottom:4px'><input id='q' type='search' placeholder='Search name or barcode' value='" + esc(QUERY) + "'>" + chips + "</div>" + list;
-      }
-      $("app").innerHTML = top + addPanel() + tabs + body;
-      buildPrint(O.visibleLines(DATA, marks(), "open", SUP, "all", ""));
+      $("headDate").textContent = O.headDate(DATA.list_date);
+      var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "");
+      var body = controls();
+      if (VIEW === "list") body += tableHtml(lines) + totalLine(lines) + "<button type='button' class='big' id='addOpen'>+ Add item</button>" + addPanel();
+      else body += altView();
+      body += ownerRow() + tabs();
+      $("app").innerHTML = body;
+      buildPrint(lines);
       bind();
       window.scrollTo(0, y);
     }
@@ -282,38 +250,43 @@
         if (!by[id]) by[id] = [];
         by[id].push(line);
       });
-      var ids = Object.keys(by);
-      $("printRoot").innerHTML = ids.map(function (id) {
+      $("printRoot").innerHTML = Object.keys(by).map(function (id) {
         var groups = O.groupByDept(by[id]);
-        var rows = "";
-        var total = 0;
+        var priceId = SUP === "all" ? id : SUP;
+        var rows = "", total = 0, n = 0;
         groups.forEach(function (g) {
-          var bag = O.deptMoney(g.lines, marks(), SUP === "all" ? id : SUP);
-          total = O.round2(total + bag.ex);
+          var bag = O.deptMoney(g.lines, marks(), priceId, COVER);
+          total = O.round2(total + bag.ex); n += bag.lines;
           rows += "<tr class='dept'><td colspan='4'>" + esc(g.dept) + " · " + bag.lines + " · " + O.money(bag.ex) + "</td></tr>";
           g.lines.forEach(function (line) {
-            var q = O.effQty(line, marks());
-            var cost = O.lineCost(line, q, SUP === "all" ? id : SUP);
-            rows += "<tr><td>" + esc(line.name) + "</td><td>" + esc(line.barcode || "") + "</td><td>" + esc(q) + "</td><td>" + (cost == null ? "" : O.money(cost)) + "</td></tr>";
+            var q = O.effQty(line, marks(), COVER);
+            var cost = O.lineCost(line, q, priceId);
+            rows += "<tr><td>" + esc(line.name) + "</td><td>" + esc(q) + "</td><td>" + (O.finite(line.parfetts_case_ex_vat) == null ? "" : O.money(line.parfetts_case_ex_vat)) + "</td><td>" + (cost == null ? "" : O.money(cost)) + "</td></tr>";
           });
         });
-        return "<section class='pprint'><h2>Birkhill order (test) — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.ukDate(DATA.list_date)) + ". Nothing has been sent. The till is not changed.</p><table><tr><th>Product</th><th>Barcode</th><th>Qty</th><th>Ex VAT</th></tr>" + rows + "<tr><td colspan='4'><b>Known total " + O.money(total) + " ex VAT</b></td></tr></table></section>";
+        return "<section class='pprint'><h2>BIRKHILL ORDER LIST — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.headDate(DATA.list_date)) + ". Target cover: " + COVER + " days. Test list. Nothing is ordered.</p><table><tr><th>Item</th><th>Order</th><th>Case</th><th>Line</th></tr>" + rows + "<tr><td colspan='4'><b>TOTAL (" + esc(O.supplierName(DATA, id)) + ") " + n + " items " + O.money(total) + " ex VAT</b></td></tr></table></section>";
       }).join("");
     }
     function bind() {
       var pick = $("supplierPick");
-      if (pick) pick.onchange = function () { SUP = pick.value; render(); };
-      var q = $("q");
-      if (q) q.oninput = function () { QUERY = q.value; var pos = q.selectionStart; render(); var again = $("q"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} } };
-      var aq = $("addQ");
-      if (aq) aq.oninput = function () { ADD_Q = aq.value; var pos = aq.selectionStart; render(); var again = $("addQ"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} } };
+      if (pick) pick.onchange = function () { SUP = pick.value; VIEW = "list"; render(); };
+      var cover = $("cover");
+      if (cover) cover.onchange = cover.oninput = function () {
+        var n = parseInt(cover.value, 10);
+        if (!n || n < 1) return;
+        COVER = n;
+        render();
+        var again = $("cover");
+        if (again) again.focus();
+      };
       if ($("addOpen")) $("addOpen").onclick = function () { ADD_OPEN = true; render(); var box = $("addQ"); if (box) box.focus(); };
       if ($("addClose")) $("addClose").onclick = function () { ADD_OPEN = false; render(); };
-      if ($("clearBtn")) $("clearBtn").onclick = function () { if (!confirm("Clear the basket ticks on this phone?")) return; try { localStorage.removeItem(keyFor("marks")); } catch (e) {} render(); };
+      var aq = $("addQ");
+      if (aq) aq.oninput = function () { ADD_Q = aq.value; var pos = aq.selectionStart; render(); var again = $("addQ"); if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} } };
       if ($("approveBtn")) $("approveBtn").onclick = function () {
         var who = staff() || "staff";
         if (!confirm("Approve this list as " + who + "? This stays on the phone. It does not send an order.")) return;
-        jset(keyFor("approved"), { by: who, at: new Date().toISOString(), supplier: SUP });
+        jset(keyFor("approved"), { by: who, at: new Date().toISOString(), supplier: SUP, cover: COVER });
         $("okBanner").classList.remove("hidden");
         $("okBanner").textContent = "Approved by " + who + " on this phone. Nothing was sent.";
         render();
@@ -321,30 +294,27 @@
       if ($("shareBtn")) $("shareBtn").onclick = function () {
         var lines = O.visibleLines(DATA, marks(), "open", SUP, "all", "");
         if (!lines.length) { alert("Nothing to share for this supplier."); return; }
-        var text = O.shareText(DATA, lines, SUP, marks());
-        var url = "https://wa.me/?text=" + encodeURIComponent(text);
-        window.open(url, "_blank");
+        window.open("https://wa.me/?text=" + encodeURIComponent(O.shareText(DATA, lines, SUP, marks(), COVER)), "_blank");
       };
       if ($("printBtn")) $("printBtn").onclick = function () { window.print(); };
       if ($("addManual")) $("addManual").onclick = function () {
         var name = ($("addName").value || "").trim();
-        var bc = ($("addBc").value || "").trim();
         if (!name) return;
-        pushLine({ id: "add" + Date.now(), name: name, barcode: bc, dept: "OTHER / TO CHECK", kind: "standard", usual_supplier: SUP === "all" ? "none" : SUP, supplier: SUP === "all" ? "none" : SUP, qty: 1, unit: "case", stock: null, sold_per_day: null, days_left: null, parfetts_case_ex_vat: null, dhamecha_case_ex_vat: null, case_cost_ex_vat: null, note: "Added on this phone.", added_by: staff() || "staff" });
+        pushLine({ id: "add" + Date.now(), name: name, barcode: ($("addBc").value || "").trim(), dept: "OTHER / TO CHECK", kind: "standard", usual_supplier: SUP === "all" ? "none" : SUP, supplier: SUP === "all" ? "none" : SUP, qty: 1, unit: "case", stock: null, sold_per_day: null, days_left: null, parfetts_case_ex_vat: null, dhamecha_case_ex_vat: null, case_cost_ex_vat: null, added_by: staff() || "staff" });
       };
       Array.prototype.forEach.call(document.querySelectorAll("[data-add]"), function (b) {
         b.onclick = function () {
           var id = b.getAttribute("data-add");
           var item = (DATA.catalog || []).concat(DATA.lines || []).filter(function (x) { return x.id === id; })[0];
-          if (!item) return;
-          if ((DATA.lines || []).some(function (l) { return l.barcode && l.barcode === item.barcode; })) return;
-          pushLine({ id: "add-" + (item.barcode || id), name: item.name, barcode: item.barcode || "", dept: item.dept || "OTHER / TO CHECK", kind: item.kind || "standard", usual_supplier: item.usual_supplier || (SUP === "all" ? "dhamecha" : SUP), supplier: item.usual_supplier || "dhamecha", qty: 1, unit: "case", pack_label: item.pack_label || "", stock: null, sold_per_day: null, days_left: null, parfetts_case_ex_vat: item.parfetts_case_ex_vat == null ? null : item.parfetts_case_ex_vat, dhamecha_case_ex_vat: item.dhamecha_case_ex_vat == null ? null : item.dhamecha_case_ex_vat, case_cost_ex_vat: item.dhamecha_case_ex_vat, note: "Added on this phone.", added_by: staff() || "staff" });
+          if (!item || (DATA.lines || []).some(function (l) { return l.barcode && l.barcode === item.barcode; })) return;
+          pushLine({ id: "add-" + (item.barcode || id), name: item.name, barcode: item.barcode || "", dept: item.dept || "OTHER / TO CHECK", kind: item.kind || "standard", usual_supplier: item.usual_supplier || (SUP === "all" ? "dhamecha" : SUP), supplier: item.usual_supplier || "dhamecha", qty: 1, unit: "case", pack_label: item.pack_label || "", stock: item.stock == null ? null : item.stock, sold_per_day: item.sold_per_day == null ? null : item.sold_per_day, days_left: null, parfetts_case_ex_vat: item.parfetts_case_ex_vat == null ? null : item.parfetts_case_ex_vat, dhamecha_case_ex_vat: item.dhamecha_case_ex_vat == null ? null : item.dhamecha_case_ex_vat, case_cost_ex_vat: item.dhamecha_case_ex_vat, added_by: staff() || "staff" });
         };
       });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) { b.onclick = function () { TAB = b.getAttribute("data-tab"); render(); }; });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-kind]"), function (b) { b.onclick = function () { KIND = b.getAttribute("data-kind"); render(); }; });
-      Array.prototype.forEach.call(document.querySelectorAll("details.dept"), function (d) {
-        d.addEventListener("toggle", function () { CLOSED[d.getAttribute("data-dept")] = !d.open; });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sup]"), function (b) {
+        b.onclick = function () { SUP = b.getAttribute("data-sup"); VIEW = "list"; render(); };
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) {
+        b.onclick = function () { VIEW = b.getAttribute("data-view"); render(); };
       });
       Array.prototype.forEach.call(document.querySelectorAll("[data-act]"), function (b) {
         b.onclick = function () {
@@ -356,12 +326,10 @@
           if (!line) return;
           var act = b.getAttribute("data-act");
           var cur = O.markOf(marks(), id);
-          var qty = O.effQty(line, marks());
+          var qty = O.effQty(line, marks(), COVER);
           if (act === "up") setMark(id, { qty: qty + 1 });
           else if (act === "down") setMark(id, { qty: Math.max(0, qty - 1) });
           else if (act === "basket") setMark(id, { state: cur.state === "basket" ? "open" : "basket" });
-          else if (act === "skip") setMark(id, { state: cur.state === "skip" ? "open" : "skip" });
-          else if (act === "reset") setMark(id, { state: "open", qty: null });
         };
       });
     }
@@ -370,16 +338,14 @@
       var extra = jget(keyFor("added")) || [];
       extra.push(line);
       jset(keyFor("added"), extra);
-      ADD_OPEN = false; ADD_Q = ""; TAB = "open";
+      ADD_OPEN = false; ADD_Q = ""; VIEW = "list";
       render();
     }
     function show(d, sample) {
       DATA = d; SAMPLE = !!sample || !!d.sample;
-      var extra = jget(keyFor("added")) || [];
-      extra.forEach(function (line) {
+      (jget(keyFor("added")) || []).forEach(function (line) {
         if (!DATA.lines.some(function (l) { return l.id === line.id; })) DATA.lines.push(line);
       });
-      $("sampleBanner").classList.toggle("hidden", !SAMPLE);
       $("badBanner").classList.add("hidden");
       render();
     }

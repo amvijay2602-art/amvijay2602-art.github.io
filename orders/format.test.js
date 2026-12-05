@@ -66,6 +66,21 @@ test("stock problems and tobacco stay off the order", () => {
   assert.equal(sample.lines.some((l) => /lost mary|tobacco|vape/i.test(l.name)), false);
 });
 
+test("target cover turns sold-per-day and stock into cases", () => {
+  assert.equal(Orders.suggestedCases({ sold_per_day: 2, stock: 4, pack_label: "6x2ltr", qty: 99 }, 10), 3);
+  assert.equal(Orders.suggestedCases({ sold_per_day: 3, stock: 10, pack_label: "12x500ml", qty: 1 }, 10), 2);
+  assert.equal(Orders.suggestedCases({ sold_per_day: 9, stock: 18, pack_label: "24x500ml", qty: 1 }, 10), 3);
+  assert.equal(Orders.unitsPerCase({ pack_label: "6x4x568ml" }), 24);
+  assert.equal(Orders.suggestedCases({ sold_per_day: 2, stock: 4, pack_label: "6x2ltr" }, 14), 4);
+  assert.equal(Orders.headDate("2026-12-05"), "Sat 5 Dec 2026");
+  const beer = byName("1664 Biere PMP");
+  const at10 = Orders.suggestedCases(beer, 10);
+  const at14 = Orders.suggestedCases(beer, 14);
+  assert.ok(at14 >= at10);
+  assert.equal(Orders.effQty(beer, {}, 10), at10);
+  assert.equal(Orders.effQty(beer, { [beer.id]: { state: "open", qty: 1 } }, 14), 1);
+});
+
 test("a supplier share list names the supplier and the lines", () => {
   const lines = Orders.visibleLines(sample, {}, "open", "parfetts", "all", "");
   const text = Orders.shareText(sample, lines, "parfetts", {});

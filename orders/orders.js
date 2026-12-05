@@ -96,6 +96,44 @@
     var p = String(iso).slice(0, 10).split("-");
     return String(+p[2]) + " " + months[+p[1] - 1] + " " + p[0];
   }
+  function headDate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(String(iso))) return "";
+    var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var p = String(iso).slice(0, 10).split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return days[d.getUTCDay()] + " " + ukDate(iso);
+  }
+  function unitsPerCase(line) {
+    var label = String((line && (line.pack_label || line.pack)) || "");
+    var nums = label.match(/\d+/g);
+    var size = /ml|ltr|litre|\d\s*l\b|g\b|kg/i.test(label);
+    if (nums && nums.length >= 3 && size) return (+nums[0]) * (+nums[1]) || 1;
+    if (nums && nums.length >= 2 && size && +nums[nums.length - 1] >= 20) return +nums[0] || 1;
+    if (nums && nums.length && !size) {
+      var p = 1;
+      for (var i = 0; i < nums.length; i++) p *= +nums[i];
+      return p || 1;
+    }
+    if (nums && nums.length) return +nums[0] || 1;
+    var n = finite(line && line.pack);
+    return n != null && n > 0 ? n : 1;
+  }
+  function suggestedCases(line, coverDays) {
+    var cover = finite(coverDays);
+    if (cover == null || cover < 0) cover = 10;
+    var spd = finite(line && line.sold_per_day);
+    var stock = finite(line && line.stock);
+    if (spd == null || spd <= 0) {
+      var fallback = finite(line && line.qty);
+      return fallback == null ? 0 : fallback;
+    }
+    if (stock == null) stock = 0;
+    var units = spd * cover - stock;
+    if (units <= 0) return 0;
+    var per = unitsPerCase(line);
+    if (!(per > 0)) per = 1;
+    return Math.ceil(units / per - 1e-9);
+  }
   function supplierName(data, id) {
     if (id === "all") return "All";
     var picks = SUPPLIER_PICKS.concat((data && data.suppliers) || []);
@@ -164,9 +202,12 @@
     var state = m.state === "basket" || m.state === "skip" ? m.state : "open";
     return { state: state, qty: finite(m.qty) };
   }
-  function effQty(line, marks) {
+  function effQty(line, marks, cover) {
     var m = markOf(marks, line.id);
-    return m.qty == null ? finite(line.qty) : m.qty;
+    if (m.qty != null) return m.qty;
+    if (cover != null && cover !== "") return suggestedCases(line, cover);
+    var q = finite(line.qty);
+    return q == null ? 0 : q;
   }
   function matchesQuery(item, query) {
     if (!query) return true;
@@ -203,17 +244,17 @@
     });
     return out;
   }
-  function deptMoney(lines, marks, supplierId) {
+  function deptMoney(lines, marks, supplierId, cover) {
     var ex = 0, unknown = 0, n = 0;
     (lines || []).forEach(function (line) {
       n += 1;
-      var cost = lineCost(line, effQty(line, marks), supplierId);
+      var cost = lineCost(line, effQty(line, marks, cover), supplierId);
       if (cost == null) unknown += 1;
       else ex = round2(ex + cost);
     });
     return { lines: n, ex: ex, unknown: unknown };
   }
-  function summarise(data, marks, supplierId) {
+  function summarise(data, marks, supplierId, cover) {
     var lines = visibleLines(data, marks || {}, "open", supplierId || "all", "all", "");
     var basketN = 0, skipN = 0;
     ((data && data.lines) || []).forEach(function (line) {
@@ -222,7 +263,7 @@
       if (st === "basket") basketN += 1;
       else if (st === "skip") skipN += 1;
     });
-    var moneyBag = deptMoney(lines, marks, supplierId || "all");
+    var moneyBag = deptMoney(lines, marks, supplierId || "all", cover);
     return {
       lines: lines.length,
       basket: basketN,
@@ -233,15 +274,15 @@
       tobacco: ((data && data.tobacco) || []).length
     };
   }
-  function shareText(data, lines, supplierId, marks) {
+  function shareText(data, lines, supplierId, marks, cover) {
     var name = supplierName(data, supplierId);
     var groups = groupByDept(lines);
-    var parts = ["Birkhill order (test) — " + name, ukDate(data && data.list_date) || "", "Nothing has been sent. The till is not changed.", ""];
+    var parts = ["Birkhill order (test) — " + name, headDate(data && data.list_date) || "", "Target cover: " + (cover == null ? 10 : cover) + " days", "Nothing has been sent. The till is not changed.", ""];
     var total = 0, unknown = 0;
     groups.forEach(function (g) {
       parts.push(g.dept);
       g.lines.forEach(function (line) {
-        var q = effQty(line, marks);
+        var q = effQty(line, marks, cover);
         var cost = lineCost(line, q, supplierId);
         if (cost == null) unknown += 1;
         else total = round2(total + cost);
@@ -309,6 +350,9 @@
     round2: round2,
     money: money,
     ukDate: ukDate,
+    headDate: headDate,
+    unitsPerCase: unitsPerCase,
+    suggestedCases: suggestedCases,
     supplierName: supplierName,
     kindLabel: kindLabel,
     cheaperSide: cheaperSide,
