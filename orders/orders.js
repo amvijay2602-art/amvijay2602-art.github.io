@@ -298,7 +298,7 @@
   function shareText(data, lines, supplierId, marks, cover) {
     var name = supplierName(data, supplierId);
     var groups = groupByDept(lines);
-    var parts = ["Birkhill order (test) — " + name, headDate(data && data.list_date) || "", "Target cover: " + (cover == null ? 10 : cover) + " days", "Nothing has been sent. The till is not changed.", ""];
+    var parts = ["Birkhill order" + (data && data.sample ? " (test)" : "") + " — " + name, headDate(data && data.list_date) || "", "Target cover: " + (cover == null ? 10 : cover) + " days", "Nothing has been sent. The till is not changed.", ""];
     var total = 0, unknown = 0;
     groups.forEach(function (g) {
       parts.push(g.dept);

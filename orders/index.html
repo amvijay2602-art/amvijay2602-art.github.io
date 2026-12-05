@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Orders">
-  <title>Orders (test)</title>
+  <title>Orders</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="../icon-192.png">
   <link rel="icon" type="image/png" href="../icon-192.png">
@@ -104,7 +104,7 @@
       <div class="sheet-title">BIRKHILL ORDER LIST</div>
       <div id="headDate"></div>
     </div>
-    <div class="testlab">Test list. Nothing is ordered.</div>
+    <div class="testlab" id="listNote">Nothing is ordered from here.</div>
   </header>
   <main>
     <div id="badBanner" class="banner bad hidden"></div>
@@ -281,7 +281,7 @@
             rows += "<tr><td>" + esc(line.name) + "</td><td>" + esc(q) + "</td><td>" + (O.finite(line.parfetts_case_ex_vat) == null ? "" : O.money(line.parfetts_case_ex_vat)) + "</td><td>" + (cost == null ? "" : O.money(cost)) + "</td></tr>";
           });
         });
-        return "<section class='pprint'><h2>BIRKHILL ORDER LIST — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.headDate(DATA.list_date)) + ". Target cover: " + COVER + " days. Test list. Nothing is ordered.</p><table><tr><th>Item</th><th>Order</th><th>Case</th><th>Line</th></tr>" + rows + "<tr><td colspan='4'><b>" + esc(O.totalCaption(id, DEPT, DATA)) + " " + n + " items " + O.money(total) + " ex VAT</b></td></tr></table></section>";
+        return "<section class='pprint'><h2>BIRKHILL ORDER LIST — " + esc(O.supplierName(DATA, id)) + "</h2><p>" + esc(O.headDate(DATA.list_date)) + ". Target cover: " + COVER + " days. " + (SAMPLE ? "Test list. " : "") + "Nothing is ordered from here.</p><table><tr><th>Item</th><th>Order</th><th>Case</th><th>Line</th></tr>" + rows + "<tr><td colspan='4'><b>" + esc(O.totalCaption(id, DEPT, DATA)) + " " + n + " items " + O.money(total) + " ex VAT</b></td></tr></table></section>";
       }).join("");
     }
     function bind() {
@@ -371,6 +371,7 @@
       O.deptOptions(DATA).forEach(function (d) { known[d.id] = 1; });
       if (!known[DEPT]) saveDept("all");
       $("badBanner").classList.add("hidden");
+      $("listNote").textContent = SAMPLE ? "Test list (sample items). Nothing is ordered." : "Order list" + (DATA.generated_display ? " from stock and sales as at " + DATA.generated_display : "") + ". Nothing is ordered from here.";
       render();
     }
     function showBad(errs) {

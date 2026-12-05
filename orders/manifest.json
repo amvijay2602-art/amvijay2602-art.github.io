@@ -1,7 +1,7 @@
 {
-  "name": "Birkhill Orders (test)",
+  "name": "Birkhill Orders",
   "short_name": "Orders",
-  "description": "Test order list. Nothing is sent to a supplier and the till is not changed.",
+  "description": "Order list by department. Nothing is sent to a supplier and the till is not changed.",
   "display": "standalone",
   "theme_color": "#17643F",
   "background_color": "#17643F",
