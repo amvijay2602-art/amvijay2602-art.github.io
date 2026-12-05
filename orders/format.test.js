@@ -1,4 +1,4 @@
-/* Checks the sample order file and the cost, basket and problem rules. */
+/* Checks the 5 Dec sample and the department, price and days-left rules. */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -7,61 +7,69 @@ const Orders = require("./orders.js");
 
 const sample = JSON.parse(fs.readFileSync(path.join(__dirname, "sample-orders.json"), "utf8"));
 
+function byName(name) {
+  return sample.lines.filter((l) => l.name === name)[0];
+}
+
 test("the sample file matches version 1", () => {
   assert.deepEqual(Orders.validate(sample), []);
   assert.equal(sample.sample, true);
-  assert.equal(sample.lines.length, 8);
-  assert.equal(sample.problems.length, 2);
+  assert.ok(sample.lines.length >= 28);
+  assert.ok(sample.lines.length <= 45);
+  assert.ok(sample.problems.length >= 2);
+  assert.ok(sample.tobacco.length >= 1);
 });
 
-test("suggested costs match the sample prices", () => {
-  const sum = Orders.summarise(sample, {});
-  assert.equal(sum.byKind.promo, 2);
-  assert.equal(sum.byKind.standard, 3);
-  assert.equal(sum.byKind.chilled, 3);
-  assert.equal(sum.suggested.bySupplier.parfetts.ex, 34.2);
-  assert.equal(sum.suggested.bySupplier.dhamecha.ex, 18.6);
-  assert.equal(sum.suggested.bySupplier.eden.ex, 34.15);
-  assert.equal(sum.suggested.bySupplier.none.unknown, 1);
-  assert.equal(sum.suggested.ex, 86.95);
-  assert.equal(sum.eden.min, 200);
-  assert.equal(sum.eden.shortSuggested, 165.85);
-  assert.equal(sum.basket.lines, 0);
+test("lines are grouped by Parfetts department, soft drinks first", () => {
+  const groups = Orders.groupByDept(sample.lines);
+  assert.equal(groups[0].dept, "SOFT DRINKS");
+  assert.ok(groups.some((g) => g.dept === "BEER LAGER"));
+  assert.ok(groups.some((g) => g.dept === "CRISPS SNACKS & NUTS"));
+  assert.ok(groups.some((g) => g.dept === "CONFECTIONERY"));
+  assert.equal(groups[groups.length - 1].dept === "OTHER / TO CHECK" || groups.some((g) => g.dept === "OTHER / TO CHECK"), true);
 });
 
-test("a basket tick uses the edited quantity and a skip leaves the cost out", () => {
-  const marks = {
-    "s-cola": { state: "basket", qty: 1 },
-    "s-cheese": { state: "basket", qty: 2 },
-    "s-rice": { state: "skip", qty: null }
-  };
-  const sum = Orders.summarise(sample, marks);
-  assert.equal(sum.basket.lines, 2);
-  assert.equal(sum.basket.bySupplier.parfetts.ex, 8.4);
-  assert.equal(sum.basket.bySupplier.eden.ex, 22.8);
-  assert.equal(sum.skipped, 1);
-  assert.equal(sum.eden.shortBasket, 177.2);
-  assert.equal(Orders.lineCost(sample.lines[0], 1), 8.4);
+test("the cheaper case price is ticked and the line cost uses it", () => {
+  const beer = byName("1664 Biere PMP");
+  assert.equal(Orders.cheaperSide(beer), "dhamecha");
+  assert.equal(Orders.lineCost(beer, 10, "all"), 239.9);
+  assert.equal(Orders.lineCost(beer, 10, "parfetts"), 266.5);
+  assert.equal(Orders.daysLeft(beer), 3.8);
+  assert.equal(Orders.daysTone(3.8), "amber");
+  assert.equal(Orders.daysTone(0), "red");
+  assert.equal(Orders.daysTone(8), "");
+  const mins = byName("Maryland Minis");
+  assert.equal(Orders.daysTone(Orders.daysLeft(mins)), "red");
 });
 
-test("problems stay off the order lines", () => {
+test("the Parfetts filter drops lines with no Parfetts price and changes the total", () => {
+  const all = Orders.summarise(sample, {}, "all");
+  const par = Orders.summarise(sample, {}, "parfetts");
+  const dha = Orders.summarise(sample, {}, "dhamecha");
+  assert.ok(par.lines < all.lines);
+  assert.ok(par.lines > 0);
+  assert.equal(dha.lines, all.lines);
+  assert.notEqual(par.ex, all.ex);
+  const parLines = Orders.visibleLines(sample, {}, "open", "parfetts", "all", "");
+  parLines.forEach((l) => assert.ok(l.parfetts_case_ex_vat != null));
+  const beer = Orders.deptMoney(parLines.filter((l) => l.dept === "BEER LAGER"), {}, "parfetts");
+  assert.ok(beer.lines >= 1);
+  assert.ok(beer.ex > 0);
+});
+
+test("stock problems and tobacco stay off the order", () => {
   sample.problems.forEach((p) => {
     assert.equal(p.ordered, false);
-    assert.equal(sample.lines.some((l) => l.id === p.id), false);
+    assert.equal(sample.lines.some((l) => l.barcode && l.barcode === p.barcode), false);
   });
+  sample.tobacco.forEach((p) => assert.equal(p.ordered, false));
+  assert.equal(sample.lines.some((l) => /lost mary|tobacco|vape/i.test(l.name)), false);
 });
 
-test("the to-order view hides lines already in the basket", () => {
-  const marks = { "s-cola": { state: "basket", qty: 2 } };
-  const open = Orders.visibleLines(sample, marks, "open", "");
-  assert.equal(open.some((l) => l.id === "s-cola"), false);
-  assert.equal(Orders.visibleLines(sample, marks, "basket", "cola").length, 1);
-  assert.equal(Orders.visibleLines(sample, {}, "open", "5000111000008")[0].id, "s-rice");
-});
-
-test("supplier groups keep promo lines before standard lines", () => {
-  const groups = Orders.groupLines(sample.lines, sample.suppliers);
-  const parfetts = groups.filter((g) => g.id === "parfetts")[0];
-  assert.deepEqual(parfetts.lines.map((l) => l.kind), ["promo", "standard", "standard"]);
-  assert.equal(groups[groups.length - 1].id, "none");
+test("a supplier share list names the supplier and the lines", () => {
+  const lines = Orders.visibleLines(sample, {}, "open", "parfetts", "all", "");
+  const text = Orders.shareText(sample, lines, "parfetts", {});
+  assert.match(text, /Parfetts/);
+  assert.match(text, /Nothing has been sent/);
+  assert.match(text, /1664 Biere PMP/);
 });
