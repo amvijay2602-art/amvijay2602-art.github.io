@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" href="icon-192.png">
+  <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]preview=1/.test(location.search))window.BIRKHILL_NO_GATE=true;</script>
   <script src="sentry-init.js"></script>
   <script src="error-report.js"></script>
   <script src="secure-data.js"></script>
@@ -46,6 +47,7 @@
     .tile.count { background:linear-gradient(135deg,#E86B2A,#f08a4f); }
     .tile.shelf { background:linear-gradient(135deg,#c2551c,#E86B2A); }
     .tile.deliv { background:linear-gradient(135deg,#0f4a2e,#2f855a); }
+    .tile.orders { background:linear-gradient(135deg,#E86B2A,#17643F); }
     .tile.reports { background:linear-gradient(135deg,#18342A,#2c5545); }
     .tile.msg { background:linear-gradient(135deg,#1e3a5f,#2563a8); }
     .quick { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
@@ -158,6 +160,7 @@
         <a class="tile shelf" href="shelf/" id="tileShelf"><span class="ico">&#127991;&#65039;</span><span><span class="t">Shelf Scan</span><span class="d" style="display:block">Find a product, where it lives, mark gaps</span></span></a>
         <a class="tile shelf" href="fill/" id="tileFill"><span class="ico">&#129530;</span><span><span class="t">Fill list</span><span class="d" style="display:block">Shelves to top up from the store room</span></span></a>
         <a class="tile deliv" href="stockin/" id="tileDeliveries"><span class="ico">&#128666;</span><span><span class="t">Deliveries</span><span class="d" style="display:block">Stock In drafts, milk and bread, approval, suppliers</span></span></a>
+        <a class="tile orders" href="orders/" id="tileOrders"><span class="ico">&#128722;</span><span><span class="t">Orders</span><span class="d" style="display:block">Test list. Nothing is ordered</span></span></a>
         <a class="tile reports" href="master.html" id="tileMaster" style="background:linear-gradient(135deg,#0f4a2e,#E86B2A)"><span class="ico">&#9881;&#65039;</span><span><span class="t">Master</span><span class="d" style="display:block">Wholesale compare settings, app status</span></span></a>
         <button class="tile reports" type="button" id="tileReports"><span class="ico">&#128202;</span><span><span class="t">Reports</span><span class="d" style="display:block" id="tileRepSub">Chiller, papers, today's scans</span></span></button>
       </div>
