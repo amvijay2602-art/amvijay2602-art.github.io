@@ -1,6 +1,6 @@
 {
- "updated": "5 December 2026, 8:12pm",
- "updated_iso": "2026-12-05T20:12:22+00:00",
+ "updated": "5 December 2026, 9:41pm",
+ "updated_iso": "2026-12-05T21:41:49+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -16511,6 +16511,74 @@
     0.959
    ],
    "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15174",
+   "source": "till",
+   "title": "Skittles Tropical Drink and 2 more",
+   "deal": "Now \u00a32.00",
+   "normal": "\u00a32.99 each",
+   "end": "20 January 2027",
+   "end_iso": "2027-01-20T23:59:59+00:00",
+   "start_iso": "2026-12-05T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "img/850057068023.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "",
+   "barcode": "850057068023",
+   "barcodes": [
+    "850057068023",
+    "850057068061",
+    "850070832540"
+   ],
+   "items": [
+    "Skittles Tropical Drink",
+    "Skittles Original Drink",
+    "Skittles Orange Drink"
+   ],
+   "item_barcodes": [
+    "850057068023",
+    "850057068061",
+    "850070832540"
+   ],
+   "headline": "Skittles",
+   "promo_name": "Only \u00a32",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "2.99",
+   "save": "0.99",
+   "lines": [
+    {
+     "name": "Skittles Tropical Drink",
+     "barcode": "850057068023",
+     "price": "2.99",
+     "size": "",
+     "picture": "img/850057068023.jpg",
+     "photo": ""
+    },
+    {
+     "name": "Skittles Original Drink",
+     "barcode": "850057068061",
+     "price": "2.99",
+     "size": "",
+     "picture": "img/850057068061.jpg",
+     "photo": ""
+    },
+    {
+     "name": "Skittles Orange Drink",
+     "barcode": "850070832540",
+     "price": "2.99",
+     "size": "",
+     "picture": "",
+     "photo": ""
+    }
+   ],
+   "pictures": [],
+   "picture_ratios": [],
+   "photo_source": ""
   },
   {
    "id": "till-15164",
