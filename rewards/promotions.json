@@ -1,150 +1,8 @@
 {
- "updated": "6 December 2026, 1:29pm",
- "updated_iso": "2026-12-06T13:29:17+00:00",
+ "updated": "6 December 2026, 6:16pm",
+ "updated_iso": "2026-12-06T18:16:38+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-14490",
-   "source": "till",
-   "title": "1664 Biere 8 Pack Nrb and 8 more",
-   "deal": "2 for \u00a35.50",
-   "normal": "\u00a32.99 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/5010153872855.jpg",
-   "note": "Mix and match, 9 products",
-   "pack": "660ML",
-   "barcode": "5010153872855",
-   "barcodes": [
-    "5010153872855",
-    "5014379004533",
-    "5014379010954",
-    "5014379012958",
-    "5014379014457",
-    "5014379029833",
-    "5901359074481",
-    "8008440212481",
-    "8008440246066"
-   ],
-   "items": [
-    "1664 Biere 8 Pack Nrb",
-    "Budweiser 4.5% A",
-    "Becks 4% 660ML",
-    "Stella Artois Large",
-    "Corona Large Bot",
-    "San Miguel Large Bottle",
-    "Tyskie Gronie Nrb",
-    "Peroni Nastro Azzurro",
-    "Asahi Super Dry Large"
-   ],
-   "item_barcodes": [
-    "5010153872855",
-    "5014379004533",
-    "5014379010954",
-    "5014379012958",
-    "5014379014457",
-    "5014379029833",
-    "5901359074481",
-    "8008440212481",
-    "8008440246066"
-   ],
-   "headline": "1664, Budweiser And More",
-   "promo_name": "Any 2 For \u00a35.50",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "5.50",
-   "normal_price": "2.99",
-   "save": "0.48",
-   "lines": [
-    {
-     "name": "1664 Biere 8 Pack Nrb",
-     "barcode": "5010153872855",
-     "price": "2.99",
-     "size": "660ML",
-     "picture": "img/5010153872855.jpg",
-     "photo": "pimg/5010153872855.jpg"
-    },
-    {
-     "name": "Budweiser 4.5% A",
-     "barcode": "5014379004533",
-     "price": "3.69",
-     "size": "660ML",
-     "picture": "img/5014379004533.jpg",
-     "photo": "pimg/5014379004533.jpg"
-    },
-    {
-     "name": "Becks 4% 660ML",
-     "barcode": "5014379010954",
-     "price": "3.69",
-     "size": "660ML",
-     "picture": "img/5014379010954.jpg",
-     "photo": "pimg/5014379010954.jpg"
-    },
-    {
-     "name": "Stella Artois Large",
-     "barcode": "5014379012958",
-     "price": "3.79",
-     "size": "660ML",
-     "picture": "img/5014379012958.jpg",
-     "photo": "pimg/5014379012958.jpg"
-    },
-    {
-     "name": "Corona Large Bot",
-     "barcode": "5014379014457",
-     "price": "3.79",
-     "size": "620ML",
-     "picture": "img/5014379014457.jpg",
-     "photo": "pimg/5014379014457.jpg"
-    },
-    {
-     "name": "San Miguel Large Bottle",
-     "barcode": "5014379029833",
-     "price": "3.59",
-     "size": "620ML",
-     "picture": "img/5014379029833.jpg",
-     "photo": "pimg/5014379029833.jpg"
-    },
-    {
-     "name": "Tyskie Gronie Nrb",
-     "barcode": "5901359074481",
-     "price": "3.49",
-     "size": "650ml",
-     "picture": "img/5901359074481.jpg",
-     "photo": "pimg/5901359074481.jpg"
-    },
-    {
-     "name": "Peroni Nastro Azzurro",
-     "barcode": "8008440212481",
-     "price": "3.49",
-     "size": "620ML",
-     "picture": "img/8008440212481.jpg",
-     "photo": "pimg/8008440212481.jpg"
-    },
-    {
-     "name": "Asahi Super Dry Large",
-     "barcode": "8008440246066",
-     "price": "3.49",
-     "size": "620ML",
-     "picture": "img/8008440246066.jpg",
-     "photo": "pimg/8008440246066.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5010153872855.jpg",
-    "pimg/5014379004533.jpg",
-    "pimg/5014379010954.jpg"
-   ],
-   "picture_ratios": [
-    0.298,
-    1.369,
-    0.29
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-14954",
    "source": "till",
@@ -1498,148 +1356,6 @@
     0.322,
     0.322,
     0.313
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14423",
-   "source": "till",
-   "title": "Barratt Mini Flumps \u00a31.15 and 8 more",
-   "deal": "Now \u00a30.75",
-   "normal": "\u00a31.15 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-05T00:00:00+01:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/5010511481606.jpg",
-   "note": "Mix and match, 9 products",
-   "pack": "1",
-   "barcode": "5010511481606",
-   "barcodes": [
-    "5010511481606",
-    "5010511482290",
-    "5010511482306",
-    "5010511482313",
-    "5010511482603",
-    "8413178424974",
-    "8413178424981",
-    "8413178425094",
-    "8413178425100"
-   ],
-   "items": [
-    "Barratt Mini Flumps \u00a31.15",
-    "B Fruit Salad Sun 1.15",
-    "B Fruit Salad Mix 1.15",
-    "B Fruit Sld Duo Frt 1.15",
-    "B Mario Mini Rings 1.15",
-    "Vidal Teeth & Lips \u00a31.15",
-    "Vidal Turtles \u00a31.15",
-    "Vidal Jolly Slices \u00a31.15",
-    "Vidal Sour Medley \u00a31.15"
-   ],
-   "item_barcodes": [
-    "5010511481606",
-    "5010511482290",
-    "5010511482306",
-    "5010511482313",
-    "5010511482603",
-    "8413178424974",
-    "8413178424981",
-    "8413178425094",
-    "8413178425100"
-   ],
-   "headline": "Barratt, Vidal And More",
-   "promo_name": "Only \u00a30.75",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "0.75",
-   "normal_price": "1.15",
-   "save": "0.40",
-   "lines": [
-    {
-     "name": "Barratt Mini Flumps \u00a31.15",
-     "barcode": "5010511481606",
-     "price": "1.15",
-     "size": "1",
-     "picture": "",
-     "photo": "pimg/5010511481606.jpg"
-    },
-    {
-     "name": "B Fruit Salad Sun 1.15",
-     "barcode": "5010511482290",
-     "price": "1.15",
-     "size": "120G",
-     "picture": "img/5010511482290.jpg",
-     "photo": "pimg/5010511482290.jpg"
-    },
-    {
-     "name": "B Fruit Salad Mix 1.15",
-     "barcode": "5010511482306",
-     "price": "1.15",
-     "size": "1",
-     "picture": "img/5010511482306.jpg",
-     "photo": "pimg/5010511482306.jpg"
-    },
-    {
-     "name": "B Fruit Sld Duo Frt 1.15",
-     "barcode": "5010511482313",
-     "price": "1.15",
-     "size": "120G",
-     "picture": "img/5010511482313.jpg",
-     "photo": "pimg/5010511482313.jpg"
-    },
-    {
-     "name": "B Mario Mini Rings 1.15",
-     "barcode": "5010511482603",
-     "price": "1.15",
-     "size": "120G",
-     "picture": "img/5010511482603.jpg",
-     "photo": "pimg/5010511482603.jpg"
-    },
-    {
-     "name": "Vidal Teeth & Lips \u00a31.15",
-     "barcode": "8413178424974",
-     "price": "1.15",
-     "size": "140G",
-     "picture": "img/8413178424974.jpg",
-     "photo": "pimg/8413178424974.jpg"
-    },
-    {
-     "name": "Vidal Turtles \u00a31.15",
-     "barcode": "8413178424981",
-     "price": "1.15",
-     "size": "140G",
-     "picture": "img/8413178424981.jpg",
-     "photo": "pimg/8413178424981.jpg"
-    },
-    {
-     "name": "Vidal Jolly Slices \u00a31.15",
-     "barcode": "8413178425094",
-     "price": "1.15",
-     "size": "140G",
-     "picture": "img/8413178425094.jpg",
-     "photo": "pimg/8413178425094.jpg"
-    },
-    {
-     "name": "Vidal Sour Medley \u00a31.15",
-     "barcode": "8413178425100",
-     "price": "1.15",
-     "size": "140G",
-     "picture": "img/8413178425100.jpg",
-     "photo": "pimg/8413178425100.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5010511481606.jpg",
-    "pimg/5010511482290.jpg",
-    "pimg/5010511482306.jpg"
-   ],
-   "picture_ratios": [
-    0.576,
-    0.778,
-    0.778
    ],
    "photo_source": "Parfetts"
   },
@@ -8162,69 +7878,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-14500",
-   "source": "till",
-   "title": "Kopparberg 0% Mixed Fruit and 1 more",
-   "deal": "2 for \u00a33.50",
-   "normal": "\u00a32.25 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/7393714517906.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "500ML",
-   "barcode": "7393714517906",
-   "barcodes": [
-    "7393714517906",
-    "7393714518903"
-   ],
-   "items": [
-    "Kopparberg 0% Mixed Fruit",
-    "Kopparberg 0% Alcohol Straberry Lime"
-   ],
-   "item_barcodes": [
-    "7393714517906",
-    "7393714518903"
-   ],
-   "headline": "Kopparberg 0% 500ML",
-   "promo_name": "Any 2 For \u00a33.50",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "3.50",
-   "normal_price": "2.25",
-   "save": "1.00",
-   "lines": [
-    {
-     "name": "Kopparberg 0% Mixed Fruit",
-     "barcode": "7393714517906",
-     "price": "2.25",
-     "size": "500ML",
-     "picture": "img/7393714517906.jpg",
-     "photo": "pimg/7393714517906.jpg"
-    },
-    {
-     "name": "Kopparberg 0% Alcohol Straberry Lime",
-     "barcode": "7393714518903",
-     "price": "2.25",
-     "size": "500ML",
-     "picture": "img/7393714518903.jpg",
-     "photo": "pimg/7393714518903.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/7393714517906.jpg",
-    "pimg/7393714518903.jpg"
-   ],
-   "picture_ratios": [
-    0.345,
-    0.348
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-14974",
    "source": "till",
    "title": "Kopparberg Mixed Fruit and 1 more",
@@ -8923,69 +8576,6 @@
    "picture_ratios": [
     1.838,
     4.471
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14397",
-   "source": "till",
-   "title": "Luc Sp Orange \u00a34.50 4PK and 1 more",
-   "deal": "Now \u00a33.00",
-   "normal": "\u00a34.50 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-05T00:00:00+01:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/5054267016477.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "500ML",
-   "barcode": "5054267016477",
-   "barcodes": [
-    "5054267016477",
-    "5054267016484"
-   ],
-   "items": [
-    "Luc Sp Orange \u00a34.50 4PK",
-    "Lucozade Sprt Raspbry PM450"
-   ],
-   "item_barcodes": [
-    "5054267016477",
-    "5054267016484"
-   ],
-   "headline": "Luc And Lucozade 500ML",
-   "promo_name": "Now \u00a33.00 Only",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "3.00",
-   "normal_price": "4.50",
-   "save": "1.50",
-   "lines": [
-    {
-     "name": "Luc Sp Orange \u00a34.50 4PK",
-     "barcode": "5054267016477",
-     "price": "4.50",
-     "size": "500ML",
-     "picture": "img/5054267016477.jpg",
-     "photo": "pimg/5054267016477.jpg"
-    },
-    {
-     "name": "Lucozade Sprt Raspbry PM450",
-     "barcode": "5054267016484",
-     "price": "4.50",
-     "size": "1",
-     "picture": "img/5054267016484.jpg",
-     "photo": "pimg/5054267016484.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5054267016477.jpg",
-    "pimg/5054267016484.jpg"
-   ],
-   "picture_ratios": [
-    0.665,
-    0.665
    ],
    "photo_source": "Parfetts"
   },
@@ -10223,82 +9813,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-14403",
-   "source": "till",
-   "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
-   "deal": "Now \u00a32.50",
-   "normal": "\u00a33.29 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-05T00:00:00+01:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/4062139024902.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "330ML",
-   "barcode": "4062139024902",
-   "barcodes": [
-    "4062139024902",
-    "4062139024933",
-    "4062139024988"
-   ],
-   "items": [
-    "Pepsi Cola Max 6PK \u00a33.29",
-    "Pepsi Cherr Max 6PK 3.29",
-    "Pepsi Regular 6PK 3.49"
-   ],
-   "item_barcodes": [
-    "4062139024902",
-    "4062139024933",
-    "4062139024988"
-   ],
-   "headline": "Pepsi 330ML",
-   "promo_name": "Only \u00a32.50",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "2.50",
-   "normal_price": "3.29",
-   "save": "0.79",
-   "lines": [
-    {
-     "name": "Pepsi Cola Max 6PK \u00a33.29",
-     "barcode": "4062139024902",
-     "price": "3.29",
-     "size": "330ML",
-     "picture": "img/4062139024902.jpg",
-     "photo": "pimg/4062139024902.jpg"
-    },
-    {
-     "name": "Pepsi Cherr Max 6PK 3.29",
-     "barcode": "4062139024933",
-     "price": "3.29",
-     "size": "330ML",
-     "picture": "img/4062139024933.jpg",
-     "photo": "pimg/4062139024933.jpg"
-    },
-    {
-     "name": "Pepsi Regular 6PK 3.49",
-     "barcode": "4062139024988",
-     "price": "3.49",
-     "size": "330ML",
-     "picture": "img/4062139024988.jpg",
-     "photo": "pimg/4062139024988.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4062139024902.jpg",
-    "pimg/4062139024933.jpg",
-    "pimg/4062139024988.jpg"
-   ],
-   "picture_ratios": [
-    1.734,
-    1.739,
-    1.58
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-15041",
    "source": "till",
    "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
@@ -10866,7 +10380,7 @@
    "items": [],
    "item_barcodes": [],
    "headline": "Red Bull M/pack S/free",
-   "promo_name": "Only \u00a3500",
+   "promo_name": "Only \u00a34.75",
    "kind": "price",
    "qty": 1,
    "free_qty": 0,
@@ -14530,6 +14044,614 @@
    "photo_source": "Parfetts"
   },
   {
+   "id": "till-14490",
+   "source": "till",
+   "title": "1664 Biere 8 Pack Nrb and 8 more",
+   "deal": "2 for \u00a35.50",
+   "normal": "\u00a32.99 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/5010153872855.jpg",
+   "note": "Mix and match, 9 products",
+   "pack": "660ML",
+   "barcode": "5010153872855",
+   "barcodes": [
+    "5010153872855",
+    "5014379004533",
+    "5014379010954",
+    "5014379012958",
+    "5014379014457",
+    "5014379029833",
+    "5901359074481",
+    "8008440212481",
+    "8008440246066"
+   ],
+   "items": [
+    "1664 Biere 8 Pack Nrb",
+    "Budweiser 4.5% A",
+    "Becks 4% 660ML",
+    "Stella Artois Large",
+    "Corona Large Bot",
+    "San Miguel Large Bottle",
+    "Tyskie Gronie Nrb",
+    "Peroni Nastro Azzurro",
+    "Asahi Super Dry Large"
+   ],
+   "item_barcodes": [
+    "5010153872855",
+    "5014379004533",
+    "5014379010954",
+    "5014379012958",
+    "5014379014457",
+    "5014379029833",
+    "5901359074481",
+    "8008440212481",
+    "8008440246066"
+   ],
+   "headline": "1664, Budweiser And More",
+   "promo_name": "Any 2 For \u00a35.50",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "5.50",
+   "normal_price": "2.99",
+   "save": "0.48",
+   "lines": [
+    {
+     "name": "1664 Biere 8 Pack Nrb",
+     "barcode": "5010153872855",
+     "price": "2.99",
+     "size": "660ML",
+     "picture": "img/5010153872855.jpg",
+     "photo": "pimg/5010153872855.jpg"
+    },
+    {
+     "name": "Budweiser 4.5% A",
+     "barcode": "5014379004533",
+     "price": "3.69",
+     "size": "660ML",
+     "picture": "img/5014379004533.jpg",
+     "photo": "pimg/5014379004533.jpg"
+    },
+    {
+     "name": "Becks 4% 660ML",
+     "barcode": "5014379010954",
+     "price": "3.69",
+     "size": "660ML",
+     "picture": "img/5014379010954.jpg",
+     "photo": "pimg/5014379010954.jpg"
+    },
+    {
+     "name": "Stella Artois Large",
+     "barcode": "5014379012958",
+     "price": "3.79",
+     "size": "660ML",
+     "picture": "img/5014379012958.jpg",
+     "photo": "pimg/5014379012958.jpg"
+    },
+    {
+     "name": "Corona Large Bot",
+     "barcode": "5014379014457",
+     "price": "3.79",
+     "size": "620ML",
+     "picture": "img/5014379014457.jpg",
+     "photo": "pimg/5014379014457.jpg"
+    },
+    {
+     "name": "San Miguel Large Bottle",
+     "barcode": "5014379029833",
+     "price": "3.59",
+     "size": "620ML",
+     "picture": "img/5014379029833.jpg",
+     "photo": "pimg/5014379029833.jpg"
+    },
+    {
+     "name": "Tyskie Gronie Nrb",
+     "barcode": "5901359074481",
+     "price": "3.49",
+     "size": "650ml",
+     "picture": "img/5901359074481.jpg",
+     "photo": "pimg/5901359074481.jpg"
+    },
+    {
+     "name": "Peroni Nastro Azzurro",
+     "barcode": "8008440212481",
+     "price": "3.49",
+     "size": "620ML",
+     "picture": "img/8008440212481.jpg",
+     "photo": "pimg/8008440212481.jpg"
+    },
+    {
+     "name": "Asahi Super Dry Large",
+     "barcode": "8008440246066",
+     "price": "3.49",
+     "size": "620ML",
+     "picture": "img/8008440246066.jpg",
+     "photo": "pimg/8008440246066.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010153872855.jpg",
+    "pimg/5014379004533.jpg",
+    "pimg/5014379010954.jpg"
+   ],
+   "picture_ratios": [
+    0.298,
+    1.369,
+    0.29
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14423",
+   "source": "till",
+   "title": "Barratt Mini Flumps \u00a31.15 and 8 more",
+   "deal": "Now \u00a30.75",
+   "normal": "\u00a31.15 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-05T00:00:00+01:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5010511481606.jpg",
+   "note": "Mix and match, 9 products",
+   "pack": "1",
+   "barcode": "5010511481606",
+   "barcodes": [
+    "5010511481606",
+    "5010511482290",
+    "5010511482306",
+    "5010511482313",
+    "5010511482603",
+    "8413178424974",
+    "8413178424981",
+    "8413178425094",
+    "8413178425100"
+   ],
+   "items": [
+    "Barratt Mini Flumps \u00a31.15",
+    "B Fruit Salad Sun 1.15",
+    "B Fruit Salad Mix 1.15",
+    "B Fruit Sld Duo Frt 1.15",
+    "B Mario Mini Rings 1.15",
+    "Vidal Teeth & Lips \u00a31.15",
+    "Vidal Turtles \u00a31.15",
+    "Vidal Jolly Slices \u00a31.15",
+    "Vidal Sour Medley \u00a31.15"
+   ],
+   "item_barcodes": [
+    "5010511481606",
+    "5010511482290",
+    "5010511482306",
+    "5010511482313",
+    "5010511482603",
+    "8413178424974",
+    "8413178424981",
+    "8413178425094",
+    "8413178425100"
+   ],
+   "headline": "Barratt, Vidal And More",
+   "promo_name": "Only \u00a30.75",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.75",
+   "normal_price": "1.15",
+   "save": "0.40",
+   "lines": [
+    {
+     "name": "Barratt Mini Flumps \u00a31.15",
+     "barcode": "5010511481606",
+     "price": "1.15",
+     "size": "1",
+     "picture": "",
+     "photo": "pimg/5010511481606.jpg"
+    },
+    {
+     "name": "B Fruit Salad Sun 1.15",
+     "barcode": "5010511482290",
+     "price": "1.15",
+     "size": "120G",
+     "picture": "img/5010511482290.jpg",
+     "photo": "pimg/5010511482290.jpg"
+    },
+    {
+     "name": "B Fruit Salad Mix 1.15",
+     "barcode": "5010511482306",
+     "price": "1.15",
+     "size": "1",
+     "picture": "img/5010511482306.jpg",
+     "photo": "pimg/5010511482306.jpg"
+    },
+    {
+     "name": "B Fruit Sld Duo Frt 1.15",
+     "barcode": "5010511482313",
+     "price": "1.15",
+     "size": "120G",
+     "picture": "img/5010511482313.jpg",
+     "photo": "pimg/5010511482313.jpg"
+    },
+    {
+     "name": "B Mario Mini Rings 1.15",
+     "barcode": "5010511482603",
+     "price": "1.15",
+     "size": "120G",
+     "picture": "img/5010511482603.jpg",
+     "photo": "pimg/5010511482603.jpg"
+    },
+    {
+     "name": "Vidal Teeth & Lips \u00a31.15",
+     "barcode": "8413178424974",
+     "price": "1.15",
+     "size": "140G",
+     "picture": "img/8413178424974.jpg",
+     "photo": "pimg/8413178424974.jpg"
+    },
+    {
+     "name": "Vidal Turtles \u00a31.15",
+     "barcode": "8413178424981",
+     "price": "1.15",
+     "size": "140G",
+     "picture": "img/8413178424981.jpg",
+     "photo": "pimg/8413178424981.jpg"
+    },
+    {
+     "name": "Vidal Jolly Slices \u00a31.15",
+     "barcode": "8413178425094",
+     "price": "1.15",
+     "size": "140G",
+     "picture": "img/8413178425094.jpg",
+     "photo": "pimg/8413178425094.jpg"
+    },
+    {
+     "name": "Vidal Sour Medley \u00a31.15",
+     "barcode": "8413178425100",
+     "price": "1.15",
+     "size": "140G",
+     "picture": "img/8413178425100.jpg",
+     "photo": "pimg/8413178425100.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010511481606.jpg",
+    "pimg/5010511482290.jpg",
+    "pimg/5010511482306.jpg"
+   ],
+   "picture_ratios": [
+    0.576,
+    0.778,
+    0.778
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14500",
+   "source": "till",
+   "title": "Kopparberg 0% Mixed Fruit and 1 more",
+   "deal": "2 for \u00a33.50",
+   "normal": "\u00a32.25 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/7393714517906.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "500ML",
+   "barcode": "7393714517906",
+   "barcodes": [
+    "7393714517906",
+    "7393714518903"
+   ],
+   "items": [
+    "Kopparberg 0% Mixed Fruit",
+    "Kopparberg 0% Alcohol Straberry Lime"
+   ],
+   "item_barcodes": [
+    "7393714517906",
+    "7393714518903"
+   ],
+   "headline": "Kopparberg 0% 500ML",
+   "promo_name": "Any 2 For \u00a33.50",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "3.50",
+   "normal_price": "2.25",
+   "save": "1.00",
+   "lines": [
+    {
+     "name": "Kopparberg 0% Mixed Fruit",
+     "barcode": "7393714517906",
+     "price": "2.25",
+     "size": "500ML",
+     "picture": "img/7393714517906.jpg",
+     "photo": "pimg/7393714517906.jpg"
+    },
+    {
+     "name": "Kopparberg 0% Alcohol Straberry Lime",
+     "barcode": "7393714518903",
+     "price": "2.25",
+     "size": "500ML",
+     "picture": "img/7393714518903.jpg",
+     "photo": "pimg/7393714518903.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/7393714517906.jpg",
+    "pimg/7393714518903.jpg"
+   ],
+   "picture_ratios": [
+    0.345,
+    0.348
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14397",
+   "source": "till",
+   "title": "Luc Sp Orange \u00a34.50 4PK and 1 more",
+   "deal": "Now \u00a33.00",
+   "normal": "\u00a34.50 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-05T00:00:00+01:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5054267016477.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "500ML",
+   "barcode": "5054267016477",
+   "barcodes": [
+    "5054267016477",
+    "5054267016484"
+   ],
+   "items": [
+    "Luc Sp Orange \u00a34.50 4PK",
+    "Lucozade Sprt Raspbry PM450"
+   ],
+   "item_barcodes": [
+    "5054267016477",
+    "5054267016484"
+   ],
+   "headline": "Luc And Lucozade 500ML",
+   "promo_name": "Now \u00a33.00 Only",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "3.00",
+   "normal_price": "4.50",
+   "save": "1.50",
+   "lines": [
+    {
+     "name": "Luc Sp Orange \u00a34.50 4PK",
+     "barcode": "5054267016477",
+     "price": "4.50",
+     "size": "500ML",
+     "picture": "img/5054267016477.jpg",
+     "photo": "pimg/5054267016477.jpg"
+    },
+    {
+     "name": "Lucozade Sprt Raspbry PM450",
+     "barcode": "5054267016484",
+     "price": "4.50",
+     "size": "1",
+     "picture": "img/5054267016484.jpg",
+     "photo": "pimg/5054267016484.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5054267016477.jpg",
+    "pimg/5054267016484.jpg"
+   ],
+   "picture_ratios": [
+    0.665,
+    0.665
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14403",
+   "source": "till",
+   "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
+   "deal": "Now \u00a32.50",
+   "normal": "\u00a33.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-05T00:00:00+01:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/4062139024902.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "330ML",
+   "barcode": "4062139024902",
+   "barcodes": [
+    "4062139024902",
+    "4062139024933",
+    "4062139024988"
+   ],
+   "items": [
+    "Pepsi Cola Max 6PK \u00a33.29",
+    "Pepsi Cherr Max 6PK 3.29",
+    "Pepsi Regular 6PK 3.49"
+   ],
+   "item_barcodes": [
+    "4062139024902",
+    "4062139024933",
+    "4062139024988"
+   ],
+   "headline": "Pepsi 330ML",
+   "promo_name": "Only \u00a32.50",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.50",
+   "normal_price": "3.29",
+   "save": "0.79",
+   "lines": [
+    {
+     "name": "Pepsi Cola Max 6PK \u00a33.29",
+     "barcode": "4062139024902",
+     "price": "3.29",
+     "size": "330ML",
+     "picture": "img/4062139024902.jpg",
+     "photo": "pimg/4062139024902.jpg"
+    },
+    {
+     "name": "Pepsi Cherr Max 6PK 3.29",
+     "barcode": "4062139024933",
+     "price": "3.29",
+     "size": "330ML",
+     "picture": "img/4062139024933.jpg",
+     "photo": "pimg/4062139024933.jpg"
+    },
+    {
+     "name": "Pepsi Regular 6PK 3.49",
+     "barcode": "4062139024988",
+     "price": "3.49",
+     "size": "330ML",
+     "picture": "img/4062139024988.jpg",
+     "photo": "pimg/4062139024988.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4062139024902.jpg",
+    "pimg/4062139024933.jpg",
+    "pimg/4062139024988.jpg"
+   ],
+   "picture_ratios": [
+    1.734,
+    1.739,
+    1.58
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14461",
+   "source": "till",
+   "title": "Twiglets Original PM1.25",
+   "deal": "2 for \u00a32.00",
+   "normal": "\u00a31.25 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-16T00:00:00+01:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000168039794.jpg",
+   "note": "",
+   "pack": "105G",
+   "barcode": "5000168039794",
+   "barcodes": [
+    "5000168039794"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Twiglets Original 105G",
+   "promo_name": "2 For \u00a32",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "1.25",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Twiglets Original PM1.25",
+     "barcode": "5000168039794",
+     "price": "1.25",
+     "size": "105G",
+     "picture": "img/5000168039794.jpg",
+     "photo": "pimg/5000168039794.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000168039794.jpg"
+   ],
+   "picture_ratios": [
+    0.791
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14463",
+   "source": "till",
+   "title": "Yazoo Strawberry PM139 and 2 more",
+   "deal": "2 for \u00a32.00",
+   "normal": "\u00a31.39 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-17T00:00:00+01:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5410438047914.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "",
+   "barcode": "5410438047914",
+   "barcodes": [
+    "5410438047914",
+    "5410438047938",
+    "5410438047952"
+   ],
+   "items": [
+    "Yazoo Strawberry PM139",
+    "Yazoo Chocolate PM139",
+    "Yazoo Banana \u00a31.39"
+   ],
+   "item_barcodes": [
+    "5410438047914",
+    "5410438047938",
+    "5410438047952"
+   ],
+   "headline": "Yazoo 400ML",
+   "promo_name": "Now 2 For \u00a32.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "1.39",
+   "save": "0.78",
+   "lines": [
+    {
+     "name": "Yazoo Strawberry PM139",
+     "barcode": "5410438047914",
+     "price": "1.39",
+     "size": "",
+     "picture": "img/5410438047914.jpg",
+     "photo": "pimg/5410438047914.jpg"
+    },
+    {
+     "name": "Yazoo Chocolate PM139",
+     "barcode": "5410438047938",
+     "price": "1.39",
+     "size": "",
+     "picture": "img/5410438047938.jpg",
+     "photo": "pimg/5410438047938.jpg"
+    },
+    {
+     "name": "Yazoo Banana \u00a31.39",
+     "barcode": "5410438047952",
+     "price": "1.39",
+     "size": "400ML",
+     "picture": "img/5410438047952.jpg",
+     "photo": "pimg/5410438047952.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5410438047914.jpg",
+    "pimg/5410438047938.jpg",
+    "pimg/5410438047952.jpg"
+   ],
+   "picture_ratios": [
+    0.364,
+    0.364,
+    0.367
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-15173",
    "source": "till",
    "title": "King Pot Noodle Bombay Badbo",
@@ -15158,82 +15280,6 @@
     0.323,
     0.323,
     0.323
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14462",
-   "source": "till",
-   "title": "Buy 2 Get 1 Off",
-   "deal": "Buy 2 Get 1 Off, \u00a34.75",
-   "normal": "\u00a36.24 if bought separately",
-   "end": null,
-   "end_iso": null,
-   "start_iso": "2026-10-16T00:00:00+01:00",
-   "department": "Chilled and frozen",
-   "dept_key": "chilled",
-   "picture": "pimg/5000116129706.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "5000116129706",
-   "barcodes": [
-    "5000116129706",
-    "5000227510844",
-    "5023472024027"
-   ],
-   "items": [
-    "Chicken Pie",
-    "Aunt Bessies Mash Potato",
-    "Farmer Jack& Garden Peas 500G"
-   ],
-   "item_barcodes": [
-    "5000116129706",
-    "5000227510844",
-    "5023472024027"
-   ],
-   "headline": "Buy 2 Get 1 Off",
-   "promo_name": "Buy 2 Get 1 Off",
-   "kind": "meal",
-   "qty": 3,
-   "free_qty": 0,
-   "price": "4.75",
-   "normal_price": "6.24",
-   "save": "1.49",
-   "lines": [
-    {
-     "name": "Chicken Pie",
-     "barcode": "5000116129706",
-     "price": "1.50",
-     "size": "",
-     "picture": "img/5000116129706.jpg",
-     "photo": "pimg/5000116129706.jpg"
-    },
-    {
-     "name": "Aunt Bessies Mash Potato",
-     "barcode": "5000227510844",
-     "price": "3.25",
-     "size": "700G",
-     "picture": "img/5000227510844.jpg",
-     "photo": "pimg/5000227510844.jpg"
-    },
-    {
-     "name": "Farmer Jack& Garden Peas 500G",
-     "barcode": "5023472024027",
-     "price": "1.49",
-     "size": "",
-     "picture": "img/5023472024027.jpg",
-     "photo": "pimg/5023472024027.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000116129706.jpg",
-    "pimg/5000227510844.jpg",
-    "pimg/5023472024027.jpg"
-   ],
-   "picture_ratios": [
-    1.0,
-    0.993,
-    1.042
    ],
    "photo_source": "Parfetts"
   },
