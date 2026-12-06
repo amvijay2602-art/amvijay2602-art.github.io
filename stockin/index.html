@@ -366,7 +366,7 @@
       done();
       if (!SI) throw e;                       // first load: the start-up code shows the message and keeps retrying
       _offline = true;                        // later loads: keep the last good data, nothing is lost
-      try { applyStockinSync(); } catch (e2) {}   // shows "Till offline" with the time of the last stock
+      try { applyStockinSync(); } catch (e2) {}   // shows "No signal" with the time of the last data
       var note = $("dataNote"); if (note) note.textContent = (e.locked ? "Data key missing on this phone." : "No signal or the update is not ready. Showing the last data (" + SI.generated_display + "). Trying again soon.");
       return false;
     });
@@ -1092,7 +1092,10 @@
     var genAt = SI && SI.generated_at ? Date.parse(SI.generated_at) : 0;
     var stale = genAt && (Date.now() - genAt) > 3 * 3600 * 1000;
     if (info && info.status === "running") return { text: "Checking the till and supplier invoices...", cls: "is-wait" };
-    if (_offline || stale || (info && info.status === "error")) return { text: "Till offline. Last stock from the till: " + gen + ".", cls: "is-error" };
+    // 6 Dec 2026: say what is actually wrong. "Till offline" only when the box reported a till error.
+    if (info && info.status === "error") return { text: "Till offline. Last stock from the till: " + gen + ".", cls: "is-error" };
+    if (_offline) return { text: "No signal or the server is not answering. Showing the last data (" + gen + "). Trying again soon.", cls: "is-error" };
+    if (stale) return { text: "Old data: last till read " + gen + ". The box has not refreshed it yet.", cls: "is-wait" };
     return { text: (info ? syncLabel(info) : "Last synced: not yet") + ". Till stock read " + gen + ".", cls: info && info.ok ? "is-ok" : "is-wait" };
   }
   function syncBarHtml() { return ""; }   // the Synchronize bar at the top of the page is used (it stays in view on these screens)

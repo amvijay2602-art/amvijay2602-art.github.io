@@ -1732,7 +1732,20 @@
       if (typeof dcManualZero === "function") dcManualZero();
     }
 
+    /* 6 Dec 2026: every Chiller save goes through the shared offline-safe outbox (job-sync.js).
+       Online it sends at once, exactly as before. With no signal the row is kept on this phone
+       (unique id per row) and sent by itself when the signal is back. */
     function postPayload(payload) {
+      if (window.BirkhillOutbox && typeof BirkhillOutbox.send === "function") {
+        return BirkhillOutbox.send(ENDPOINT, payload).then(function (r) {
+          if (r && r.queued) {
+            setTimeout(function () {
+              setStatus("Saved on this phone. It will send by itself when there is signal (" + BirkhillOutbox.count() + " waiting to send).", "ok");
+            }, 0);
+          }
+          return r;
+        });
+      }
       return fetch(ENDPOINT, {
         method: "POST",
         mode: "no-cors",
@@ -1996,7 +2009,13 @@
     const shelfInput = document.getElementById("dcShelfQty");
     let dcStockMap = null;
     let dcStockTaken = "";
-    let dcTillOffline = false;
+    let dcTillOffline = false;   // true ONLY when the till snapshot itself says the till is offline
+    let dcStockOld = false;      // stock came from an older fallback (last stock count), not the till snapshot
+    function dcLineCls(t) {
+      if (/Till offline/.test(t || "")) return " is-offline";
+      if (/^Old stock/.test(t || "")) return " is-stale";
+      return "";
+    }
     const dcTillStockEl = document.getElementById("dcTillStock");
     const dcTillWhenEl = document.getElementById("dcTillWhen");
 
@@ -2053,10 +2072,11 @@
         var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
           ? BirkhillJobSync.lineWhen()
           : (dcTillOffline && dcStockTaken ? ("Till offline, stock from " + dcStockTaken)
+            : (dcStockOld && dcStockTaken ? ("Old stock: as at " + dcStockTaken + " (last stock count)")
             : (dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)")
-              : (dcStockMap === null ? "Till stock snapshot could not be loaded." : "")));
+              : (dcStockMap === null ? "Till stock snapshot could not be loaded." : ""))));
         dcTillWhenEl.textContent = whenTxt;
-        dcTillWhenEl.className = "till-when" + (/Till offline/.test(whenTxt) ? " is-offline" : "");
+        dcTillWhenEl.className = "till-when" + dcLineCls(whenTxt);
       }
       const expEl = document.getElementById("dcExpected");
       if (expEl) {
@@ -2078,8 +2098,9 @@
       var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
         ? BirkhillJobSync.lineWhen()
         : (dcTillOffline && dcStockTaken ? ("Till offline, stock from " + dcStockTaken)
-          : (dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)") : ""));
-      const when = whenTxt ? ('<div class="till-when' + (/Till offline/.test(whenTxt) ? " is-offline" : "") + '">' + String(whenTxt).replace(/[&<>]/g, function (ch) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch]; }) + "</div>") : "";
+          : (dcStockOld && dcStockTaken ? ("Old stock: as at " + dcStockTaken + " (last stock count)")
+          : (dcStockTaken ? ("As at " + dcStockTaken + " (Europe/London)") : "")));
+      const when = whenTxt ? ('<div class="till-when' + dcLineCls(whenTxt) + '">' + String(whenTxt).replace(/[&<>]/g, function (ch) { return ({"&":"&amp;","<":"&lt;",">":"&gt;"})[ch]; }) + "</div>") : "";
       return '<div class="till-box"><div class="' + cls + '">Till stock: ' + (q === null ? "-" : String(q)) + "</div>" + when + "</div>";
     }
 
@@ -2119,6 +2140,7 @@
       if (stock) dcStockMap = stock;
       if (taken) dcStockTaken = taken;
       dcTillOffline = !!offline;
+      if (stock) dcStockOld = false;
       if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
       if (typeof p20Render === "function") p20Render();
     }
@@ -2144,7 +2166,8 @@
         }).then(function (data) {
           dcStockMap = indexStockcount(data);
           dcStockTaken = (data && (data.taken_display || data.taken_at)) ? (data.taken_display || data.taken_at) : "";
-          dcTillOffline = true;
+          dcTillOffline = false;   // a failed download is not a till fault: show it as old stock instead
+          dcStockOld = true;
           if (typeof checkBarcode !== "undefined" && checkBarcode) showDcTillStock(checkBarcode);
           if (typeof p20Render === "function") p20Render();
         });

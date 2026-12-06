@@ -465,7 +465,13 @@
     let currentBarcode = "";
     let stockMap = null;
     let stockTaken = "";
-    let tillOffline = false;
+    let tillOffline = false;   // true ONLY when the till snapshot itself says the till is offline
+    let stockOld = false;      // stock came from an older fallback (last stock count), not the till snapshot
+    function lineCls(t) {
+      if (/Till offline/.test(t || "")) return " is-offline";
+      if (/^Old stock/.test(t || "")) return " is-stale";
+      return "";
+    }
     const tillStockEl = document.getElementById("tillStock");
     const tillWhenEl = document.getElementById("tillWhen");
 
@@ -521,10 +527,11 @@
         var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
           ? BirkhillJobSync.lineWhen()
           : (tillOffline && stockTaken ? ("Till offline, stock from " + stockTaken)
+            : (stockOld && stockTaken ? ("Old stock: as at " + stockTaken + " (last stock count)")
             : (stockTaken ? ("As at " + stockTaken + " (Europe/London)")
-              : (stockMap === null ? "Till stock snapshot could not be loaded." : "")));
+              : (stockMap === null ? "Till stock snapshot could not be loaded." : ""))));
         tillWhenEl.textContent = whenTxt;
-        tillWhenEl.className = "till-when" + (/Till offline/.test(whenTxt) ? " is-offline" : "");
+        tillWhenEl.className = "till-when" + lineCls(whenTxt);
       }
     }
     let scanSession = null;
@@ -702,6 +709,7 @@
       if (stock) stockMap = stock;
       if (taken) stockTaken = taken;
       tillOffline = !!offline;
+      if (stock) stockOld = false;
       if (typeof currentBarcode !== "undefined" && currentBarcode) showTillStock(currentBarcode);
     }
     function preloadTillStock() {
@@ -719,7 +727,8 @@
         }).then(function (data) {
           stockMap = indexStockcount(data);
           stockTaken = (data && (data.taken_display || data.taken_at)) ? (data.taken_display || data.taken_at) : "";
-          tillOffline = true;
+          tillOffline = false;   // a failed download is not a till fault: show it as old stock instead
+          stockOld = true;
           if (currentBarcode) showTillStock(currentBarcode);
         });
       }).catch(function () {

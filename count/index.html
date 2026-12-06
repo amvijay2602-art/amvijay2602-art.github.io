@@ -281,10 +281,12 @@ nav.bn .ic { font-size:1.3rem; } nav.bn .on { color:var(--g); }
     }
     if (detail.takenDisplay) DATA.taken_display = detail.takenDisplay;
     if (detail.takenAt) DATA.taken_at_iso = detail.takenAt;
-    DATA.till_offline = !!detail.offline;
+    DATA.till_offline = !!detail.offline;   // job-sync: true only when the till snapshot says the till is offline
+    DATA.stock_old = !!(detail.stale || detail.cached);
     var snap = document.getElementById("snapInfo");
     if (snap && DATA.taken_display) {
-      snap.textContent = (DATA.till_offline ? ("Till offline, stock from " + DATA.taken_display + ".") : ("Till stock as of " + DATA.taken_display + "."))
+      snap.textContent = (DATA.till_offline ? ("Till offline, stock from " + DATA.taken_display + ".")
+          : (DATA.stock_old ? ("Old stock: till stock as of " + DATA.taken_display + (detail.ageText ? " (" + detail.ageText + ")" : "") + ".") : ("Till stock as of " + DATA.taken_display + ".")))
         + " " + DATA.departments.filter(function (d) { return activeItems(d).length; }).length + " departments.";
     }
   }
