@@ -159,11 +159,26 @@
     location.reload();
   }
   function signIn(name, token, expiresAt) {
+    try { sessionStorage.removeItem("birkhill-view"); } catch (e) {}
+    try { document.documentElement.classList.remove("bk-customer"); } catch (e2) {}
     applyName(name);
     var exp = expiresAt ? Date.parse(expiresAt) : (Date.now() + TTL);
     if (!exp || isNaN(exp)) exp = Date.now() + TTL;
     set(SESSION_KEY, JSON.stringify({ name: name, token: token || "", at: Date.now(), exp: exp }));
     send({ t: "signin", staff: name, at: londonISO() });
+  }
+  function customerViewOn() {
+    if (!window.BIRKHILL_ALLOW_CUSTOMER) return false;
+    try { return sessionStorage.getItem("birkhill-view") === "customer"; } catch (e) { return false; }
+  }
+  function enterCustomer() {
+    try { sessionStorage.setItem("birkhill-view", "customer"); } catch (e) {}
+    try { document.documentElement.classList.add("bk-customer"); } catch (e2) {}
+    var box = document.getElementById("bk-login"); if (box) box.remove();
+    var h = document.getElementById("bk-hide"); if (h) h.remove();
+    window.__bkKey = null;
+    var go = function () { window.dispatchEvent(new CustomEvent("birkhill-customer")); };
+    if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   }
 
   // ---------- fill every "staff name" box with the signed-in name (and lock it, so logs always carry the real name) ----------
@@ -226,13 +241,23 @@
       var p = document.createElement("p"); p.textContent = sub; inner.appendChild(p);
     }
     function tries() { var t = jget(TRIES_KEY, { n: 0, until: 0 }); return t; }
+    function customerEntry() {
+      if (!window.BIRKHILL_ALLOW_CUSTOMER || inner.querySelector("#bkCustomerOrder")) return;
+      var cust = document.createElement("button");
+      cust.id = "bkCustomerOrder";
+      cust.type = "button";
+      cust.className = "lnk";
+      cust.textContent = "Place a customer order";
+      cust.onclick = function () { enterCustomer(); };
+      inner.appendChild(cust);
+    }
     function pickScreen(note) {
       who = ""; pin = "";
       head("Tap your name");
-      if (!list) { var m = document.createElement("div"); m.className = "msg"; m.textContent = "Loading names..."; inner.appendChild(m); return; }
+      if (!list) { var m = document.createElement("div"); m.className = "msg"; m.textContent = "Loading names..."; inner.appendChild(m); customerEntry(); return; }
       var names = activeNames(list);
-      if (list && list.error) { var m3 = document.createElement("div"); m3.className = "msg"; m3.textContent = "Sign-in is unavailable right now. Check the shop connection and try again."; inner.appendChild(m3); var retry = document.createElement("button"); retry.className = "lnk"; retry.type = "button"; retry.textContent = "Try again"; retry.onclick = function () { loadNames().then(function (s) { list = s; pickScreen(); }, function () { list = { error: true, staff: [] }; pickScreen(); }); }; inner.appendChild(retry); return; }
-      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet. Ask Vijay to add you in Staff PIN Management."; inner.appendChild(m2); return; }
+      if (list && list.error) { var m3 = document.createElement("div"); m3.className = "msg"; m3.textContent = "Sign-in is unavailable right now. Check the shop connection and try again."; inner.appendChild(m3); var retry = document.createElement("button"); retry.className = "lnk"; retry.type = "button"; retry.textContent = "Try again"; retry.onclick = function () { loadNames().then(function (s) { list = s; pickScreen(); }, function () { list = { error: true, staff: [] }; pickScreen(); }); }; inner.appendChild(retry); customerEntry(); return; }
+      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet. Ask Vijay to add you in Staff PIN Management."; inner.appendChild(m2); customerEntry(); return; }
       if (typing) {
         var ti = document.createElement("input"); ti.className = "typed"; ti.placeholder = "Type your name"; ti.setAttribute("data-bk-free", "1"); ti.autocapitalize = "words"; ti.autocomplete = "off"; inner.appendChild(ti);
         var go = document.createElement("button"); go.className = "nm"; go.style.width = "100%"; go.textContent = "Next"; inner.appendChild(go);
@@ -240,6 +265,7 @@
         var run = function () { var p = findPerson(list, ti.value); if (!p) { msg.textContent = "I can't find that name. Check the spelling or tap your name."; return; } who = p.name; pinScreen(); };
         go.onclick = run; ti.onkeydown = function (e) { if (e.key === "Enter") run(); };
         var back = document.createElement("button"); back.className = "lnk"; back.textContent = "Show the names instead"; back.onclick = function () { typing = false; pickScreen(); }; inner.appendChild(back);
+        customerEntry();
         setTimeout(function () { try { ti.focus(); } catch (e) {} }, 50);
         return;
       }
@@ -248,6 +274,7 @@
       inner.appendChild(grid);
       var t = document.createElement("button"); t.className = "lnk"; t.textContent = "Type my name"; t.onclick = function () { typing = true; pickScreen(); }; inner.appendChild(t);
       var fg = document.createElement("button"); fg.className = "lnk"; fg.type = "button"; fg.textContent = "Forgot PIN?"; fg.onclick = function () { forgotStart(); }; inner.appendChild(fg);
+      customerEntry();
       if (note) { var nm = document.createElement("div"); nm.className = "msg"; nm.textContent = note; inner.appendChild(nm); }
     }
     function pinScreen(note) {
@@ -365,9 +392,16 @@
 
   if (nogate) return;
   var s = session();
-  if (s) { applyName(s.name); startSigned(); }
-  else {
-    // hide the app until someone signs in
+  if (s) {
+    try { sessionStorage.removeItem("birkhill-view"); } catch (e) {}
+    try { document.documentElement.classList.remove("bk-customer"); } catch (e2) {}
+    applyName(s.name); startSigned();
+  } else if (customerViewOn()) {
+    try { document.documentElement.classList.add("bk-customer"); } catch (e) {}
+    var goCust = function () { window.dispatchEvent(new CustomEvent("birkhill-customer")); };
+    if (document.body) goCust(); else document.addEventListener("DOMContentLoaded", goCust);
+  } else {
+    // hide the app until someone signs in, or chooses Place a customer order on the shop home
     var hide = document.createElement("style"); hide.id = "bk-hide"; hide.textContent = "body{visibility:hidden!important}"; document.documentElement.appendChild(hide);
     var start = function () { showLogin(function () { var h = document.getElementById("bk-hide"); if (h) h.remove(); startSigned(); }); };
     start();
