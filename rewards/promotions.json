@@ -1,6 +1,6 @@
 {
- "updated": "6 December 2026, 6:16pm",
- "updated_iso": "2026-12-06T18:16:38+00:00",
+ "updated": "6 December 2026, 9:22pm",
+ "updated_iso": "2026-12-06T21:22:00+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -174,226 +174,6 @@
     0.316,
     0.316,
     0.343
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15000",
-   "source": "till",
-   "title": "Absl Vod & Sprt PM \u00a32.29 and 16 more",
-   "deal": "2 for \u00a34.00",
-   "normal": "\u00a32.29 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/5000112676815.jpg",
-   "note": "Mix and match, 17 products",
-   "pack": "250ML",
-   "barcode": "5000112676815",
-   "barcodes": [
-    "5000112676815",
-    "5449000336262",
-    "5449000336248",
-    "5000112687439",
-    "5000112687309",
-    "5000112687422",
-    "5011007027797",
-    "5060065307075",
-    "5060065307051",
-    "5060065307068",
-    "5060065307044",
-    "5024993733535",
-    "5024993733542",
-    "5024993733559",
-    "5410263931525",
-    "5410263931495",
-    "5410263931471"
-   ],
-   "items": [
-    "Absl Vod & Sprt PM \u00a32.29",
-    "Absolut Wmel & Sprite",
-    "Abs Vodka &sprite P/pple",
-    "Jack Dan Coke Chery 2.59",
-    "Jack Daniels & Coke",
-    "Jack Dan Coke Zero \u00a32.59",
-    "Jameson Ginger&lime 2.39",
-    "Ka Remix Rum & Kar",
-    "Ka Remix Rum & Fruit P",
-    "Ka Remix Rum & Pineapp",
-    "Ka Remix Rum & Black Gra",
-    "Wkd Cheeky V"
-   ],
-   "item_barcodes": [
-    "5000112676815",
-    "5449000336262",
-    "5449000336248",
-    "5000112687439",
-    "5000112687309",
-    "5000112687422",
-    "5011007027797",
-    "5060065307075",
-    "5060065307051",
-    "5060065307068",
-    "5060065307044",
-    "5024993733535"
-   ],
-   "headline": "Absl, Absolut And More",
-   "promo_name": "Any 2 For \u00a34.00",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "4.00",
-   "normal_price": "2.29",
-   "save": "0.58",
-   "lines": [
-    {
-     "name": "Absl Vod & Sprt PM \u00a32.29",
-     "barcode": "5000112676815",
-     "price": "2.29",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/5000112676815.jpg"
-    },
-    {
-     "name": "Absolut Wmel & Sprite",
-     "barcode": "5449000336262",
-     "price": "2.29",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/5449000336262.jpg"
-    },
-    {
-     "name": "Abs Vodka &sprite P/pple",
-     "barcode": "5449000336248",
-     "price": "2.29",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/5449000336248.jpg"
-    },
-    {
-     "name": "Jack Dan Coke Chery 2.59",
-     "barcode": "5000112687439",
-     "price": "2.59",
-     "size": "330ML",
-     "picture": "img/5000112687439.jpg",
-     "photo": "pimg/5000112687439.jpg"
-    },
-    {
-     "name": "Jack Daniels & Coke",
-     "barcode": "5000112687309",
-     "price": "2.59",
-     "size": "",
-     "picture": "img/5000112687309.jpg",
-     "photo": "pimg/5000112687309.jpg"
-    },
-    {
-     "name": "Jack Dan Coke Zero \u00a32.59",
-     "barcode": "5000112687422",
-     "price": "2.59",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5000112687422.jpg"
-    },
-    {
-     "name": "Jameson Ginger&lime 2.39",
-     "barcode": "5011007027797",
-     "price": "2.39",
-     "size": "330ML",
-     "picture": "img/5011007027797.jpg",
-     "photo": "pimg/5011007027797.jpg"
-    },
-    {
-     "name": "Ka Remix Rum & Kar",
-     "barcode": "5060065307075",
-     "price": "2.99",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5060065307075.jpg"
-    },
-    {
-     "name": "Ka Remix Rum & Fruit P",
-     "barcode": "5060065307051",
-     "price": "2.99",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5060065307051.jpg"
-    },
-    {
-     "name": "Ka Remix Rum & Pineapp",
-     "barcode": "5060065307068",
-     "price": "2.99",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5060065307068.jpg"
-    },
-    {
-     "name": "Ka Remix Rum & Black Gra",
-     "barcode": "5060065307044",
-     "price": "2.99",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5060065307044.jpg"
-    },
-    {
-     "name": "Wkd Cheeky V",
-     "barcode": "5024993733535",
-     "price": "2.59",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5024993733535.jpg"
-    },
-    {
-     "name": "Wkd Venom",
-     "barcode": "5024993733542",
-     "price": "2.59",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5024993733542.jpg"
-    },
-    {
-     "name": "Wkd Blue Lagoon",
-     "barcode": "5024993733559",
-     "price": "2.59",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5024993733559.jpg"
-    },
-    {
-     "name": "Desperados Daquiri Can",
-     "barcode": "5410263931525",
-     "price": "2.45",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5410263931525.jpg"
-    },
-    {
-     "name": "Desperados Mojito Can",
-     "barcode": "5410263931495",
-     "price": "2.45",
-     "size": "330ML",
-     "picture": "img/5410263931495.jpg",
-     "photo": "pimg/5410263931495.jpg"
-    },
-    {
-     "name": "Desperados Red Caipi Can",
-     "barcode": "5410263931471",
-     "price": "2.45",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5410263931471.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000112676815.jpg",
-    "pimg/5449000336262.jpg",
-    "pimg/5449000336248.jpg"
-   ],
-   "picture_ratios": [
-    0.404,
-    0.402,
-    0.397
    ],
    "photo_source": "Parfetts"
   },
@@ -713,69 +493,6 @@
    ],
    "picture_ratios": [
     1.421
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15116",
-   "source": "till",
-   "title": "Andrex Class Clean 5.49 and 1 more",
-   "deal": "Now \u00a34.79",
-   "normal": "\u00a35.49 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Household",
-   "dept_key": "household",
-   "picture": "pimg/5029053581279.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "9'S",
-   "barcode": "5029053581279",
-   "barcodes": [
-    "5029053581279",
-    "5029053586236"
-   ],
-   "items": [
-    "Andrex Class Clean 5.49",
-    "Ultimate Quil T/rol 5.49"
-   ],
-   "item_barcodes": [
-    "5029053581279",
-    "5029053586236"
-   ],
-   "headline": "Andrex And Ultimate 9's",
-   "promo_name": "Only \u00a34.79",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "4.79",
-   "normal_price": "5.49",
-   "save": "0.70",
-   "lines": [
-    {
-     "name": "Andrex Class Clean 5.49",
-     "barcode": "5029053581279",
-     "price": "5.49",
-     "size": "9'S",
-     "picture": "img/5029053581279.jpg",
-     "photo": "pimg/5029053581279.jpg"
-    },
-    {
-     "name": "Ultimate Quil T/rol 5.49",
-     "barcode": "5029053586236",
-     "price": "5.49",
-     "size": "9'S",
-     "picture": "",
-     "photo": "pimg/5029053586236.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5029053581279.jpg",
-    "pimg/5029053586236.jpg"
-   ],
-   "picture_ratios": [
-    1.072,
-    0.98
    ],
    "photo_source": "Parfetts"
   },
@@ -1151,93 +868,6 @@
     0.414
    ],
    "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15034",
-   "source": "till",
-   "title": "Barr Cola \u00a31.49/2f \u00a32.70 and 3 more",
-   "deal": "2 for \u00a32.30",
-   "normal": "\u00a31.49 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/5000382132509.jpg",
-   "note": "Mix and match, 4 products",
-   "pack": "2LTR",
-   "barcode": "5000382132509",
-   "barcodes": [
-    "5000382132509",
-    "5000382132523",
-    "5000382132561",
-    "5000382132585"
-   ],
-   "items": [
-    "Barr Cola \u00a31.49/2f \u00a32.70",
-    "B Diet Cola 1.49 2/\u00a32.70",
-    "Barr Lemonad 1.49/2F2.70",
-    "B Diet Lemon 1.49/2F2.70"
-   ],
-   "item_barcodes": [
-    "5000382132509",
-    "5000382132523",
-    "5000382132561",
-    "5000382132585"
-   ],
-   "headline": "Barr And More 2LTR",
-   "promo_name": "Any 2 For \u00a32.30",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "2.30",
-   "normal_price": "1.49",
-   "save": "0.68",
-   "lines": [
-    {
-     "name": "Barr Cola \u00a31.49/2f \u00a32.70",
-     "barcode": "5000382132509",
-     "price": "1.49",
-     "size": "2LTR",
-     "picture": "img/5000382132509.jpg",
-     "photo": "pimg/5000382132509.jpg"
-    },
-    {
-     "name": "B Diet Cola 1.49 2/\u00a32.70",
-     "barcode": "5000382132523",
-     "price": "1.49",
-     "size": "2LTR",
-     "picture": "",
-     "photo": "pimg/5000382132523.jpg"
-    },
-    {
-     "name": "Barr Lemonad 1.49/2F2.70",
-     "barcode": "5000382132561",
-     "price": "1.49",
-     "size": "2LTR",
-     "picture": "",
-     "photo": "pimg/5000382132561.jpg"
-    },
-    {
-     "name": "B Diet Lemon 1.49/2F2.70",
-     "barcode": "5000382132585",
-     "price": "1.49",
-     "size": "2LTR",
-     "picture": "",
-     "photo": "pimg/5000382132585.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000382132509.jpg",
-    "pimg/5000382132523.jpg",
-    "pimg/5000382132561.jpg"
-   ],
-   "picture_ratios": [
-    0.32,
-    0.32,
-    0.309
-   ],
-   "photo_source": "Parfetts, Bestway, Appy Shop"
   },
   {
    "id": "till-15035",
@@ -4431,82 +4061,6 @@
    "photo_source": ""
   },
   {
-   "id": "till-15128",
-   "source": "till",
-   "title": "Fairy Original Wul PM129 and 2 more",
-   "deal": "Now \u00a30.95",
-   "normal": "\u00a31.29 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/8006540994290.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "1",
-   "barcode": "8006540994290",
-   "barcodes": [
-    "8006540994290",
-    "8700216003735",
-    "8006540994450"
-   ],
-   "items": [
-    "Fairy Original Wul PM129",
-    "Fairy Pomegranate Wul PM129",
-    "Fairy Liquid Lemon \u00a31.29"
-   ],
-   "item_barcodes": [
-    "8006540994290",
-    "8700216003735",
-    "8006540994450"
-   ],
-   "headline": "Fairy 320ML",
-   "promo_name": "Only \u00a30.95",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "0.95",
-   "normal_price": "1.29",
-   "save": "0.34",
-   "lines": [
-    {
-     "name": "Fairy Original Wul PM129",
-     "barcode": "8006540994290",
-     "price": "1.29",
-     "size": "1",
-     "picture": "img/8006540994290.jpg",
-     "photo": "pimg/8006540994290.jpg"
-    },
-    {
-     "name": "Fairy Pomegranate Wul PM129",
-     "barcode": "8700216003735",
-     "price": "1.29",
-     "size": "1",
-     "picture": "img/8700216003735.jpg",
-     "photo": "pimg/8700216003735.jpg"
-    },
-    {
-     "name": "Fairy Liquid Lemon \u00a31.29",
-     "barcode": "8006540994450",
-     "price": "1.29",
-     "size": "320ML",
-     "picture": "img/8006540994450.jpg",
-     "photo": "pimg/8006540994450.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/8006540994290.jpg",
-    "pimg/8700216003735.jpg",
-    "pimg/8006540994450.jpg"
-   ],
-   "picture_ratios": [
-    0.478,
-    0.478,
-    0.478
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-15067",
    "source": "till",
    "title": "Ferrero Rocher T and 3 more",
@@ -5282,159 +4836,6 @@
     0.292,
     0.292,
     0.292
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15004",
-   "source": "till",
-   "title": "Gordon & Tonic Can \u00a32.25 and 9 more",
-   "deal": "2 for \u00a34.00",
-   "normal": "\u00a32.25 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/5000289939201.jpg",
-   "note": "Mix and match, 10 products",
-   "pack": "250ML",
-   "barcode": "5000289939201",
-   "barcodes": [
-    "5000289939201",
-    "5000289939188",
-    "5000289939225",
-    "10025621",
-    "5011007027278",
-    "7312040340132",
-    "5011007027254",
-    "7312040340118",
-    "8716000970589",
-    "8716000970572"
-   ],
-   "items": [
-    "Gordon & Tonic Can \u00a32.25",
-    "Gordons&diet Tonic \u00a32.25",
-    "Gord Pink Gin & Ton 2.25",
-    "Johnn Walker & Lemonade",
-    "Malibu & Cola Can \u00a32.19",
-    "Malibu Coco & P/app 2.19",
-    "Malibu Pina Colada 2.19",
-    "Malibu Strawberry Daiq",
-    "Passoa P/fruit Martini",
-    "Passoa Pink L/ade Spritz"
-   ],
-   "item_barcodes": [
-    "5000289939201",
-    "5000289939188",
-    "5000289939225",
-    "10025621",
-    "5011007027278",
-    "7312040340132",
-    "5011007027254",
-    "7312040340118",
-    "8716000970589",
-    "8716000970572"
-   ],
-   "headline": "Gordon, Gordons&diet And More",
-   "promo_name": "Any 2 For \u00a34.00",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "4.00",
-   "normal_price": "2.25",
-   "save": "0.50",
-   "lines": [
-    {
-     "name": "Gordon & Tonic Can \u00a32.25",
-     "barcode": "5000289939201",
-     "price": "2.25",
-     "size": "250ML",
-     "picture": "img/5000289939201.jpg",
-     "photo": "pimg/5000289939201.jpg"
-    },
-    {
-     "name": "Gordons&diet Tonic \u00a32.25",
-     "barcode": "5000289939188",
-     "price": "2.25",
-     "size": "250ML",
-     "picture": "img/5000289939188.jpg",
-     "photo": "pimg/5000289939188.jpg"
-    },
-    {
-     "name": "Gord Pink Gin & Ton 2.25",
-     "barcode": "5000289939225",
-     "price": "2.25",
-     "size": "250ML",
-     "picture": "img/5000289939225.jpg",
-     "photo": "pimg/5000289939225.jpg"
-    },
-    {
-     "name": "Johnn Walker & Lemonade",
-     "barcode": "10025621",
-     "price": "2.29",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/10025621.jpg"
-    },
-    {
-     "name": "Malibu & Cola Can \u00a32.19",
-     "barcode": "5011007027278",
-     "price": "2.19",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/5011007027278.jpg"
-    },
-    {
-     "name": "Malibu Coco & P/app 2.19",
-     "barcode": "7312040340132",
-     "price": "2.19",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/7312040340132.jpg"
-    },
-    {
-     "name": "Malibu Pina Colada 2.19",
-     "barcode": "5011007027254",
-     "price": "2.19",
-     "size": "",
-     "picture": "img/5011007027254.jpg",
-     "photo": "pimg/5011007027254.jpg"
-    },
-    {
-     "name": "Malibu Strawberry Daiq",
-     "barcode": "7312040340118",
-     "price": "1.99",
-     "size": "250ML",
-     "picture": "",
-     "photo": "pimg/7312040340118.jpg"
-    },
-    {
-     "name": "Passoa P/fruit Martini",
-     "barcode": "8716000970589",
-     "price": "2.19",
-     "size": "25CL",
-     "picture": "",
-     "photo": "pimg/8716000970589.jpg"
-    },
-    {
-     "name": "Passoa Pink L/ade Spritz",
-     "barcode": "8716000970572",
-     "price": "2.19",
-     "size": "25CL",
-     "picture": "",
-     "photo": ""
-    }
-   ],
-   "pictures": [
-    "pimg/5000289939201.jpg",
-    "pimg/5000289939188.jpg",
-    "pimg/5000289939225.jpg"
-   ],
-   "picture_ratios": [
-    0.391,
-    1.203,
-    0.391
    ],
    "photo_source": "Parfetts"
   },
@@ -6440,82 +5841,6 @@
     0.316,
     0.316,
     0.316
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14591",
-   "source": "till",
-   "title": "Imp Lea Moi B/wash \u00a31.25 and 2 more",
-   "deal": "Now \u00a30.85",
-   "normal": "\u00a31.29 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Household",
-   "dept_key": "household",
-   "picture": "pimg/5000101518614.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "235ML",
-   "barcode": "5000101518614",
-   "barcodes": [
-    "5000101518614",
-    "5000101518638",
-    "5000101518652"
-   ],
-   "items": [
-    "Imp Lea Moi B/wash \u00a31.25",
-    "Imp Le Inv B/wash \u00a31.25",
-    "Imp Lea Pam B/wash ?1.25"
-   ],
-   "item_barcodes": [
-    "5000101518614",
-    "5000101518638",
-    "5000101518652"
-   ],
-   "headline": "Imp Lea Range 235ML",
-   "promo_name": "Only \u00a30.85",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "0.85",
-   "normal_price": "1.29",
-   "save": "0.44",
-   "lines": [
-    {
-     "name": "Imp Lea Moi B/wash \u00a31.25",
-     "barcode": "5000101518614",
-     "price": "1.29",
-     "size": "235ML",
-     "picture": "img/5000101518614.jpg",
-     "photo": "pimg/5000101518614.jpg"
-    },
-    {
-     "name": "Imp Le Inv B/wash \u00a31.25",
-     "barcode": "5000101518638",
-     "price": "1.29",
-     "size": "235ML",
-     "picture": "img/5000101518638.jpg",
-     "photo": "pimg/5000101518638.jpg"
-    },
-    {
-     "name": "Imp Lea Pam B/wash ?1.25",
-     "barcode": "5000101518652",
-     "price": "1.50",
-     "size": "235ML",
-     "picture": "img/5000101518652.jpg",
-     "photo": "pimg/5000101518652.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000101518614.jpg",
-    "pimg/5000101518638.jpg",
-    "pimg/5000101518652.jpg"
-   ],
-   "picture_ratios": [
-    0.36,
-    0.36,
-    0.36
    ],
    "photo_source": "Parfetts"
   },
@@ -9248,52 +8573,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-14588",
-   "source": "till",
-   "title": "Mcvities Jaffa Cakes PM149",
-   "deal": "Now \u00a31.25",
-   "normal": "\u00a31.49 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/5000168006062.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "5000168006062",
-   "barcodes": [
-    "5000168006062"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Mcvities Jaffa Cakes",
-   "promo_name": "Only \u00a31.25",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.25",
-   "normal_price": "1.49",
-   "save": "0.24",
-   "lines": [
-    {
-     "name": "Mcvities Jaffa Cakes PM149",
-     "barcode": "5000168006062",
-     "price": "1.49",
-     "size": "",
-     "picture": "img/5000168006062.jpg",
-     "photo": "pimg/5000168006062.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000168006062.jpg"
-   ],
-   "picture_ratios": [
-    2.395
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-15103",
    "source": "till",
    "title": "Mcvities Victoria Choc Biscu",
@@ -9336,128 +8615,6 @@
    ],
    "picture_ratios": [
     0.997
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14613",
-   "source": "till",
-   "title": "Monst Green Orig \u00a35.99 and 2 more",
-   "deal": "Now \u00a34.50",
-   "normal": "\u00a35.99 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-27T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/5056784914571.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "4PK",
-   "barcode": "5056784914571",
-   "barcodes": [
-    "5056784914571",
-    "5056784914618",
-    "5056784915981"
-   ],
-   "items": [
-    "Monst Green Orig \u00a35.99",
-    "Monst Mango Loco \u00a35.99",
-    "Monster Rio Punch Mpk PM599"
-   ],
-   "item_barcodes": [
-    "5056784914571",
-    "5056784914618",
-    "5056784915981"
-   ],
-   "headline": "Monst Range 4PK",
-   "promo_name": "Each \u00a34.50",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "4.50",
-   "normal_price": "5.99",
-   "save": "1.49",
-   "lines": [
-    {
-     "name": "Monst Green Orig \u00a35.99",
-     "barcode": "5056784914571",
-     "price": "5.99",
-     "size": "4PK",
-     "picture": "img/5056784914571.jpg",
-     "photo": "pimg/5056784914571.jpg"
-    },
-    {
-     "name": "Monst Mango Loco \u00a35.99",
-     "barcode": "5056784914618",
-     "price": "5.99",
-     "size": "4PK",
-     "picture": "img/5056784914618.jpg",
-     "photo": "pimg/5056784914618.jpg"
-    },
-    {
-     "name": "Monster Rio Punch Mpk PM599",
-     "barcode": "5056784915981",
-     "price": "5.99",
-     "size": "",
-     "picture": "img/5056784915981.jpg",
-     "photo": "pimg/5056784915981.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5056784914571.jpg",
-    "pimg/5056784914618.jpg",
-    "pimg/5056784915981.jpg"
-   ],
-   "picture_ratios": [
-    0.976,
-    0.976,
-    0.976
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14610",
-   "source": "till",
-   "title": "Monst Mango Loco \u00a35.99",
-   "deal": "Now \u00a34.50",
-   "normal": "\u00a35.99 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-27T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/5056784914618.jpg",
-   "note": "",
-   "pack": "4PK",
-   "barcode": "5056784914618",
-   "barcodes": [
-    "5056784914618"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Monst Mango Loco 4PK",
-   "promo_name": "Monster Mango Loco",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "4.50",
-   "normal_price": "5.99",
-   "save": "1.49",
-   "lines": [
-    {
-     "name": "Monst Mango Loco \u00a35.99",
-     "barcode": "5056784914618",
-     "price": "5.99",
-     "size": "4PK",
-     "picture": "img/5056784914618.jpg",
-     "photo": "pimg/5056784914618.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5056784914618.jpg"
-   ],
-   "picture_ratios": [
-    0.976
    ],
    "photo_source": "Parfetts"
   },
@@ -9700,341 +8857,6 @@
     1.209,
     1.249,
     1.249
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15043",
-   "source": "till",
-   "title": "Peps Cola Max 90P and 5 more",
-   "deal": "2 for \u00a31.20",
-   "normal": "\u00a30.90 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/4062139033546.jpg",
-   "note": "Mix and match, 6 products",
-   "pack": "330ML",
-   "barcode": "4062139033546",
-   "barcodes": [
-    "4062139033546",
-    "4062139033577",
-    "4062139033515",
-    "4062139015108",
-    "4062139015139",
-    "4062139015078"
-   ],
-   "items": [
-    "Peps Cola Max 90P",
-    "Pep Col Max Chr 90P",
-    "Pepsi Cola Diet 90P",
-    "Peps Cola Max 85P",
-    "Pepsi Max Cherry PM85 Can",
-    "Pepsi Cola Diet 85p"
-   ],
-   "item_barcodes": [
-    "4062139033546",
-    "4062139033577",
-    "4062139033515",
-    "4062139015108",
-    "4062139015139",
-    "4062139015078"
-   ],
-   "headline": "Peps, Pep And More 330ML",
-   "promo_name": "Any 2 For \u00a31.20",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "1.20",
-   "normal_price": "0.90",
-   "save": "0.60",
-   "lines": [
-    {
-     "name": "Peps Cola Max 90P",
-     "barcode": "4062139033546",
-     "price": "0.90",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/4062139033546.jpg"
-    },
-    {
-     "name": "Pep Col Max Chr 90P",
-     "barcode": "4062139033577",
-     "price": "0.90",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/4062139033577.jpg"
-    },
-    {
-     "name": "Pepsi Cola Diet 90P",
-     "barcode": "4062139033515",
-     "price": "0.90",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/4062139033515.jpg"
-    },
-    {
-     "name": "Peps Cola Max 85P",
-     "barcode": "4062139015108",
-     "price": "0.85",
-     "size": "330ML",
-     "picture": "img/4062139015108.jpg",
-     "photo": "pimg/4062139015108.jpg"
-    },
-    {
-     "name": "Pepsi Max Cherry PM85 Can",
-     "barcode": "4062139015139",
-     "price": "0.85",
-     "size": "",
-     "picture": "img/4062139015139.jpg",
-     "photo": "pimg/4062139015139.jpg"
-    },
-    {
-     "name": "Pepsi Cola Diet 85p",
-     "barcode": "4062139015078",
-     "price": "0.85",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/4062139015078.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4062139033546.jpg",
-    "pimg/4062139033577.jpg",
-    "pimg/4062139033515.jpg"
-   ],
-   "picture_ratios": [
-    0.567,
-    0.566,
-    0.567
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15041",
-   "source": "till",
-   "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
-   "deal": "Now \u00a32.50",
-   "normal": "\u00a33.29 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/4062139024902.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "330ML",
-   "barcode": "4062139024902",
-   "barcodes": [
-    "4062139024902",
-    "4062139024933",
-    "4062139024988"
-   ],
-   "items": [
-    "Pepsi Cola Max 6PK \u00a33.29",
-    "Pepsi Cherr Max 6PK 3.29",
-    "Pepsi Regular 6PK 3.49"
-   ],
-   "item_barcodes": [
-    "4062139024902",
-    "4062139024933",
-    "4062139024988"
-   ],
-   "headline": "Pepsi 330ML",
-   "promo_name": "Now \u00a32.50 Only",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "2.50",
-   "normal_price": "3.29",
-   "save": "0.79",
-   "lines": [
-    {
-     "name": "Pepsi Cola Max 6PK \u00a33.29",
-     "barcode": "4062139024902",
-     "price": "3.29",
-     "size": "330ML",
-     "picture": "img/4062139024902.jpg",
-     "photo": "pimg/4062139024902.jpg"
-    },
-    {
-     "name": "Pepsi Cherr Max 6PK 3.29",
-     "barcode": "4062139024933",
-     "price": "3.29",
-     "size": "330ML",
-     "picture": "img/4062139024933.jpg",
-     "photo": "pimg/4062139024933.jpg"
-    },
-    {
-     "name": "Pepsi Regular 6PK 3.49",
-     "barcode": "4062139024988",
-     "price": "3.49",
-     "size": "330ML",
-     "picture": "img/4062139024988.jpg",
-     "photo": "pimg/4062139024988.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4062139024902.jpg",
-    "pimg/4062139024933.jpg",
-    "pimg/4062139024988.jpg"
-   ],
-   "picture_ratios": [
-    1.734,
-    1.739,
-    1.58
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15042",
-   "source": "till",
-   "title": "Pepsi Cola PM 90P and 1 more",
-   "deal": "2 for \u00a31.20",
-   "normal": "\u00a30.90 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/4062139018116.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "330ML",
-   "barcode": "4062139018116",
-   "barcodes": [
-    "4062139018116",
-    "4062139033607"
-   ],
-   "items": [
-    "Pepsi Cola PM 90P",
-    "Pepsi Cola PM 95P"
-   ],
-   "item_barcodes": [
-    "4062139018116",
-    "4062139033607"
-   ],
-   "headline": "Pepsi Cola 330ML",
-   "promo_name": "2 For \u00a31.20",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "1.20",
-   "normal_price": "0.90",
-   "save": "0.60",
-   "lines": [
-    {
-     "name": "Pepsi Cola PM 90P",
-     "barcode": "4062139018116",
-     "price": "0.90",
-     "size": "330ML",
-     "picture": "img/4062139018116.jpg",
-     "photo": "pimg/4062139018116.jpg"
-    },
-    {
-     "name": "Pepsi Cola PM 95P",
-     "barcode": "4062139033607",
-     "price": "0.95",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/4062139033607.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4062139018116.jpg",
-    "pimg/4062139033607.jpg"
-   ],
-   "picture_ratios": [
-    0.532,
-    0.567
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15040",
-   "source": "till",
-   "title": "Pepsi Regular 8PK 4.60 and 3 more",
-   "deal": "Now \u00a32.99",
-   "normal": "\u00a34.60 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/4062139033485.jpg",
-   "note": "Mix and match, 4 products",
-   "pack": "330ML",
-   "barcode": "4062139033485",
-   "barcodes": [
-    "4062139033485",
-    "4062139033423",
-    "4062139033454",
-    "5010438023859"
-   ],
-   "items": [
-    "Pepsi Regular 8PK 4.60",
-    "Pepsi Cola Max 8 Pack \u00a34.35",
-    "Pepsi Cherr Max 8PK 4.35",
-    "Vimto Original PM80 330ML"
-   ],
-   "item_barcodes": [
-    "4062139033485",
-    "4062139033423",
-    "4062139033454",
-    "5010438023859"
-   ],
-   "headline": "Pepsi Range 330ML",
-   "promo_name": "Only \u00a32.99",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "2.99",
-   "normal_price": "4.60",
-   "save": "1.61",
-   "lines": [
-    {
-     "name": "Pepsi Regular 8PK 4.60",
-     "barcode": "4062139033485",
-     "price": "4.60",
-     "size": "330ML",
-     "picture": "img/4062139033485.jpg",
-     "photo": "pimg/4062139033485.jpg"
-    },
-    {
-     "name": "Pepsi Cola Max 8 Pack \u00a34.35",
-     "barcode": "4062139033423",
-     "price": "3.00",
-     "size": "330ML",
-     "picture": "img/4062139033423.jpg",
-     "photo": "pimg/4062139033423.jpg"
-    },
-    {
-     "name": "Pepsi Cherr Max 8PK 4.35",
-     "barcode": "4062139033454",
-     "price": "4.35",
-     "size": "330ML",
-     "picture": "img/4062139033454.jpg",
-     "photo": "pimg/4062139033454.jpg"
-    },
-    {
-     "name": "Vimto Original PM80 330ML",
-     "barcode": "5010438023859",
-     "price": "0.80",
-     "size": "",
-     "picture": "img/5010438023859.jpg",
-     "photo": "pimg/5010438023859.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/4062139033485.jpg",
-    "pimg/4062139033423.jpg",
-    "pimg/4062139033454.jpg"
-   ],
-   "picture_ratios": [
-    1.702,
-    1.707,
-    1.757
    ],
    "photo_source": "Parfetts"
   },
@@ -12071,69 +10893,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-15039",
-   "source": "till",
-   "title": "Tango Apple S/f 80P and 1 more",
-   "deal": "2 for \u00a31.10",
-   "normal": "\u00a30.80 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-11-16T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "pimg/5010102356603.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "330ML",
-   "barcode": "5010102356603",
-   "barcodes": [
-    "5010102356603",
-    "5010102356573"
-   ],
-   "items": [
-    "Tango Apple S/f 80P",
-    "Tango Orange 80P"
-   ],
-   "item_barcodes": [
-    "5010102356603",
-    "5010102356573"
-   ],
-   "headline": "Tango 330ML",
-   "promo_name": "Any 2 For \u00a31.10",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "1.10",
-   "normal_price": "0.80",
-   "save": "0.50",
-   "lines": [
-    {
-     "name": "Tango Apple S/f 80P",
-     "barcode": "5010102356603",
-     "price": "0.80",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5010102356603.jpg"
-    },
-    {
-     "name": "Tango Orange 80P",
-     "barcode": "5010102356573",
-     "price": "0.80",
-     "size": "330ML",
-     "picture": "",
-     "photo": "pimg/5010102356573.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5010102356603.jpg",
-    "pimg/5010102356573.jpg"
-   ],
-   "picture_ratios": [
-    0.566,
-    0.566
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-15046",
    "source": "till",
    "title": "Tenzing Raspberry & Yuzu and 2 more",
@@ -13302,52 +12061,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-14568",
-   "source": "till",
-   "title": "Weetabix 24 Biscu PM3.69",
-   "deal": "Now \u00a32.99",
-   "normal": "\u00a33.69 each",
-   "end": "6 December 2026",
-   "end_iso": "2026-12-06T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/5010029228922.jpg",
-   "note": "",
-   "pack": "24'S",
-   "barcode": "5010029228922",
-   "barcodes": [
-    "5010029228922"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Weetabix 24 Biscu 24's",
-   "promo_name": "Only \u00a32.99",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "2.99",
-   "normal_price": "3.69",
-   "save": "0.70",
-   "lines": [
-    {
-     "name": "Weetabix 24 Biscu PM3.69",
-     "barcode": "5010029228922",
-     "price": "3.69",
-     "size": "24'S",
-     "picture": "img/5010029228922.jpg",
-     "photo": "pimg/5010029228922.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5010029228922.jpg"
-   ],
-   "picture_ratios": [
-    1.303
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-15135",
    "source": "till",
    "title": "Whiskas Pouch Mixed In Jelly and 8 more",
@@ -13998,52 +12711,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-15141",
-   "source": "till",
-   "title": "Oreo Iconic Purple Roll",
-   "deal": "2 for \u00a32.00",
-   "normal": "\u00a31.50 each",
-   "end": "31 December 2026",
-   "end_iso": "2026-12-31T23:59:59+00:00",
-   "start_iso": "2026-11-17T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/7622202830990.jpg",
-   "note": "",
-   "pack": "157G",
-   "barcode": "7622202830990",
-   "barcodes": [
-    "7622202830990"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Oreo Iconic Purple Roll 157G",
-   "promo_name": "Buy 2 For \u00a32",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "2.00",
-   "normal_price": "1.50",
-   "save": "1.00",
-   "lines": [
-    {
-     "name": "Oreo Iconic Purple Roll",
-     "barcode": "7622202830990",
-     "price": "1.50",
-     "size": "157G",
-     "picture": "img/7622202830990.jpg",
-     "photo": "pimg/7622202830990.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/7622202830990.jpg"
-   ],
-   "picture_ratios": [
-    3.75
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
    "id": "till-14490",
    "source": "till",
    "title": "1664 Biere 8 Pack Nrb and 8 more",
@@ -14182,6 +12849,289 @@
     0.298,
     1.369,
     0.29
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15000",
+   "source": "till",
+   "title": "Absl Vod & Sprt PM \u00a32.29 and 16 more",
+   "deal": "2 for \u00a34.00",
+   "normal": "\u00a32.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/5000112676815.jpg",
+   "note": "Mix and match, 17 products",
+   "pack": "250ML",
+   "barcode": "5000112676815",
+   "barcodes": [
+    "5000112676815",
+    "5000112687309",
+    "5000112687422",
+    "5000112687439",
+    "5011007027797",
+    "5024993733535",
+    "5024993733542",
+    "5024993733559",
+    "5060065307044",
+    "5060065307051",
+    "5060065307068",
+    "5060065307075",
+    "5410263931471",
+    "5410263931495",
+    "5410263931525",
+    "5449000336248",
+    "5449000336262"
+   ],
+   "items": [
+    "Absl Vod & Sprt PM \u00a32.29",
+    "Jack Daniels & Coke",
+    "Jack Dan Coke Zero \u00a32.59",
+    "Jack Dan Coke Chery 2.59",
+    "Jameson Ginger&lime 2.39",
+    "Wkd Cheeky V",
+    "Wkd Venom",
+    "Wkd Blue Lagoon",
+    "Ka Remix Rum & Black Gra",
+    "Ka Remix Rum & Fruit P",
+    "Ka Remix Rum & Pineapp",
+    "Ka Remix Rum & Kar"
+   ],
+   "item_barcodes": [
+    "5000112676815",
+    "5000112687309",
+    "5000112687422",
+    "5000112687439",
+    "5011007027797",
+    "5024993733535",
+    "5024993733542",
+    "5024993733559",
+    "5060065307044",
+    "5060065307051",
+    "5060065307068",
+    "5060065307075"
+   ],
+   "headline": "Absl, Jack And More",
+   "promo_name": "Any 2 For \u00a34.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "4.00",
+   "normal_price": "2.29",
+   "save": "0.58",
+   "lines": [
+    {
+     "name": "Absl Vod & Sprt PM \u00a32.29",
+     "barcode": "5000112676815",
+     "price": "2.29",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/5000112676815.jpg"
+    },
+    {
+     "name": "Jack Daniels & Coke",
+     "barcode": "5000112687309",
+     "price": "2.59",
+     "size": "",
+     "picture": "img/5000112687309.jpg",
+     "photo": "pimg/5000112687309.jpg"
+    },
+    {
+     "name": "Jack Dan Coke Zero \u00a32.59",
+     "barcode": "5000112687422",
+     "price": "2.59",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5000112687422.jpg"
+    },
+    {
+     "name": "Jack Dan Coke Chery 2.59",
+     "barcode": "5000112687439",
+     "price": "2.59",
+     "size": "330ML",
+     "picture": "img/5000112687439.jpg",
+     "photo": "pimg/5000112687439.jpg"
+    },
+    {
+     "name": "Jameson Ginger&lime 2.39",
+     "barcode": "5011007027797",
+     "price": "2.39",
+     "size": "330ML",
+     "picture": "img/5011007027797.jpg",
+     "photo": "pimg/5011007027797.jpg"
+    },
+    {
+     "name": "Wkd Cheeky V",
+     "barcode": "5024993733535",
+     "price": "2.59",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5024993733535.jpg"
+    },
+    {
+     "name": "Wkd Venom",
+     "barcode": "5024993733542",
+     "price": "2.59",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5024993733542.jpg"
+    },
+    {
+     "name": "Wkd Blue Lagoon",
+     "barcode": "5024993733559",
+     "price": "2.59",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5024993733559.jpg"
+    },
+    {
+     "name": "Ka Remix Rum & Black Gra",
+     "barcode": "5060065307044",
+     "price": "2.99",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5060065307044.jpg"
+    },
+    {
+     "name": "Ka Remix Rum & Fruit P",
+     "barcode": "5060065307051",
+     "price": "2.99",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5060065307051.jpg"
+    },
+    {
+     "name": "Ka Remix Rum & Pineapp",
+     "barcode": "5060065307068",
+     "price": "2.99",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5060065307068.jpg"
+    },
+    {
+     "name": "Ka Remix Rum & Kar",
+     "barcode": "5060065307075",
+     "price": "2.99",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5060065307075.jpg"
+    },
+    {
+     "name": "Desperados Red Caipi Can",
+     "barcode": "5410263931471",
+     "price": "2.45",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5410263931471.jpg"
+    },
+    {
+     "name": "Desperados Mojito Can",
+     "barcode": "5410263931495",
+     "price": "2.45",
+     "size": "330ML",
+     "picture": "img/5410263931495.jpg",
+     "photo": "pimg/5410263931495.jpg"
+    },
+    {
+     "name": "Desperados Daquiri Can",
+     "barcode": "5410263931525",
+     "price": "2.45",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5410263931525.jpg"
+    },
+    {
+     "name": "Abs Vodka &sprite P/pple",
+     "barcode": "5449000336248",
+     "price": "2.29",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/5449000336248.jpg"
+    },
+    {
+     "name": "Absolut Wmel & Sprite",
+     "barcode": "5449000336262",
+     "price": "2.29",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/5449000336262.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000112676815.jpg",
+    "pimg/5000112687309.jpg",
+    "pimg/5000112687422.jpg"
+   ],
+   "picture_ratios": [
+    0.404,
+    0.394,
+    0.394
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15116",
+   "source": "till",
+   "title": "Andrex Class Clean 5.49 and 1 more",
+   "deal": "Now \u00a34.79",
+   "normal": "\u00a35.49 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Household",
+   "dept_key": "household",
+   "picture": "pimg/5029053581279.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "9'S",
+   "barcode": "5029053581279",
+   "barcodes": [
+    "5029053581279",
+    "5029053586236"
+   ],
+   "items": [
+    "Andrex Class Clean 5.49",
+    "Ultimate Quil T/rol 5.49"
+   ],
+   "item_barcodes": [
+    "5029053581279",
+    "5029053586236"
+   ],
+   "headline": "Andrex And Ultimate 9's",
+   "promo_name": "Only \u00a34.79",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.79",
+   "normal_price": "5.49",
+   "save": "0.70",
+   "lines": [
+    {
+     "name": "Andrex Class Clean 5.49",
+     "barcode": "5029053581279",
+     "price": "5.49",
+     "size": "9'S",
+     "picture": "img/5029053581279.jpg",
+     "photo": "pimg/5029053581279.jpg"
+    },
+    {
+     "name": "Ultimate Quil T/rol 5.49",
+     "barcode": "5029053586236",
+     "price": "5.49",
+     "size": "9'S",
+     "picture": "",
+     "photo": "pimg/5029053586236.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5029053581279.jpg",
+    "pimg/5029053586236.jpg"
+   ],
+   "picture_ratios": [
+    1.072,
+    0.98
    ],
    "photo_source": "Parfetts"
   },
@@ -14328,6 +13278,532 @@
    "photo_source": "Parfetts"
   },
   {
+   "id": "till-15160",
+   "source": "till",
+   "title": "Buzz Ballz Berry Cherry and 11 more",
+   "deal": "Now \u00a33.99",
+   "normal": "\u00a34.49 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-27T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/1210000107602.jpg",
+   "note": "Mix and match, 12 products",
+   "pack": "",
+   "barcode": "1210000107602",
+   "barcodes": [
+    "1210000107602",
+    "1210000107923",
+    "1210000108173",
+    "5010153873685",
+    "5024993733207",
+    "5410228292081",
+    "850035474006",
+    "850035474037",
+    "850035474051",
+    "850035474068",
+    "850035474464",
+    "8712000050115"
+   ],
+   "items": [
+    "Buzz Ballz Berry Cherry",
+    "Buzz Ballz World Cup Lto",
+    "Buzzballz Cranblaster",
+    "Carlsberg Pilsner 440ML",
+    "Wkd Blue 4 Pack PM \u00a34.99",
+    "Corona Cero 4 Pack Nrb",
+    "Buzzballz Lime Rita",
+    "Buzzballz Choc Tease",
+    "Buzzballz Lotta Colada",
+    "Buzzball Espress Martini",
+    "Buzzball Passionfruit Martini",
+    "Heineken 4PK 0.0"
+   ],
+   "item_barcodes": [
+    "1210000107602",
+    "1210000107923",
+    "1210000108173",
+    "5010153873685",
+    "5024993733207",
+    "5410228292081",
+    "850035474006",
+    "850035474037",
+    "850035474051",
+    "850035474068",
+    "850035474464",
+    "8712000050115"
+   ],
+   "headline": "Buzz, Buzzballz And More",
+   "promo_name": "Only 3.99 For Rewards Cou",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "3.99",
+   "normal_price": "4.49",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Buzz Ballz Berry Cherry",
+     "barcode": "1210000107602",
+     "price": "4.49",
+     "size": "",
+     "picture": "img/1210000107602.jpg",
+     "photo": "pimg/1210000107602.jpg"
+    },
+    {
+     "name": "Buzz Ballz World Cup Lto",
+     "barcode": "1210000107923",
+     "price": "4.49",
+     "size": "",
+     "picture": "img/1210000107923.jpg",
+     "photo": "pimg/1210000107923.jpg"
+    },
+    {
+     "name": "Buzzballz Cranblaster",
+     "barcode": "1210000108173",
+     "price": "4.49",
+     "size": "1",
+     "picture": "img/1210000108173.jpg",
+     "photo": "pimg/1210000108173.jpg"
+    },
+    {
+     "name": "Carlsberg Pilsner 440ML",
+     "barcode": "5010153873685",
+     "price": "5.25",
+     "size": "1",
+     "picture": "img/5010153873685.jpg",
+     "photo": "pimg/5010153873685.jpg"
+    },
+    {
+     "name": "Wkd Blue 4 Pack PM \u00a34.99",
+     "barcode": "5024993733207",
+     "price": "4.99",
+     "size": "275ML",
+     "picture": "img/5024993733207.jpg",
+     "photo": "pimg/5024993733207.jpg"
+    },
+    {
+     "name": "Corona Cero 4 Pack Nrb",
+     "barcode": "5410228292081",
+     "price": "4.49",
+     "size": "330ML",
+     "picture": "img/5410228292081.jpg",
+     "photo": "pimg/5410228292081.jpg"
+    },
+    {
+     "name": "Buzzballz Lime Rita",
+     "barcode": "850035474006",
+     "price": "4.49",
+     "size": "200ML",
+     "picture": "img/850035474006.jpg",
+     "photo": "pimg/850035474006.jpg"
+    },
+    {
+     "name": "Buzzballz Choc Tease",
+     "barcode": "850035474037",
+     "price": "4.49",
+     "size": "",
+     "picture": "img/850035474037.jpg",
+     "photo": "pimg/850035474037.jpg"
+    },
+    {
+     "name": "Buzzballz Lotta Colada",
+     "barcode": "850035474051",
+     "price": "4.49",
+     "size": "200ML",
+     "picture": "img/850035474051.jpg",
+     "photo": "pimg/850035474051.jpg"
+    },
+    {
+     "name": "Buzzball Espress Martini",
+     "barcode": "850035474068",
+     "price": "4.49",
+     "size": "",
+     "picture": "img/850035474068.jpg",
+     "photo": "pimg/850035474068.jpg"
+    },
+    {
+     "name": "Buzzball Passionfruit Martini",
+     "barcode": "850035474464",
+     "price": "4.49",
+     "size": "",
+     "picture": "img/850035474464.jpg",
+     "photo": "pimg/850035474464.jpg"
+    },
+    {
+     "name": "Heineken 4PK 0.0",
+     "barcode": "8712000050115",
+     "price": "4.50",
+     "size": "330ML",
+     "picture": "img/8712000050115.jpg",
+     "photo": "pimg/8712000050115.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/1210000107602.jpg",
+    "pimg/1210000107923.jpg",
+    "pimg/1210000108173.jpg"
+   ],
+   "picture_ratios": [
+    0.976,
+    0.976,
+    0.952
+   ],
+   "photo_source": "Parfetts, Bestway, Appy Shop"
+  },
+  {
+   "id": "till-15139",
+   "source": "till",
+   "title": "Desperados 10 Pack Can",
+   "deal": "Now \u00a314.00",
+   "normal": "\u00a316.99 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/5035766064299.jpg",
+   "note": "",
+   "pack": "330ML",
+   "barcode": "5035766064299",
+   "barcodes": [
+    "5035766064299"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Desperados 10 Pack Can 330ML",
+   "promo_name": "Only \u00a314.00",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "14.00",
+   "normal_price": "16.99",
+   "save": "2.99",
+   "lines": [
+    {
+     "name": "Desperados 10 Pack Can",
+     "barcode": "5035766064299",
+     "price": "16.99",
+     "size": "330ML",
+     "picture": "img/5035766064299.jpg",
+     "photo": "pimg/5035766064299.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5035766064299.jpg"
+   ],
+   "picture_ratios": [
+    1.916
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15128",
+   "source": "till",
+   "title": "Fairy Original Wul PM129 and 2 more",
+   "deal": "Now \u00a30.95",
+   "normal": "\u00a31.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/8006540994290.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "1",
+   "barcode": "8006540994290",
+   "barcodes": [
+    "8006540994290",
+    "8006540994450",
+    "8700216003735"
+   ],
+   "items": [
+    "Fairy Original Wul PM129",
+    "Fairy Liquid Lemon \u00a31.29",
+    "Fairy Pomegranate Wul PM129"
+   ],
+   "item_barcodes": [
+    "8006540994290",
+    "8006540994450",
+    "8700216003735"
+   ],
+   "headline": "Fairy 320ML",
+   "promo_name": "Only \u00a30.95",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.95",
+   "normal_price": "1.29",
+   "save": "0.34",
+   "lines": [
+    {
+     "name": "Fairy Original Wul PM129",
+     "barcode": "8006540994290",
+     "price": "1.29",
+     "size": "1",
+     "picture": "img/8006540994290.jpg",
+     "photo": "pimg/8006540994290.jpg"
+    },
+    {
+     "name": "Fairy Liquid Lemon \u00a31.29",
+     "barcode": "8006540994450",
+     "price": "1.29",
+     "size": "320ML",
+     "picture": "img/8006540994450.jpg",
+     "photo": "pimg/8006540994450.jpg"
+    },
+    {
+     "name": "Fairy Pomegranate Wul PM129",
+     "barcode": "8700216003735",
+     "price": "1.29",
+     "size": "1",
+     "picture": "img/8700216003735.jpg",
+     "photo": "pimg/8700216003735.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/8006540994290.jpg",
+    "pimg/8006540994450.jpg",
+    "pimg/8700216003735.jpg"
+   ],
+   "picture_ratios": [
+    0.478,
+    0.478,
+    0.478
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14591",
+   "source": "till",
+   "title": "Imp Lea Moi B/wash \u00a31.25 and 2 more",
+   "deal": "Now \u00a30.85",
+   "normal": "\u00a31.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Household",
+   "dept_key": "household",
+   "picture": "pimg/5000101518614.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "235ML",
+   "barcode": "5000101518614",
+   "barcodes": [
+    "5000101518614",
+    "5000101518638",
+    "5000101518652"
+   ],
+   "items": [
+    "Imp Lea Moi B/wash \u00a31.25",
+    "Imp Le Inv B/wash \u00a31.25",
+    "Imp Lea Pam B/wash ?1.25"
+   ],
+   "item_barcodes": [
+    "5000101518614",
+    "5000101518638",
+    "5000101518652"
+   ],
+   "headline": "Imp Lea Range 235ML",
+   "promo_name": "Only \u00a30.85",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.85",
+   "normal_price": "1.29",
+   "save": "0.44",
+   "lines": [
+    {
+     "name": "Imp Lea Moi B/wash \u00a31.25",
+     "barcode": "5000101518614",
+     "price": "1.29",
+     "size": "235ML",
+     "picture": "img/5000101518614.jpg",
+     "photo": "pimg/5000101518614.jpg"
+    },
+    {
+     "name": "Imp Le Inv B/wash \u00a31.25",
+     "barcode": "5000101518638",
+     "price": "1.29",
+     "size": "235ML",
+     "picture": "img/5000101518638.jpg",
+     "photo": "pimg/5000101518638.jpg"
+    },
+    {
+     "name": "Imp Lea Pam B/wash ?1.25",
+     "barcode": "5000101518652",
+     "price": "1.50",
+     "size": "235ML",
+     "picture": "img/5000101518652.jpg",
+     "photo": "pimg/5000101518652.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000101518614.jpg",
+    "pimg/5000101518638.jpg",
+    "pimg/5000101518652.jpg"
+   ],
+   "picture_ratios": [
+    0.36,
+    0.36,
+    0.36
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15004",
+   "source": "till",
+   "title": "Johnn Walker & Lemonade and 9 more",
+   "deal": "2 for \u00a34.00",
+   "normal": "\u00a32.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/10025621.jpg",
+   "note": "Mix and match, 10 products",
+   "pack": "250ML",
+   "barcode": "10025621",
+   "barcodes": [
+    "10025621",
+    "5000289939188",
+    "5000289939201",
+    "5000289939225",
+    "5011007027254",
+    "5011007027278",
+    "7312040340118",
+    "7312040340132",
+    "8716000970572",
+    "8716000970589"
+   ],
+   "items": [
+    "Johnn Walker & Lemonade",
+    "Gordons&diet Tonic \u00a32.25",
+    "Gordon & Tonic Can \u00a32.25",
+    "Gord Pink Gin & Ton 2.25",
+    "Malibu Pina Colada 2.19",
+    "Malibu & Cola Can \u00a32.19",
+    "Malibu Strawberry Daiq",
+    "Malibu Coco & P/app 2.19",
+    "Passoa Pink L/ade Spritz",
+    "Passoa P/fruit Martini"
+   ],
+   "item_barcodes": [
+    "10025621",
+    "5000289939188",
+    "5000289939201",
+    "5000289939225",
+    "5011007027254",
+    "5011007027278",
+    "7312040340118",
+    "7312040340132",
+    "8716000970572",
+    "8716000970589"
+   ],
+   "headline": "Johnn, Gordons&diet And More",
+   "promo_name": "Any 2 For \u00a34.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "4.00",
+   "normal_price": "2.29",
+   "save": "0.58",
+   "lines": [
+    {
+     "name": "Johnn Walker & Lemonade",
+     "barcode": "10025621",
+     "price": "2.29",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/10025621.jpg"
+    },
+    {
+     "name": "Gordons&diet Tonic \u00a32.25",
+     "barcode": "5000289939188",
+     "price": "2.25",
+     "size": "250ML",
+     "picture": "img/5000289939188.jpg",
+     "photo": "pimg/5000289939188.jpg"
+    },
+    {
+     "name": "Gordon & Tonic Can \u00a32.25",
+     "barcode": "5000289939201",
+     "price": "2.25",
+     "size": "250ML",
+     "picture": "img/5000289939201.jpg",
+     "photo": "pimg/5000289939201.jpg"
+    },
+    {
+     "name": "Gord Pink Gin & Ton 2.25",
+     "barcode": "5000289939225",
+     "price": "2.25",
+     "size": "250ML",
+     "picture": "img/5000289939225.jpg",
+     "photo": "pimg/5000289939225.jpg"
+    },
+    {
+     "name": "Malibu Pina Colada 2.19",
+     "barcode": "5011007027254",
+     "price": "2.19",
+     "size": "",
+     "picture": "img/5011007027254.jpg",
+     "photo": "pimg/5011007027254.jpg"
+    },
+    {
+     "name": "Malibu & Cola Can \u00a32.19",
+     "barcode": "5011007027278",
+     "price": "2.19",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/5011007027278.jpg"
+    },
+    {
+     "name": "Malibu Strawberry Daiq",
+     "barcode": "7312040340118",
+     "price": "1.99",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/7312040340118.jpg"
+    },
+    {
+     "name": "Malibu Coco & P/app 2.19",
+     "barcode": "7312040340132",
+     "price": "2.19",
+     "size": "250ML",
+     "picture": "",
+     "photo": "pimg/7312040340132.jpg"
+    },
+    {
+     "name": "Passoa Pink L/ade Spritz",
+     "barcode": "8716000970572",
+     "price": "2.19",
+     "size": "25CL",
+     "picture": "",
+     "photo": ""
+    },
+    {
+     "name": "Passoa P/fruit Martini",
+     "barcode": "8716000970589",
+     "price": "2.19",
+     "size": "25CL",
+     "picture": "",
+     "photo": "pimg/8716000970589.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/10025621.jpg",
+    "pimg/5000289939188.jpg",
+    "pimg/5000289939201.jpg"
+   ],
+   "picture_ratios": [
+    0.39,
+    1.203,
+    0.391
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-14500",
    "source": "till",
    "title": "Kopparberg 0% Mixed Fruit and 1 more",
@@ -14454,6 +13930,405 @@
    "photo_source": "Parfetts"
   },
   {
+   "id": "till-14588",
+   "source": "till",
+   "title": "Mcvities Jaffa Cakes PM149",
+   "deal": "Now \u00a31.25",
+   "normal": "\u00a31.49 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000168006062.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5000168006062",
+   "barcodes": [
+    "5000168006062"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Mcvities Jaffa Cakes",
+   "promo_name": "Only \u00a31.25",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.25",
+   "normal_price": "1.49",
+   "save": "0.24",
+   "lines": [
+    {
+     "name": "Mcvities Jaffa Cakes PM149",
+     "barcode": "5000168006062",
+     "price": "1.49",
+     "size": "",
+     "picture": "img/5000168006062.jpg",
+     "photo": "pimg/5000168006062.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000168006062.jpg"
+   ],
+   "picture_ratios": [
+    2.395
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14613",
+   "source": "till",
+   "title": "Monst Green Orig \u00a35.99 and 2 more",
+   "deal": "Now \u00a34.50",
+   "normal": "\u00a35.99 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-27T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5056784914571.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "4PK",
+   "barcode": "5056784914571",
+   "barcodes": [
+    "5056784914571",
+    "5056784914618",
+    "5056784915981"
+   ],
+   "items": [
+    "Monst Green Orig \u00a35.99",
+    "Monst Mango Loco \u00a35.99",
+    "Monster Rio Punch Mpk PM599"
+   ],
+   "item_barcodes": [
+    "5056784914571",
+    "5056784914618",
+    "5056784915981"
+   ],
+   "headline": "Monst Range 4PK",
+   "promo_name": "Each \u00a34.50",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.50",
+   "normal_price": "5.99",
+   "save": "1.49",
+   "lines": [
+    {
+     "name": "Monst Green Orig \u00a35.99",
+     "barcode": "5056784914571",
+     "price": "5.99",
+     "size": "4PK",
+     "picture": "img/5056784914571.jpg",
+     "photo": "pimg/5056784914571.jpg"
+    },
+    {
+     "name": "Monst Mango Loco \u00a35.99",
+     "barcode": "5056784914618",
+     "price": "5.99",
+     "size": "4PK",
+     "picture": "img/5056784914618.jpg",
+     "photo": "pimg/5056784914618.jpg"
+    },
+    {
+     "name": "Monster Rio Punch Mpk PM599",
+     "barcode": "5056784915981",
+     "price": "5.99",
+     "size": "",
+     "picture": "img/5056784915981.jpg",
+     "photo": "pimg/5056784915981.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5056784914571.jpg",
+    "pimg/5056784914618.jpg",
+    "pimg/5056784915981.jpg"
+   ],
+   "picture_ratios": [
+    0.976,
+    0.976,
+    0.976
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14610",
+   "source": "till",
+   "title": "Monst Mango Loco \u00a35.99",
+   "deal": "Now \u00a34.50",
+   "normal": "\u00a35.99 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-27T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5056784914618.jpg",
+   "note": "",
+   "pack": "4PK",
+   "barcode": "5056784914618",
+   "barcodes": [
+    "5056784914618"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Monst Mango Loco 4PK",
+   "promo_name": "Monster Mango Loco",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.50",
+   "normal_price": "5.99",
+   "save": "1.49",
+   "lines": [
+    {
+     "name": "Monst Mango Loco \u00a35.99",
+     "barcode": "5056784914618",
+     "price": "5.99",
+     "size": "4PK",
+     "picture": "img/5056784914618.jpg",
+     "photo": "pimg/5056784914618.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5056784914618.jpg"
+   ],
+   "picture_ratios": [
+    0.976
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15089",
+   "source": "till",
+   "title": "Nesquik Strawber and 2 more",
+   "deal": "Now \u00a32.69",
+   "normal": "\u00a33.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/7613031513000.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "300G",
+   "barcode": "7613031513000",
+   "barcodes": [
+    "7613031513000",
+    "7613031513062",
+    "7613031513093"
+   ],
+   "items": [
+    "Nesquik Strawber",
+    "Nesquik Chocolat",
+    "Nesquik Banana"
+   ],
+   "item_barcodes": [
+    "7613031513000",
+    "7613031513062",
+    "7613031513093"
+   ],
+   "headline": "Nesquik 300G",
+   "promo_name": "Only \u00a32.69",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.69",
+   "normal_price": "3.29",
+   "save": "0.60",
+   "lines": [
+    {
+     "name": "Nesquik Strawber",
+     "barcode": "7613031513000",
+     "price": "3.29",
+     "size": "300G",
+     "picture": "img/7613031513000.jpg",
+     "photo": "pimg/7613031513000.jpg"
+    },
+    {
+     "name": "Nesquik Chocolat",
+     "barcode": "7613031513062",
+     "price": "2.69",
+     "size": "300G",
+     "picture": "img/7613031513062.jpg",
+     "photo": "pimg/7613031513062.jpg"
+    },
+    {
+     "name": "Nesquik Banana",
+     "barcode": "7613031513093",
+     "price": "2.69",
+     "size": "300G",
+     "picture": "img/7613031513093.jpg",
+     "photo": "pimg/7613031513093.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/7613031513000.jpg",
+    "pimg/7613031513062.jpg",
+    "pimg/7613031513093.jpg"
+   ],
+   "picture_ratios": [
+    0.985,
+    0.985,
+    0.985
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15141",
+   "source": "till",
+   "title": "Oreo Iconic Purple Roll",
+   "deal": "2 for \u00a32.00",
+   "normal": "\u00a31.50 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-17T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/7622202830990.jpg",
+   "note": "",
+   "pack": "157G",
+   "barcode": "7622202830990",
+   "barcodes": [
+    "7622202830990"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Oreo Iconic Purple Roll 157G",
+   "promo_name": "Buy 2 For \u00a32",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "1.50",
+   "save": "1.00",
+   "lines": [
+    {
+     "name": "Oreo Iconic Purple Roll",
+     "barcode": "7622202830990",
+     "price": "1.50",
+     "size": "157G",
+     "picture": "img/7622202830990.jpg",
+     "photo": "pimg/7622202830990.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/7622202830990.jpg"
+   ],
+   "picture_ratios": [
+    3.75
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15043",
+   "source": "till",
+   "title": "Pepsi Cola Diet 85p and 5 more",
+   "deal": "2 for \u00a31.20",
+   "normal": "\u00a30.85 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/4062139015078.jpg",
+   "note": "Mix and match, 6 products",
+   "pack": "330ML",
+   "barcode": "4062139015078",
+   "barcodes": [
+    "4062139015078",
+    "4062139015108",
+    "4062139015139",
+    "4062139033515",
+    "4062139033546",
+    "4062139033577"
+   ],
+   "items": [
+    "Pepsi Cola Diet 85p",
+    "Peps Cola Max 85P",
+    "Pepsi Max Cherry PM85 Can",
+    "Pepsi Cola Diet 90P",
+    "Peps Cola Max 90P",
+    "Pep Col Max Chr 90P"
+   ],
+   "item_barcodes": [
+    "4062139015078",
+    "4062139015108",
+    "4062139015139",
+    "4062139033515",
+    "4062139033546",
+    "4062139033577"
+   ],
+   "headline": "Pepsi, Peps And More 330ML",
+   "promo_name": "Any 2 For \u00a31.20",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.20",
+   "normal_price": "0.85",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Pepsi Cola Diet 85p",
+     "barcode": "4062139015078",
+     "price": "0.85",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/4062139015078.jpg"
+    },
+    {
+     "name": "Peps Cola Max 85P",
+     "barcode": "4062139015108",
+     "price": "0.85",
+     "size": "330ML",
+     "picture": "img/4062139015108.jpg",
+     "photo": "pimg/4062139015108.jpg"
+    },
+    {
+     "name": "Pepsi Max Cherry PM85 Can",
+     "barcode": "4062139015139",
+     "price": "0.85",
+     "size": "",
+     "picture": "img/4062139015139.jpg",
+     "photo": "pimg/4062139015139.jpg"
+    },
+    {
+     "name": "Pepsi Cola Diet 90P",
+     "barcode": "4062139033515",
+     "price": "0.90",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/4062139033515.jpg"
+    },
+    {
+     "name": "Peps Cola Max 90P",
+     "barcode": "4062139033546",
+     "price": "0.90",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/4062139033546.jpg"
+    },
+    {
+     "name": "Pep Col Max Chr 90P",
+     "barcode": "4062139033577",
+     "price": "0.90",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/4062139033577.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4062139015078.jpg",
+    "pimg/4062139015108.jpg",
+    "pimg/4062139015139.jpg"
+   ],
+   "picture_ratios": [
+    0.566,
+    0.531,
+    0.568
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-14403",
    "source": "till",
    "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
@@ -14530,6 +14405,489 @@
    "photo_source": "Parfetts"
   },
   {
+   "id": "till-15041",
+   "source": "till",
+   "title": "Pepsi Cola Max 6PK \u00a33.29 and 2 more",
+   "deal": "Now \u00a32.50",
+   "normal": "\u00a33.29 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/4062139024902.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "330ML",
+   "barcode": "4062139024902",
+   "barcodes": [
+    "4062139024902",
+    "4062139024933",
+    "4062139024988"
+   ],
+   "items": [
+    "Pepsi Cola Max 6PK \u00a33.29",
+    "Pepsi Cherr Max 6PK 3.29",
+    "Pepsi Regular 6PK 3.49"
+   ],
+   "item_barcodes": [
+    "4062139024902",
+    "4062139024933",
+    "4062139024988"
+   ],
+   "headline": "Pepsi 330ML",
+   "promo_name": "Now \u00a32.50 Only",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.50",
+   "normal_price": "3.29",
+   "save": "0.79",
+   "lines": [
+    {
+     "name": "Pepsi Cola Max 6PK \u00a33.29",
+     "barcode": "4062139024902",
+     "price": "3.29",
+     "size": "330ML",
+     "picture": "img/4062139024902.jpg",
+     "photo": "pimg/4062139024902.jpg"
+    },
+    {
+     "name": "Pepsi Cherr Max 6PK 3.29",
+     "barcode": "4062139024933",
+     "price": "3.29",
+     "size": "330ML",
+     "picture": "img/4062139024933.jpg",
+     "photo": "pimg/4062139024933.jpg"
+    },
+    {
+     "name": "Pepsi Regular 6PK 3.49",
+     "barcode": "4062139024988",
+     "price": "3.49",
+     "size": "330ML",
+     "picture": "img/4062139024988.jpg",
+     "photo": "pimg/4062139024988.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4062139024902.jpg",
+    "pimg/4062139024933.jpg",
+    "pimg/4062139024988.jpg"
+   ],
+   "picture_ratios": [
+    1.734,
+    1.739,
+    1.58
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15040",
+   "source": "till",
+   "title": "Pepsi Cola Max 8 Pack \u00a34.35 and 2 more",
+   "deal": "Now \u00a32.99",
+   "normal": "\u00a33.00 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Chilled and frozen",
+   "dept_key": "chilled",
+   "picture": "pimg/4062139033423.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "330ML",
+   "barcode": "4062139033423",
+   "barcodes": [
+    "4062139033423",
+    "4062139033454",
+    "4062139033485"
+   ],
+   "items": [
+    "Pepsi Cola Max 8 Pack \u00a34.35",
+    "Pepsi Cherr Max 8PK 4.35",
+    "Pepsi Regular 8PK 4.60"
+   ],
+   "item_barcodes": [
+    "4062139033423",
+    "4062139033454",
+    "4062139033485"
+   ],
+   "headline": "Pepsi 330ML",
+   "promo_name": "Only \u00a32.99",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.99",
+   "normal_price": "3.00",
+   "save": "0.01",
+   "lines": [
+    {
+     "name": "Pepsi Cola Max 8 Pack \u00a34.35",
+     "barcode": "4062139033423",
+     "price": "3.00",
+     "size": "330ML",
+     "picture": "img/4062139033423.jpg",
+     "photo": "pimg/4062139033423.jpg"
+    },
+    {
+     "name": "Pepsi Cherr Max 8PK 4.35",
+     "barcode": "4062139033454",
+     "price": "4.35",
+     "size": "330ML",
+     "picture": "img/4062139033454.jpg",
+     "photo": "pimg/4062139033454.jpg"
+    },
+    {
+     "name": "Pepsi Regular 8PK 4.60",
+     "barcode": "4062139033485",
+     "price": "4.60",
+     "size": "330ML",
+     "picture": "img/4062139033485.jpg",
+     "photo": "pimg/4062139033485.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4062139033423.jpg",
+    "pimg/4062139033454.jpg",
+    "pimg/4062139033485.jpg"
+   ],
+   "picture_ratios": [
+    1.707,
+    1.757,
+    1.702
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15042",
+   "source": "till",
+   "title": "Pepsi Cola PM 90P and 1 more",
+   "deal": "2 for \u00a31.20",
+   "normal": "\u00a30.90 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/4062139018116.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "330ML",
+   "barcode": "4062139018116",
+   "barcodes": [
+    "4062139018116",
+    "4062139033607"
+   ],
+   "items": [
+    "Pepsi Cola PM 90P",
+    "Pepsi Cola PM 95P"
+   ],
+   "item_barcodes": [
+    "4062139018116",
+    "4062139033607"
+   ],
+   "headline": "Pepsi Cola 330ML",
+   "promo_name": "2 For \u00a31.20",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.20",
+   "normal_price": "0.90",
+   "save": "0.60",
+   "lines": [
+    {
+     "name": "Pepsi Cola PM 90P",
+     "barcode": "4062139018116",
+     "price": "0.90",
+     "size": "330ML",
+     "picture": "img/4062139018116.jpg",
+     "photo": "pimg/4062139018116.jpg"
+    },
+    {
+     "name": "Pepsi Cola PM 95P",
+     "barcode": "4062139033607",
+     "price": "0.95",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/4062139033607.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4062139018116.jpg",
+    "pimg/4062139033607.jpg"
+   ],
+   "picture_ratios": [
+    0.532,
+    0.567
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14547",
+   "source": "till",
+   "title": "Seabrook Sea Sal and 8 more",
+   "deal": "Now \u00a31.65",
+   "normal": "\u00a31.75 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5016451062110.jpg",
+   "note": "Mix and match, 9 products",
+   "pack": "6x25G",
+   "barcode": "5016451062110",
+   "barcodes": [
+    "5016451062110",
+    "5016451062127",
+    "5016451062134",
+    "5016451062141",
+    "5016451062158",
+    "5016451062172",
+    "5016451062189",
+    "5016451062196",
+    "5016451362203"
+   ],
+   "items": [
+    "Seabrook Sea Sal",
+    "Seabrook Cheese&onion 6PK",
+    "Seabrook Salt&vi",
+    "Seabrook Beefy Crinkle Cut Crisp 6 Pack",
+    "Seabrook Prawn 6",
+    "Seabrook Cream C",
+    "Seabrook Canadia",
+    "Seabrook Variety 6K",
+    "Sbrook Crin S/bacon 6PK"
+   ],
+   "item_barcodes": [
+    "5016451062110",
+    "5016451062127",
+    "5016451062134",
+    "5016451062141",
+    "5016451062158",
+    "5016451062172",
+    "5016451062189",
+    "5016451062196",
+    "5016451362203"
+   ],
+   "headline": "Seabrook Range",
+   "promo_name": "Only \u00a31.65",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.65",
+   "normal_price": "1.75",
+   "save": "0.10",
+   "lines": [
+    {
+     "name": "Seabrook Sea Sal",
+     "barcode": "5016451062110",
+     "price": "1.75",
+     "size": "6x25G",
+     "picture": "img/5016451062110.jpg",
+     "photo": "pimg/5016451062110.jpg"
+    },
+    {
+     "name": "Seabrook Cheese&onion 6PK",
+     "barcode": "5016451062127",
+     "price": "1.75",
+     "size": "6x25G",
+     "picture": "img/5016451062127.jpg",
+     "photo": "pimg/5016451062127.jpg"
+    },
+    {
+     "name": "Seabrook Salt&vi",
+     "barcode": "5016451062134",
+     "price": "1.79",
+     "size": "25G",
+     "picture": "img/5016451062134.jpg",
+     "photo": "pimg/5016451062134.jpg"
+    },
+    {
+     "name": "Seabrook Beefy Crinkle Cut Crisp 6 Pack",
+     "barcode": "5016451062141",
+     "price": "1.89",
+     "size": "6x25G",
+     "picture": "img/5016451062141.jpg",
+     "photo": "pimg/5016451062141.jpg"
+    },
+    {
+     "name": "Seabrook Prawn 6",
+     "barcode": "5016451062158",
+     "price": "1.75",
+     "size": "6x25G",
+     "picture": "img/5016451062158.jpg",
+     "photo": "pimg/5016451062158.jpg"
+    },
+    {
+     "name": "Seabrook Cream C",
+     "barcode": "5016451062172",
+     "price": "1.79",
+     "size": "6x25G",
+     "picture": "img/5016451062172.jpg",
+     "photo": "pimg/5016451062172.jpg"
+    },
+    {
+     "name": "Seabrook Canadia",
+     "barcode": "5016451062189",
+     "price": "1.49",
+     "size": "25G",
+     "picture": "img/5016451062189.jpg",
+     "photo": "pimg/5016451062189.jpg"
+    },
+    {
+     "name": "Seabrook Variety 6K",
+     "barcode": "5016451062196",
+     "price": "1.75",
+     "size": "6x25G",
+     "picture": "img/5016451062196.jpg",
+     "photo": "pimg/5016451062196.jpg"
+    },
+    {
+     "name": "Sbrook Crin S/bacon 6PK",
+     "barcode": "5016451362203",
+     "price": "1.75",
+     "size": "6x25G",
+     "picture": "img/5016451362203.jpg",
+     "photo": "pimg/5016451362203.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5016451062110.jpg",
+    "pimg/5016451062127.jpg",
+    "pimg/5016451062134.jpg"
+   ],
+   "picture_ratios": [
+    0.633,
+    0.631,
+    0.631
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15039",
+   "source": "till",
+   "title": "Tango Orange 80P and 1 more",
+   "deal": "2 for \u00a31.10",
+   "normal": "\u00a30.80 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5010102356573.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "330ML",
+   "barcode": "5010102356573",
+   "barcodes": [
+    "5010102356573",
+    "5010102356603"
+   ],
+   "items": [
+    "Tango Orange 80P",
+    "Tango Apple S/f 80P"
+   ],
+   "item_barcodes": [
+    "5010102356573",
+    "5010102356603"
+   ],
+   "headline": "Tango 330ML",
+   "promo_name": "Any 2 For \u00a31.10",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.10",
+   "normal_price": "0.80",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Tango Orange 80P",
+     "barcode": "5010102356573",
+     "price": "0.80",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5010102356573.jpg"
+    },
+    {
+     "name": "Tango Apple S/f 80P",
+     "barcode": "5010102356603",
+     "price": "0.80",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5010102356603.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010102356573.jpg",
+    "pimg/5010102356603.jpg"
+   ],
+   "picture_ratios": [
+    0.566,
+    0.566
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-14564",
+   "source": "till",
+   "title": "Tetley Decf Teabags 3.35 and 1 more",
+   "deal": "Now \u00a31.99",
+   "normal": "\u00a33.35 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/5000208002481.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "80'S",
+   "barcode": "5000208002481",
+   "barcodes": [
+    "5000208002481",
+    "5000208002535"
+   ],
+   "items": [
+    "Tetley Decf Teabags 3.35",
+    "Tetley Original 80 PM335"
+   ],
+   "item_barcodes": [
+    "5000208002481",
+    "5000208002535"
+   ],
+   "headline": "Tetley 80's",
+   "promo_name": "Only \u00a31.99",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.99",
+   "normal_price": "3.35",
+   "save": "1.36",
+   "lines": [
+    {
+     "name": "Tetley Decf Teabags 3.35",
+     "barcode": "5000208002481",
+     "price": "3.35",
+     "size": "80'S",
+     "picture": "img/5000208002481.jpg",
+     "photo": "pimg/5000208002481.jpg"
+    },
+    {
+     "name": "Tetley Original 80 PM335",
+     "barcode": "5000208002535",
+     "price": "3.35",
+     "size": "",
+     "picture": "img/5000208002535.jpg",
+     "photo": "pimg/5000208002535.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000208002481.jpg",
+    "pimg/5000208002535.jpg"
+   ],
+   "picture_ratios": [
+    1.055,
+    1.055
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-14461",
    "source": "till",
    "title": "Twiglets Original PM1.25",
@@ -14572,6 +14930,115 @@
    ],
    "picture_ratios": [
     0.791
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15045",
+   "source": "till",
+   "title": "Vimto Original PM80 330ML and 1 more",
+   "deal": "2 for \u00a31.00",
+   "normal": "\u00a30.80 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5010438023859.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "",
+   "barcode": "5010438023859",
+   "barcodes": [
+    "5010438023859",
+    "5010438023866"
+   ],
+   "items": [
+    "Vimto Original PM80 330ML",
+    "Vimto Nas 80P"
+   ],
+   "item_barcodes": [
+    "5010438023859",
+    "5010438023866"
+   ],
+   "headline": "Vimto 330ML",
+   "promo_name": "Any 2 For \u00a31.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "0.80",
+   "save": "0.60",
+   "lines": [
+    {
+     "name": "Vimto Original PM80 330ML",
+     "barcode": "5010438023859",
+     "price": "0.80",
+     "size": "",
+     "picture": "img/5010438023859.jpg",
+     "photo": "pimg/5010438023859.jpg"
+    },
+    {
+     "name": "Vimto Nas 80P",
+     "barcode": "5010438023866",
+     "price": "0.80",
+     "size": "330ML",
+     "picture": "",
+     "photo": "pimg/5010438023866.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010438023859.jpg",
+    "pimg/5010438023866.jpg"
+   ],
+   "picture_ratios": [
+    0.539,
+    0.551
+   ],
+   "photo_source": "Parfetts, Appy Shop"
+  },
+  {
+   "id": "till-14568",
+   "source": "till",
+   "title": "Weetabix 24 Biscu PM3.69",
+   "deal": "Now \u00a32.99",
+   "normal": "\u00a33.69 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-10-26T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/5010029228922.jpg",
+   "note": "",
+   "pack": "24'S",
+   "barcode": "5010029228922",
+   "barcodes": [
+    "5010029228922"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Weetabix 24 Biscu 24's",
+   "promo_name": "Only \u00a32.99",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.99",
+   "normal_price": "3.69",
+   "save": "0.70",
+   "lines": [
+    {
+     "name": "Weetabix 24 Biscu PM3.69",
+     "barcode": "5010029228922",
+     "price": "3.69",
+     "size": "24'S",
+     "picture": "img/5010029228922.jpg",
+     "photo": "pimg/5010029228922.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010029228922.jpg"
+   ],
+   "picture_ratios": [
+    1.303
    ],
    "photo_source": "Parfetts"
   },
@@ -15284,177 +15751,89 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-15160",
+   "id": "till-15034",
    "source": "till",
-   "title": "Buzz Ballz Berry Cherry and 11 more",
-   "deal": "Now \u00a33.99",
-   "normal": "\u00a34.49 each",
+   "title": "Barr Cola \u00a31.49/2f \u00a32.70 and 3 more",
+   "deal": "2 for \u00a32.70",
+   "normal": "\u00a31.49 each",
    "end": null,
    "end_iso": null,
-   "start_iso": "2026-11-27T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/1210000107602.jpg",
-   "note": "Mix and match, 12 products",
-   "pack": "",
-   "barcode": "1210000107602",
+   "start_iso": "2026-11-16T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5000382132509.jpg",
+   "note": "Mix and match, 4 products",
+   "pack": "2LTR",
+   "barcode": "5000382132509",
    "barcodes": [
-    "1210000107602",
-    "1210000107923",
-    "1210000108173",
-    "5010153873685",
-    "5024993733207",
-    "5410228292081",
-    "850035474006",
-    "850035474037",
-    "850035474051",
-    "850035474068",
-    "850035474464",
-    "8712000050115"
+    "5000382132509",
+    "5000382132523",
+    "5000382132561",
+    "5000382132585"
    ],
    "items": [
-    "Buzz Ballz Berry Cherry",
-    "Buzz Ballz World Cup Lto",
-    "Buzzballz Cranblaster",
-    "Carlsberg Pilsner 440ML",
-    "Wkd Blue 4 Pack PM \u00a34.99",
-    "Corona Cero 4 Pack Nrb",
-    "Buzzballz Lime Rita",
-    "Buzzballz Choc Tease",
-    "Buzzballz Lotta Colada",
-    "Buzzball Espress Martini",
-    "Buzzball Passionfruit Martini",
-    "Heineken 4PK 0.0"
+    "Barr Cola \u00a31.49/2f \u00a32.70",
+    "B Diet Cola 1.49 2/\u00a32.70",
+    "Barr Lemonad 1.49/2F2.70",
+    "B Diet Lemon 1.49/2F2.70"
    ],
    "item_barcodes": [
-    "1210000107602",
-    "1210000107923",
-    "1210000108173",
-    "5010153873685",
-    "5024993733207",
-    "5410228292081",
-    "850035474006",
-    "850035474037",
-    "850035474051",
-    "850035474068",
-    "850035474464",
-    "8712000050115"
+    "5000382132509",
+    "5000382132523",
+    "5000382132561",
+    "5000382132585"
    ],
-   "headline": "Buzz, Buzzballz And More",
-   "promo_name": "Only 3.99 For Rewards Cou",
-   "kind": "price",
-   "qty": 1,
+   "headline": "Barr And More 2LTR",
+   "promo_name": "Any 2 For \u00a32.70",
+   "kind": "multi",
+   "qty": 2,
    "free_qty": 0,
-   "price": "3.99",
-   "normal_price": "4.49",
-   "save": "0.50",
+   "price": "2.70",
+   "normal_price": "1.49",
+   "save": "0.28",
    "lines": [
     {
-     "name": "Buzz Ballz Berry Cherry",
-     "barcode": "1210000107602",
-     "price": "4.49",
-     "size": "",
-     "picture": "img/1210000107602.jpg",
-     "photo": "pimg/1210000107602.jpg"
+     "name": "Barr Cola \u00a31.49/2f \u00a32.70",
+     "barcode": "5000382132509",
+     "price": "1.49",
+     "size": "2LTR",
+     "picture": "img/5000382132509.jpg",
+     "photo": "pimg/5000382132509.jpg"
     },
     {
-     "name": "Buzz Ballz World Cup Lto",
-     "barcode": "1210000107923",
-     "price": "4.49",
-     "size": "",
-     "picture": "img/1210000107923.jpg",
-     "photo": "pimg/1210000107923.jpg"
+     "name": "B Diet Cola 1.49 2/\u00a32.70",
+     "barcode": "5000382132523",
+     "price": "1.49",
+     "size": "2LTR",
+     "picture": "",
+     "photo": "pimg/5000382132523.jpg"
     },
     {
-     "name": "Buzzballz Cranblaster",
-     "barcode": "1210000108173",
-     "price": "4.49",
-     "size": "1",
-     "picture": "img/1210000108173.jpg",
-     "photo": "pimg/1210000108173.jpg"
+     "name": "Barr Lemonad 1.49/2F2.70",
+     "barcode": "5000382132561",
+     "price": "1.49",
+     "size": "2LTR",
+     "picture": "",
+     "photo": "pimg/5000382132561.jpg"
     },
     {
-     "name": "Carlsberg Pilsner 440ML",
-     "barcode": "5010153873685",
-     "price": "5.25",
-     "size": "1",
-     "picture": "img/5010153873685.jpg",
-     "photo": "pimg/5010153873685.jpg"
-    },
-    {
-     "name": "Wkd Blue 4 Pack PM \u00a34.99",
-     "barcode": "5024993733207",
-     "price": "4.99",
-     "size": "275ML",
-     "picture": "img/5024993733207.jpg",
-     "photo": "pimg/5024993733207.jpg"
-    },
-    {
-     "name": "Corona Cero 4 Pack Nrb",
-     "barcode": "5410228292081",
-     "price": "4.49",
-     "size": "330ML",
-     "picture": "img/5410228292081.jpg",
-     "photo": "pimg/5410228292081.jpg"
-    },
-    {
-     "name": "Buzzballz Lime Rita",
-     "barcode": "850035474006",
-     "price": "4.49",
-     "size": "200ML",
-     "picture": "img/850035474006.jpg",
-     "photo": "pimg/850035474006.jpg"
-    },
-    {
-     "name": "Buzzballz Choc Tease",
-     "barcode": "850035474037",
-     "price": "4.49",
-     "size": "",
-     "picture": "img/850035474037.jpg",
-     "photo": "pimg/850035474037.jpg"
-    },
-    {
-     "name": "Buzzballz Lotta Colada",
-     "barcode": "850035474051",
-     "price": "4.49",
-     "size": "200ML",
-     "picture": "img/850035474051.jpg",
-     "photo": "pimg/850035474051.jpg"
-    },
-    {
-     "name": "Buzzball Espress Martini",
-     "barcode": "850035474068",
-     "price": "4.49",
-     "size": "",
-     "picture": "img/850035474068.jpg",
-     "photo": "pimg/850035474068.jpg"
-    },
-    {
-     "name": "Buzzball Passionfruit Martini",
-     "barcode": "850035474464",
-     "price": "4.49",
-     "size": "",
-     "picture": "img/850035474464.jpg",
-     "photo": "pimg/850035474464.jpg"
-    },
-    {
-     "name": "Heineken 4PK 0.0",
-     "barcode": "8712000050115",
-     "price": "4.50",
-     "size": "330ML",
-     "picture": "img/8712000050115.jpg",
-     "photo": "pimg/8712000050115.jpg"
+     "name": "B Diet Lemon 1.49/2F2.70",
+     "barcode": "5000382132585",
+     "price": "1.49",
+     "size": "2LTR",
+     "picture": "",
+     "photo": "pimg/5000382132585.jpg"
     }
    ],
    "pictures": [
-    "pimg/1210000107602.jpg",
-    "pimg/1210000107923.jpg",
-    "pimg/1210000108173.jpg"
+    "pimg/5000382132509.jpg",
+    "pimg/5000382132523.jpg",
+    "pimg/5000382132561.jpg"
    ],
    "picture_ratios": [
-    0.976,
-    0.976,
-    0.952
+    0.32,
+    0.32,
+    0.309
    ],
    "photo_source": "Parfetts, Bestway, Appy Shop"
   },
@@ -16548,52 +16927,6 @@
    "pictures": [],
    "picture_ratios": [],
    "photo_source": ""
-  },
-  {
-   "id": "till-14624",
-   "source": "till",
-   "title": "Kit Kat Formula 1 Car",
-   "deal": "3 for \u00a31.00",
-   "normal": "\u00a30.60 each",
-   "end": null,
-   "end_iso": null,
-   "start_iso": "2026-11-06T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/8000300440881.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "8000300440881",
-   "barcodes": [
-    "8000300440881"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Kit Kat Formula 1 Car",
-   "promo_name": "3 For \u00a31.00",
-   "kind": "multi",
-   "qty": 3,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "0.60",
-   "save": "0.80",
-   "lines": [
-    {
-     "name": "Kit Kat Formula 1 Car",
-     "barcode": "8000300440881",
-     "price": "0.60",
-     "size": "",
-     "picture": "img/8000300440881.jpg",
-     "photo": "pimg/8000300440881.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/8000300440881.jpg"
-   ],
-   "picture_ratios": [
-    1.074
-   ],
-   "photo_source": "Parfetts"
   },
   {
    "id": "till-14454",
@@ -17776,52 +18109,6 @@
     0.367,
     1.388,
     1.388
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15144",
-   "source": "till",
-   "title": "Smirnoff Crush Mango & Peach",
-   "deal": "Now \u00a32.49",
-   "normal": "\u00a33.49 each",
-   "end": null,
-   "end_iso": null,
-   "start_iso": "2026-11-18T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/5410316970518.jpg",
-   "note": "",
-   "pack": "440ML",
-   "barcode": "5410316970518",
-   "barcodes": [
-    "5410316970518"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Smirnoff Crush Mango & Peach 440ML",
-   "promo_name": "Only 2.49 Mango & Peach",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "2.49",
-   "normal_price": "3.49",
-   "save": "1.00",
-   "lines": [
-    {
-     "name": "Smirnoff Crush Mango & Peach",
-     "barcode": "5410316970518",
-     "price": "3.49",
-     "size": "440ML",
-     "picture": "img/5410316970518.jpg",
-     "photo": "pimg/5410316970518.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5410316970518.jpg"
-   ],
-   "picture_ratios": [
-    0.434
    ],
    "photo_source": "Parfetts"
   },
