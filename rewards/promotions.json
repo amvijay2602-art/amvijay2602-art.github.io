@@ -1,6 +1,6 @@
 {
- "updated": "7 December 2026, 11:17am",
- "updated_iso": "2026-12-07T11:17:07+00:00",
+ "updated": "7 December 2026, 12:16pm",
+ "updated_iso": "2026-12-07T12:16:22+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -466,7 +466,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "img/9311220010566.jpg",
+   "picture": "pimg/9311220010566.jpg",
    "note": "Mix and match, 7 products",
    "pack": "75CL",
    "barcode": "9311220010566",
@@ -512,7 +512,7 @@
      "price": "11.99",
      "size": "75CL",
      "picture": "img/9311220010566.jpg",
-     "photo": ""
+     "photo": "pimg/9311220010566.jpg"
     },
     {
      "name": "19 Crimes Red",
@@ -520,7 +520,7 @@
      "price": "11.99",
      "size": "75CL",
      "picture": "img/9311220004343.jpg",
-     "photo": ""
+     "photo": "pimg/9311220004343.jpg"
     },
     {
      "name": "19 Crimes Cab Sauvignon",
@@ -528,7 +528,7 @@
      "price": "11.99",
      "size": "75CL",
      "picture": "img/9311220005517.jpg",
-     "photo": ""
+     "photo": "pimg/9311220005517.jpg"
     },
     {
      "name": "19 Crimes Sauv B",
@@ -536,7 +536,7 @@
      "price": "8.99",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9311220006057.jpg"
     },
     {
      "name": "19 Crimes Chardonnay",
@@ -544,7 +544,7 @@
      "price": "10.49",
      "size": "75CL",
      "picture": "img/9311220005685.jpg",
-     "photo": ""
+     "photo": "pimg/9311220005685.jpg"
     },
     {
      "name": "19 Crimes Rose",
@@ -552,7 +552,7 @@
      "price": "9.99",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9311220011112.jpg"
     },
     {
      "name": "19 Crimes Tempranillo",
@@ -560,12 +560,20 @@
      "price": "11.99",
      "size": "75CL",
      "picture": "img/9311220012447.jpg",
-     "photo": ""
+     "photo": "pimg/9311220012447.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/9311220010566.jpg",
+    "pimg/9311220004343.jpg",
+    "pimg/9311220005517.jpg"
+   ],
+   "picture_ratios": [
+    0.269,
+    0.269,
+    0.269
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15357",
@@ -1110,7 +1118,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Snacks",
    "dept_key": "snacks",
-   "picture": "pimg/8445291883253.jpg",
+   "picture": "pimg/8445292848282.jpg",
    "note": "Mix and match, 4 products",
    "pack": "90G",
    "barcode": "8445292848282",
@@ -1147,7 +1155,7 @@
      "price": "1.50",
      "size": "90G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8445292848282.jpg"
     },
     {
      "name": "Aero Giant Orange \u00a31.50",
@@ -1155,7 +1163,7 @@
      "price": "1.50",
      "size": "90G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8445292848466.jpg"
     },
     {
      "name": "Aero Giant P/mint Pm?1.50",
@@ -1163,7 +1171,7 @@
      "price": "1.50",
      "size": "",
      "picture": "img/8445292847988.jpg",
-     "photo": ""
+     "photo": "pimg/8445292847988.jpg"
     },
     {
      "name": "Aero Milkybar Bloc \u00a31.50",
@@ -1175,10 +1183,14 @@
     }
    ],
    "pictures": [
-    "pimg/8445291883253.jpg"
+    "pimg/8445292848282.jpg",
+    "pimg/8445292848466.jpg",
+    "pimg/8445292847988.jpg"
    ],
    "picture_ratios": [
-    1.859
+    1.856,
+    1.856,
+    1.856
    ],
    "photo_source": "Parfetts"
   },
@@ -1193,7 +1205,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Snacks",
    "dept_key": "snacks",
-   "picture": "img/8445292847940.jpg",
+   "picture": "pimg/8445292847940.jpg",
    "note": "Mix and match, 4 products",
    "pack": "80G",
    "barcode": "8445292847940",
@@ -1230,7 +1242,7 @@
      "price": "1.50",
      "size": "80G",
      "picture": "img/8445292847940.jpg",
-     "photo": ""
+     "photo": "pimg/8445292847940.jpg"
     },
     {
      "name": "Aero Bubb Caramel \u00a31.50",
@@ -1238,7 +1250,7 @@
      "price": "1.50",
      "size": "80G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8445292848107.jpg"
     },
     {
      "name": "Nestle Munchies \u00a31.50",
@@ -1246,7 +1258,7 @@
      "price": "1.50",
      "size": "81G",
      "picture": "img/8445292848244.jpg",
-     "photo": ""
+     "photo": "pimg/8445292848244.jpg"
     },
     {
      "name": "M/bar Gnt/buttn Bag 1.50",
@@ -1254,12 +1266,20 @@
      "price": "1.50",
      "size": "85G",
      "picture": "img/8445292847803.jpg",
-     "photo": ""
+     "photo": "pimg/8445292847803.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/8445292847940.jpg",
+    "pimg/8445292848107.jpg",
+    "pimg/8445292848244.jpg"
+   ],
+   "picture_ratios": [
+    0.727,
+    0.727,
+    0.82
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15350",
@@ -2325,7 +2345,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "img/18341751109.jpg",
+   "picture": "pimg/18341751109.jpg",
    "note": "Mix and match, 8 products",
    "pack": "75CL",
    "barcode": "18341751109",
@@ -2374,7 +2394,7 @@
      "price": "9.49",
      "size": "75CL",
      "picture": "img/18341751109.jpg",
-     "photo": ""
+     "photo": "pimg/18341751109.jpg"
     },
     {
      "name": "Barefoot Pink Pinot Grigio",
@@ -2398,7 +2418,7 @@
      "price": "7.49",
      "size": "75CL",
      "picture": "img/18341751017.jpg",
-     "photo": ""
+     "photo": "pimg/18341751017.jpg"
     },
     {
      "name": "Barefoot Buttery",
@@ -2422,7 +2442,7 @@
      "price": "9.49",
      "size": "75CL",
      "picture": "img/18341751024.jpg",
-     "photo": ""
+     "photo": "pimg/18341751024.jpg"
     },
     {
      "name": "Barefoot Jammy Red",
@@ -2433,9 +2453,17 @@
      "photo": ""
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/18341751109.jpg",
+    "pimg/18341751017.jpg",
+    "pimg/18341751024.jpg"
+   ],
+   "picture_ratios": [
+    0.297,
+    0.297,
+    0.309
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-15271",
@@ -2505,7 +2533,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "img/18341751062.jpg",
+   "picture": "pimg/18341751062.jpg",
    "note": "",
    "pack": "75CL",
    "barcode": "18341751062",
@@ -2529,12 +2557,16 @@
      "price": "7.49",
      "size": "75CL",
      "picture": "img/18341751062.jpg",
-     "photo": ""
+     "photo": "pimg/18341751062.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/18341751062.jpg"
+   ],
+   "picture_ratios": [
+    0.297
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-15292",
@@ -2850,7 +2882,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Snacks",
    "dept_key": "snacks",
-   "picture": "pimg/5901888026661.jpg",
+   "picture": "pimg/8690146186533.jpg",
    "note": "Mix and match, 18 products",
    "pack": "",
    "barcode": "8690146186533",
@@ -2917,7 +2949,7 @@
      "price": "1.00",
      "size": "",
      "picture": "img/8690146186533.jpg",
-     "photo": ""
+     "photo": "pimg/8690146186533.jpg"
     },
     {
      "name": "Bebeto Weenie Worms PM \u00a31 150G",
@@ -2933,7 +2965,7 @@
      "price": "1.00",
      "size": "140G",
      "picture": "img/8690146186526.jpg",
-     "photo": ""
+     "photo": "pimg/8690146186526.jpg"
     },
     {
      "name": "Beb S/berry Pencils \u00a31",
@@ -2941,7 +2973,7 @@
      "price": "1.00",
      "size": "160G",
      "picture": "img/8690146168690.jpg",
-     "photo": ""
+     "photo": "pimg/8690146168690.jpg"
     },
     {
      "name": "Bebeto B/g Twist PM1.00",
@@ -2973,7 +3005,7 @@
      "price": "1.00",
      "size": "140G",
      "picture": "img/8690146186595.jpg",
-     "photo": ""
+     "photo": "pimg/8690146186595.jpg"
     },
     {
      "name": "Beb Raspb/ban Pencils \u00a31",
@@ -2989,7 +3021,7 @@
      "price": "1.00",
      "size": "160G",
      "picture": "img/8690146168737.jpg",
-     "photo": ""
+     "photo": "pimg/8690146168737.jpg"
     },
     {
      "name": "Barratt Mini Flumps \u00a31.15",
@@ -3057,14 +3089,14 @@
     }
    ],
    "pictures": [
+    "pimg/8690146186533.jpg",
     "pimg/5901888026661.jpg",
-    "pimg/5010511481606.jpg",
-    "pimg/5010511482290.jpg"
+    "pimg/8690146186526.jpg"
    ],
    "picture_ratios": [
+    0.455,
     0.808,
-    0.576,
-    0.778
+    0.364
    ],
    "photo_source": "Parfetts"
   },
@@ -3678,7 +3710,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "",
+   "picture": "pimg/8594403704921.jpg",
    "note": "",
    "pack": "500ML",
    "barcode": "8594403704921",
@@ -3702,12 +3734,16 @@
      "price": "6.49",
      "size": "500ML",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8594403704921.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/8594403704921.jpg"
+   ],
+   "picture_ratios": [
+    0.773
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15204",
@@ -4079,7 +4115,7 @@
      "price": "23.99",
      "size": "",
      "picture": "img/850035474518.jpg",
-     "photo": ""
+     "photo": "pimg/850035474518.jpg"
     },
     {
      "name": "Buzzbal Berry Cherr Bigg",
@@ -4095,7 +4131,7 @@
      "price": "23.99",
      "size": "1.75LT",
      "picture": "img/850035474495.jpg",
-     "photo": ""
+     "photo": "pimg/850035474495.jpg"
     },
     {
      "name": "Buzzbal Choc Tease Bigg",
@@ -4103,7 +4139,7 @@
      "price": "23.99",
      "size": "1.75LT",
      "picture": "img/850035474532.jpg",
-     "photo": ""
+     "photo": "pimg/850035474532.jpg"
     },
     {
      "name": "Buzzbal Melon Citrus Big",
@@ -4116,13 +4152,13 @@
    ],
    "pictures": [
     "pimg/1210000109422.jpg",
-    "pimg/1210000107626.jpg",
-    "pimg/1210000108821.jpg"
+    "pimg/850035474518.jpg",
+    "pimg/1210000107626.jpg"
    ],
    "picture_ratios": [
     0.83,
-    0.797,
-    0.834
+    0.798,
+    0.797
    ],
    "photo_source": "Parfetts"
   },
@@ -5720,7 +5756,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Grocery",
    "dept_key": "grocery",
-   "picture": "img/8714100536186.jpg",
+   "picture": "pimg/8714100536186.jpg",
    "note": "Mix and match, 5 products",
    "pack": "165G",
    "barcode": "8714100536186",
@@ -5760,7 +5796,7 @@
      "price": "1.79",
      "size": "165G",
      "picture": "img/8714100536186.jpg",
-     "photo": ""
+     "photo": "pimg/8714100536186.jpg"
     },
     {
      "name": "Colmans Bramley",
@@ -5768,7 +5804,7 @@
      "price": "1.79",
      "size": "155G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8714100535516.jpg"
     },
     {
      "name": "Colmans Seafood",
@@ -5776,7 +5812,7 @@
      "price": "1.35",
      "size": "155G",
      "picture": "img/8714100535301.jpg",
-     "photo": ""
+     "photo": "pimg/8714100535301.jpg"
     },
     {
      "name": "Colmans Horserad",
@@ -5784,7 +5820,7 @@
      "price": "1.99",
      "size": "136G",
      "picture": "img/8714100536209.jpg",
-     "photo": ""
+     "photo": "pimg/8714100536209.jpg"
     },
     {
      "name": "Colmans Tartar S",
@@ -5792,12 +5828,20 @@
      "price": "1.99",
      "size": "144G",
      "picture": "img/8714100536148.jpg",
-     "photo": ""
+     "photo": "pimg/8714100536148.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/8714100536186.jpg",
+    "pimg/8714100535516.jpg",
+    "pimg/8714100535301.jpg"
+   ],
+   "picture_ratios": [
+    0.983,
+    0.728,
+    0.983
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15345",
@@ -5810,7 +5854,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Chilled and frozen",
    "dept_key": "chilled",
-   "picture": "pimg/5000147025237.jpg",
+   "picture": "pimg/8720182704009.jpg",
    "note": "Mix and match, 6 products",
    "pack": "",
    "barcode": "8720182704009",
@@ -5853,7 +5897,7 @@
      "price": "1.09",
      "size": "",
      "picture": "img/8720182704009.jpg",
-     "photo": ""
+     "photo": "pimg/8720182704009.jpg"
     },
     {
      "name": "Col Mix Parsley Sau1.09",
@@ -5861,7 +5905,7 @@
      "price": "1.09",
      "size": "",
      "picture": "img/8720182704054.jpg",
-     "photo": ""
+     "photo": "pimg/8720182704054.jpg"
     },
     {
      "name": "Col Mix Chilli Con 1.09",
@@ -5869,7 +5913,7 @@
      "price": "1.09",
      "size": "50G",
      "picture": "img/8720182742261.jpg",
-     "photo": ""
+     "photo": "pimg/8720182742261.jpg"
     },
     {
      "name": "Colmans Mix Sheps Pie PM109",
@@ -5877,7 +5921,7 @@
      "price": "1.09",
      "size": "1",
      "picture": "img/8720182728715.jpg",
-     "photo": ""
+     "photo": "pimg/8720182728715.jpg"
     },
     {
      "name": "Colmans Mix Saus Cass PM109",
@@ -5885,7 +5929,7 @@
      "price": "1.09",
      "size": "1",
      "picture": "img/8720182713339.jpg",
-     "photo": ""
+     "photo": "pimg/8720182713339.jpg"
     },
     {
      "name": "Colmans Onion Po",
@@ -5897,10 +5941,14 @@
     }
    ],
    "pictures": [
-    "pimg/5000147025237.jpg"
+    "pimg/8720182704009.jpg",
+    "pimg/8720182704054.jpg",
+    "pimg/8720182742261.jpg"
    ],
    "picture_ratios": [
-    0.704
+    0.701,
+    0.701,
+    0.699
    ],
    "photo_source": "Parfetts"
   },
@@ -7592,7 +7640,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Household",
    "dept_key": "household",
-   "picture": "img/5000158065888.jpg",
+   "picture": "pimg/5000158065888.jpg",
    "note": "",
    "pack": "150ML",
    "barcode": "5000158065888",
@@ -7616,12 +7664,16 @@
      "price": "6.99",
      "size": "150ML",
      "picture": "img/5000158065888.jpg",
-     "photo": ""
+     "photo": "pimg/5000158065888.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/5000158065888.jpg"
+   ],
+   "picture_ratios": [
+    0.456
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-15185",
@@ -7995,7 +8047,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "img/5000289939898.jpg",
+   "picture": "pimg/5000289939898.jpg",
    "note": "",
    "pack": "35CL",
    "barcode": "5000289939898",
@@ -8019,12 +8071,16 @@
      "price": "18.19",
      "size": "35CL",
      "picture": "img/5000289939898.jpg",
-     "photo": ""
+     "photo": "pimg/5000289939898.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/5000289939898.jpg"
+   ],
+   "picture_ratios": [
+    0.337
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-15244",
@@ -8448,7 +8504,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Grocery",
    "dept_key": "grocery",
-   "picture": "img/8720182658241.jpg",
+   "picture": "pimg/8720182658241.jpg",
    "note": "Mix and match, 2 products",
    "pack": "",
    "barcode": "8720182658241",
@@ -8479,7 +8535,7 @@
      "price": "2.99",
      "size": "",
      "picture": "img/8720182658241.jpg",
-     "photo": ""
+     "photo": "pimg/8720182658241.jpg"
     },
     {
      "name": "H/man Lght Mayo Jar 2.99",
@@ -8487,12 +8543,18 @@
      "price": "2.99",
      "size": "400G",
      "picture": "img/8720182661005.jpg",
-     "photo": ""
+     "photo": "pimg/8720182661005.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/8720182658241.jpg",
+    "pimg/8720182661005.jpg"
+   ],
+   "picture_ratios": [
+    0.543,
+    1.083
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15237",
@@ -8505,7 +8567,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "",
+   "picture": "pimg/3245990819103.jpg",
    "note": "",
    "pack": "35CL",
    "barcode": "3245990819103",
@@ -8529,12 +8591,16 @@
      "price": "22.99",
      "size": "35CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/3245990819103.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/3245990819103.jpg"
+   ],
+   "picture_ratios": [
+    0.417
+   ],
+   "photo_source": "Appy Shop"
   },
   {
    "id": "till-15218",
@@ -11901,7 +11967,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Snacks",
    "dept_key": "snacks",
-   "picture": "pimg/8445292847766.jpg",
+   "picture": "pimg/8445292913348.jpg",
    "note": "Mix and match, 2 products",
    "pack": "31GM",
    "barcode": "8445292913348",
@@ -11932,7 +11998,7 @@
      "price": "1.65",
      "size": "31GM",
      "picture": "img/8445292913348.jpg",
-     "photo": ""
+     "photo": "pimg/8445292913348.jpg"
     },
     {
      "name": "Kit Kat Ch/mil 4PK \u00a31.65",
@@ -11944,9 +12010,11 @@
     }
    ],
    "pictures": [
+    "pimg/8445292913348.jpg",
     "pimg/8445292847766.jpg"
    ],
    "picture_ratios": [
+    1.123,
     1.198
    ],
    "photo_source": "Parfetts"
@@ -12300,7 +12368,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "img/9311789002026.jpg",
+   "picture": "pimg/9311789002026.jpg",
    "note": "Mix and match, 6 products",
    "pack": "75CL",
    "barcode": "9311789002026",
@@ -12343,7 +12411,7 @@
      "price": "8.99",
      "size": "75CL",
      "picture": "img/9311789002026.jpg",
-     "photo": ""
+     "photo": "pimg/9311789002026.jpg"
     },
     {
      "name": "Oxford Landing Sauv Blanc",
@@ -12351,7 +12419,7 @@
      "price": "8.99",
      "size": "75CL",
      "picture": "img/9311789392219.jpg",
-     "photo": ""
+     "photo": "pimg/9311789392219.jpg"
     },
     {
      "name": "Oxford Landing Chardonna",
@@ -12359,7 +12427,7 @@
      "price": "8.49",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9311789008837.jpg"
     },
     {
      "name": "Oxford Landing Cab Sauvi",
@@ -12367,7 +12435,7 @@
      "price": "8.49",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9311789008905.jpg"
     },
     {
      "name": "Oxford Landing M",
@@ -12375,7 +12443,7 @@
      "price": "8.79",
      "size": "75CL",
      "picture": "img/9311789563466.jpg",
-     "photo": ""
+     "photo": "pimg/9311789563466.jpg"
     },
     {
      "name": "Oxford Landing Shiraz",
@@ -12383,12 +12451,20 @@
      "price": "8.99",
      "size": "75cL",
      "picture": "img/9311789008882.jpg",
-     "photo": ""
+     "photo": "pimg/9311789008882.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/9311789002026.jpg",
+    "pimg/9311789392219.jpg",
+    "pimg/9311789008837.jpg"
+   ],
+   "picture_ratios": [
+    0.287,
+    0.273,
+    0.285
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15269",
@@ -12401,7 +12477,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "pimg/9414416106262.jpg",
+   "picture": "pimg/9415549802601.jpg",
    "note": "Mix and match, 8 products",
    "pack": "75CL",
    "barcode": "9415549802601",
@@ -12450,7 +12526,7 @@
      "price": "10.99",
      "size": "75CL",
      "picture": "img/9415549802601.jpg",
-     "photo": ""
+     "photo": "pimg/9415549802601.jpg"
     },
     {
      "name": "Oyster Bay Pinot",
@@ -12458,7 +12534,7 @@
      "price": "10.65",
      "size": "75CL",
      "picture": "img/9415549816608.jpg",
-     "photo": ""
+     "photo": "pimg/9415549816608.jpg"
     },
     {
      "name": "Oyster Bay Merlo",
@@ -12466,7 +12542,7 @@
      "price": "10.99",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9415549814635.jpg"
     },
     {
      "name": "Oyster Bay Chard",
@@ -12474,7 +12550,7 @@
      "price": "10.99",
      "size": "75CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/9415549801604.jpg"
     },
     {
      "name": "Vil/mar Bin Blush Sauv",
@@ -12510,14 +12586,14 @@
     }
    ],
    "pictures": [
-    "pimg/9414416106262.jpg",
-    "pimg/9414416501876.jpg",
-    "pimg/9414416508356.jpg"
+    "pimg/9415549802601.jpg",
+    "pimg/9415549816608.jpg",
+    "pimg/9415549814635.jpg"
    ],
    "picture_ratios": [
-    0.293,
-    0.293,
-    0.293
+    0.296,
+    0.296,
+    0.269
    ],
    "photo_source": "Parfetts"
   },
@@ -12532,7 +12608,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Grocery",
    "dept_key": "grocery",
-   "picture": "img/8720608036714.jpg",
+   "picture": "pimg/8720608036714.jpg",
    "note": "Mix and match, 2 products",
    "pack": "80'S",
    "barcode": "8720608036714",
@@ -12563,7 +12639,7 @@
      "price": "3.29",
      "size": "80'S",
      "picture": "img/8720608036714.jpg",
-     "photo": ""
+     "photo": "pimg/8720608036714.jpg"
     },
     {
      "name": "PG TIP Decaf Teabags3.29",
@@ -12571,12 +12647,18 @@
      "price": "3.29",
      "size": "",
      "picture": "img/8720608036790.jpg",
-     "photo": ""
+     "photo": "pimg/8720608036790.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/8720608036714.jpg",
+    "pimg/8720608036790.jpg"
+   ],
+   "picture_ratios": [
+    1.142,
+    1.142
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15378",
@@ -13734,7 +13816,7 @@
      "price": "3.29",
      "size": "630ML",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8850999025315.jpg"
     },
     {
      "name": "Becks 4% 660ML",
@@ -13758,7 +13840,7 @@
      "price": "2.19",
      "size": "500ML",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/8594403153125.jpg"
     },
     {
      "name": "Birra Moretti Sdm Nrb",
@@ -13872,7 +13954,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Snacks",
    "dept_key": "snacks",
-   "picture": "img/96207819.jpg",
+   "picture": "pimg/96207819.jpg",
    "note": "Mix and match, 4 products",
    "pack": "",
    "barcode": "96207819",
@@ -13909,7 +13991,7 @@
      "price": "0.60",
      "size": "",
      "picture": "img/96207819.jpg",
-     "photo": ""
+     "photo": "pimg/96207819.jpg"
     },
     {
      "name": "Polo S/f Tube 60P",
@@ -13917,7 +13999,7 @@
      "price": "0.60",
      "size": "34G",
      "picture": "img/96207826.jpg",
-     "photo": ""
+     "photo": "pimg/96207826.jpg"
     },
     {
      "name": "Polo S/f Berry Tube",
@@ -13925,7 +14007,7 @@
      "price": "0.65",
      "size": "33.4G",
      "picture": "img/96215524.jpg",
-     "photo": ""
+     "photo": "pimg/96215524.jpg"
     },
     {
      "name": "Polo S/f Xtra Strng Tube",
@@ -13933,12 +14015,20 @@
      "price": "0.60",
      "size": "33.4G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/96214350.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/96207819.jpg",
+    "pimg/96207826.jpg",
+    "pimg/96215524.jpg"
+   ],
+   "picture_ratios": [
+    1.347,
+    1.344,
+    1.347
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15189",
@@ -14138,7 +14228,7 @@
      "price": "1.59",
      "size": "410G",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/5000232040824.jpg"
     },
     {
      "name": "P/apple Slice In J 1.59",
@@ -14167,7 +14257,7 @@
     0.624,
     0.624
    ],
-   "photo_source": "Parfetts"
+   "photo_source": "Parfetts, Appy Shop"
   },
   {
    "id": "till-15317",
@@ -14608,7 +14698,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Soft drinks",
    "dept_key": "soft_drinks",
-   "picture": "img/90497285.jpg",
+   "picture": "pimg/90497285.jpg",
    "note": "Mix and match, 8 products",
    "pack": "",
    "barcode": "90497285",
@@ -14657,7 +14747,7 @@
      "price": "2.80",
      "size": "",
      "picture": "img/90497285.jpg",
-     "photo": ""
+     "photo": "pimg/90497285.jpg"
     },
     {
      "name": "Red Bull Peach",
@@ -14665,7 +14755,7 @@
      "price": "2.80",
      "size": "",
      "picture": "img/90497254.jpg",
-     "photo": ""
+     "photo": "pimg/90497254.jpg"
     },
     {
      "name": "Red Bull Coconut PM280 S/e",
@@ -14673,7 +14763,7 @@
      "price": "2.80",
      "size": "",
      "picture": "img/90497278.jpg",
-     "photo": ""
+     "photo": "pimg/90497278.jpg"
     },
     {
      "name": "Red Bull Summer PM2.80",
@@ -14681,7 +14771,7 @@
      "price": "2.80",
      "size": "",
      "picture": "img/90493768.jpg",
-     "photo": ""
+     "photo": "pimg/90493768.jpg"
     },
     {
      "name": "Red Bull Spr Chrry ?2.80",
@@ -14689,7 +14779,7 @@
      "price": "2.80",
      "size": "1",
      "picture": "img/90493751.jpg",
-     "photo": ""
+     "photo": "pimg/90493751.jpg"
     },
     {
      "name": "Red Bull Winter 2026 PM280",
@@ -14697,7 +14787,7 @@
      "price": "2.80",
      "size": "1",
      "picture": "img/90496929.jpg",
-     "photo": ""
+     "photo": "pimg/90496929.jpg"
     },
     {
      "name": "Red Bull Energy PM280",
@@ -14705,7 +14795,7 @@
      "price": "2.80",
      "size": "1",
      "picture": "img/90493577.jpg",
-     "photo": ""
+     "photo": "pimg/90493577.jpg"
     },
     {
      "name": "Red Bull En Sugar Free PM265",
@@ -14713,12 +14803,20 @@
      "price": "2.65",
      "size": "1",
      "picture": "img/90493744.jpg",
-     "photo": ""
+     "photo": "pimg/90493744.jpg"
     }
    ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
+   "pictures": [
+    "pimg/90497285.jpg",
+    "pimg/90497254.jpg",
+    "pimg/90497278.jpg"
+   ],
+   "picture_ratios": [
+    0.961,
+    0.382,
+    0.958
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15284",
