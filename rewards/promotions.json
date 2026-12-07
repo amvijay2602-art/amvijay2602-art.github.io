@@ -1,6 +1,6 @@
 {
- "updated": "7 December 2026, 3:34pm",
- "updated_iso": "2026-12-07T15:34:58+00:00",
+ "updated": "7 December 2026, 4:27pm",
+ "updated_iso": "2026-12-07T16:27:06+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -2847,7 +2847,7 @@
   {
    "id": "till-15273",
    "source": "till",
-   "title": "Blossom Hill Rose and 2 more",
+   "title": "Blossom Hill Rose and 4 more",
    "deal": "Now \u00a34.99",
    "normal": "\u00a38.49 each",
    "end": "3 January 2027",
@@ -2856,23 +2856,29 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5060078180375.jpg",
-   "note": "Mix and match, 3 products",
+   "note": "Mix and match, 5 products",
    "pack": "75CL",
    "barcode": "5060078180375",
    "barcodes": [
     "5060078180375",
     "5060078180146",
-    "5060078183536"
+    "5060078183536",
+    "5060078180061",
+    "5060078183505"
    ],
    "items": [
     "Blossom Hill Rose",
     "Blossom Hill Red",
-    "Blossom Hill White"
+    "Blossom Hill White",
+    "Blossom Hill Classics White",
+    "Blossom Hill Classic Rose"
    ],
    "item_barcodes": [
     "5060078180375",
     "5060078180146",
-    "5060078183536"
+    "5060078183536",
+    "5060078180061",
+    "5060078183505"
    ],
    "headline": "Blossom Hill 75CL",
    "promo_name": "Only \u00a34.99",
@@ -2906,6 +2912,22 @@
      "size": "75CL",
      "picture": "",
      "photo": "pimg/5060078183536.jpg"
+    },
+    {
+     "name": "Blossom Hill Classics White",
+     "barcode": "5060078180061",
+     "price": "8.49",
+     "size": "75CL",
+     "picture": "img/5060078180061.jpg",
+     "photo": "pimg/5060078180061.jpg"
+    },
+    {
+     "name": "Blossom Hill Classic Rose",
+     "barcode": "5060078183505",
+     "price": "6.99",
+     "size": "",
+     "picture": "img/5060078183505.jpg",
+     "photo": "pimg/5060078183505.jpg"
     }
    ],
    "pictures": [
@@ -10712,7 +10734,7 @@
   {
    "id": "till-15378",
    "source": "till",
-   "title": "Pamper Baby Dry S3 \u00a35.99 and 7 more",
+   "title": "Pamper Baby Dry S3 \u00a35.99 and 10 more",
    "deal": "Now \u00a34.99",
    "normal": "\u00a35.99 each",
    "end": "3 January 2027",
@@ -10721,7 +10743,7 @@
    "department": "Household",
    "dept_key": "household",
    "picture": "pimg/8006530570510.jpg",
-   "note": "Mix and match, 8 products",
+   "note": "Mix and match, 11 products",
    "pack": "30'S",
    "barcode": "8006530570510",
    "barcodes": [
@@ -10732,7 +10754,10 @@
     "8006530568555",
     "8006530568524",
     "8006530376884",
-    "8006530568586"
+    "8006530568586",
+    "8006540827307",
+    "8006540827277",
+    "8006540827215"
    ],
    "items": [
     "Pamper Baby Dry S3 \u00a35.99",
@@ -10742,7 +10767,10 @@
     "Pamp Baby Dry S5 \u00a35.99",
     "Pampers Baby Dry Pants PM599",
     "Pam Dry Pant Cp S7 \u00a35.99",
-    "Pam Dry Pant Cp S8 \u00a35.99"
+    "Pam Dry Pant Cp S8 \u00a35.99",
+    "Pampers Baby Dry Carry Pack Size 5 PM \u00a36.49",
+    "Pamp Baby Dry S4 \u00a36.49",
+    "Pamper Baby Dry S3 \u00a36.49"
    ],
    "item_barcodes": [
     "8006530570510",
@@ -10752,7 +10780,10 @@
     "8006530568555",
     "8006530568524",
     "8006530376884",
-    "8006530568586"
+    "8006530568586",
+    "8006540827307",
+    "8006540827277",
+    "8006540827215"
    ],
    "headline": "Pamper, Pamp And More",
    "promo_name": "Only \u00a34.99",
@@ -10826,6 +10857,30 @@
      "size": "14'S",
      "picture": "",
      "photo": "pimg/8006530568586.jpg"
+    },
+    {
+     "name": "Pampers Baby Dry Carry Pack Size 5 PM \u00a36.49",
+     "barcode": "8006540827307",
+     "price": "6.49",
+     "size": "1",
+     "picture": "img/8006540827307.jpg",
+     "photo": "pimg/8006540827307.jpg"
+    },
+    {
+     "name": "Pamp Baby Dry S4 \u00a36.49",
+     "barcode": "8006540827277",
+     "price": "6.49",
+     "size": "25'S",
+     "picture": "img/8006540827277.jpg",
+     "photo": "pimg/8006540827277.jpg"
+    },
+    {
+     "name": "Pamper Baby Dry S3 \u00a36.49",
+     "barcode": "8006540827215",
+     "price": "6.49",
+     "size": "",
+     "picture": "img/8006540827215.jpg",
+     "photo": "pimg/8006540827215.jpg"
     }
    ],
    "pictures": [
@@ -16083,7 +16138,7 @@
      "barcode": "5000382132561",
      "price": "1.49",
      "size": "2LTR",
-     "picture": "",
+     "picture": "img/5000382132561.jpg",
      "photo": "pimg/5000382132561.jpg"
     },
     {
