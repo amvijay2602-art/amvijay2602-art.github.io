@@ -1,6 +1,6 @@
 {
- "updated": "7 December 2026, 2:22pm",
- "updated_iso": "2026-12-07T14:22:16+00:00",
+ "updated": "7 December 2026, 3:34pm",
+ "updated_iso": "2026-12-07T15:34:58+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -310,148 +310,6 @@
    ],
    "picture_ratios": [
     3.667
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14490",
-   "source": "till",
-   "title": "1664 Biere 8 Pack Nrb and 8 more",
-   "deal": "2 for \u00a35.50",
-   "normal": "\u00a32.99 each",
-   "end": "3 January 2027",
-   "end_iso": "2027-01-03T23:59:59+00:00",
-   "start_iso": "2026-10-26T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/5010153872855.jpg",
-   "note": "Mix and match, 9 products",
-   "pack": "660ML",
-   "barcode": "5010153872855",
-   "barcodes": [
-    "5010153872855",
-    "5014379004533",
-    "5014379010954",
-    "5014379012958",
-    "5014379014457",
-    "5014379029833",
-    "5901359074481",
-    "8008440212481",
-    "8008440246066"
-   ],
-   "items": [
-    "1664 Biere 8 Pack Nrb",
-    "Budweiser 4.5% A",
-    "Becks 4% 660ML",
-    "Stella Artois Large",
-    "Corona Large Bot",
-    "San Miguel Large Bottle",
-    "Tyskie Gronie Nrb",
-    "Peroni Nastro Azzurro",
-    "Asahi Super Dry Large"
-   ],
-   "item_barcodes": [
-    "5010153872855",
-    "5014379004533",
-    "5014379010954",
-    "5014379012958",
-    "5014379014457",
-    "5014379029833",
-    "5901359074481",
-    "8008440212481",
-    "8008440246066"
-   ],
-   "headline": "1664, Budweiser And More",
-   "promo_name": "Any 2 For \u00a35.50",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "5.50",
-   "normal_price": "2.99",
-   "save": "0.48",
-   "lines": [
-    {
-     "name": "1664 Biere 8 Pack Nrb",
-     "barcode": "5010153872855",
-     "price": "2.99",
-     "size": "660ML",
-     "picture": "img/5010153872855.jpg",
-     "photo": "pimg/5010153872855.jpg"
-    },
-    {
-     "name": "Budweiser 4.5% A",
-     "barcode": "5014379004533",
-     "price": "3.69",
-     "size": "660ML",
-     "picture": "img/5014379004533.jpg",
-     "photo": "pimg/5014379004533.jpg"
-    },
-    {
-     "name": "Becks 4% 660ML",
-     "barcode": "5014379010954",
-     "price": "3.69",
-     "size": "660ML",
-     "picture": "img/5014379010954.jpg",
-     "photo": "pimg/5014379010954.jpg"
-    },
-    {
-     "name": "Stella Artois Large",
-     "barcode": "5014379012958",
-     "price": "3.79",
-     "size": "660ML",
-     "picture": "img/5014379012958.jpg",
-     "photo": "pimg/5014379012958.jpg"
-    },
-    {
-     "name": "Corona Large Bot",
-     "barcode": "5014379014457",
-     "price": "3.79",
-     "size": "620ML",
-     "picture": "img/5014379014457.jpg",
-     "photo": "pimg/5014379014457.jpg"
-    },
-    {
-     "name": "San Miguel Large Bottle",
-     "barcode": "5014379029833",
-     "price": "3.59",
-     "size": "620ML",
-     "picture": "img/5014379029833.jpg",
-     "photo": "pimg/5014379029833.jpg"
-    },
-    {
-     "name": "Tyskie Gronie Nrb",
-     "barcode": "5901359074481",
-     "price": "3.49",
-     "size": "650ml",
-     "picture": "img/5901359074481.jpg",
-     "photo": "pimg/5901359074481.jpg"
-    },
-    {
-     "name": "Peroni Nastro Azzurro",
-     "barcode": "8008440212481",
-     "price": "3.49",
-     "size": "620ML",
-     "picture": "img/8008440212481.jpg",
-     "photo": "pimg/8008440212481.jpg"
-    },
-    {
-     "name": "Asahi Super Dry Large",
-     "barcode": "8008440246066",
-     "price": "3.49",
-     "size": "620ML",
-     "picture": "img/8008440246066.jpg",
-     "photo": "pimg/8008440246066.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5010153872855.jpg",
-    "pimg/5014379004533.jpg",
-    "pimg/5014379010954.jpg"
-   ],
-   "picture_ratios": [
-    0.298,
-    1.369,
-    0.29
    ],
    "photo_source": "Parfetts"
   },
@@ -1448,7 +1306,7 @@
   {
    "id": "till-15206",
    "source": "till",
-   "title": "Asahi Super Dry 4 Pack and 2 more",
+   "title": "Asahi Super Dry 4 Pack and 3 more",
    "deal": "Now \u00a35.99",
    "normal": "\u00a36.79 each",
    "end": "3 January 2027",
@@ -1457,23 +1315,26 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/8008440546029.jpg",
-   "note": "Mix and match, 3 products",
+   "note": "Mix and match, 4 products",
    "pack": "330ML",
    "barcode": "8008440546029",
    "barcodes": [
     "8008440546029",
     "8008440112750",
-    "8712000027490"
+    "8712000027490",
+    "8008440512444"
    ],
    "items": [
     "Asahi Super Dry 4 Pack",
     "Peroni Lager 4 Pack",
-    "Heineken 4PK Lon"
+    "Heineken 4PK Lon",
+    "Peroni Lager 4 Pack"
    ],
    "item_barcodes": [
     "8008440546029",
     "8008440112750",
-    "8712000027490"
+    "8712000027490",
+    "8008440512444"
    ],
    "headline": "Asahi, Peroni And More 330ML",
    "promo_name": "Only \u00a35.99",
@@ -1507,6 +1368,14 @@
      "size": "330ML",
      "picture": "",
      "photo": "pimg/8712000027490.jpg"
+    },
+    {
+     "name": "Peroni Lager 4 Pack",
+     "barcode": "8008440512444",
+     "price": "6.79",
+     "size": "330ML",
+     "picture": "img/8008440512444.jpg",
+     "photo": "pimg/8008440512444.jpg"
     }
    ],
    "pictures": [
@@ -1644,7 +1513,7 @@
   {
    "id": "till-15260",
    "source": "till",
-   "title": "Au Vodka Blue Raspberry and 8 more",
+   "title": "Au Vodka Blue Raspberry and 9 more",
    "deal": "2 for \u00a33.00",
    "normal": "\u00a32.50 each",
    "end": "3 January 2027",
@@ -1653,7 +1522,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5060926500331.jpg",
-   "note": "Mix and match, 9 products; Loyal customers only on the till",
+   "note": "Mix and match, 10 products; Loyal customers only on the till",
    "pack": "330ML",
    "barcode": "5060926500331",
    "barcodes": [
@@ -1665,7 +1534,8 @@
     "5060926502199",
     "5060926503233",
     "5060926503240",
-    "5060926503615"
+    "5060926503615",
+    "5060926502182"
    ],
    "items": [
     "Au Vodka Blue Raspberry",
@@ -1676,7 +1546,8 @@
     "Au Vodka Juicy Peach",
     "Au Vodka X Tango Orange",
     "Au Vodka X Tango Apple",
-    "Au Vodka Bubblegum Rtd"
+    "Au Vodka Bubblegum Rtd",
+    "Au Vodka Juicy Peach 330ML"
    ],
    "item_barcodes": [
     "5060926500331",
@@ -1687,7 +1558,8 @@
     "5060926502199",
     "5060926503233",
     "5060926503240",
-    "5060926503615"
+    "5060926503615",
+    "5060926502182"
    ],
    "headline": "Au Vodka Blue Raspberry And More 330ML",
    "promo_name": "Any 2 For \u00a33.00",
@@ -1769,6 +1641,14 @@
      "size": "1",
      "picture": "img/5060926503615.jpg",
      "photo": "pimg/5060926503615.jpg"
+    },
+    {
+     "name": "Au Vodka Juicy Peach 330ML",
+     "barcode": "5060926502182",
+     "price": "2.50",
+     "size": "1",
+     "picture": "img/5060926502182.jpg",
+     "photo": "pimg/5060926502182.jpg"
     }
    ],
    "pictures": [
@@ -13707,7 +13587,7 @@
   {
    "id": "till-15194",
    "source": "till",
-   "title": "Stella 4x568ml PM799 and 4 more",
+   "title": "Stella 4x568ml PM799 and 5 more",
    "deal": "Now \u00a36.49",
    "normal": "\u00a37.99 each",
    "end": "3 January 2027",
@@ -13716,7 +13596,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5410228337379.jpg",
-   "note": "Mix and match, 5 products",
+   "note": "Mix and match, 6 products",
    "pack": "",
    "barcode": "5410228337379",
    "barcodes": [
@@ -13724,21 +13604,24 @@
     "5014379034837",
     "5010153871247",
     "5035766066811",
-    "5016325855237"
+    "5016325855237",
+    "5010153874613"
    ],
    "items": [
     "Stella 4x568ml PM799",
     "Budweiser Can 4x568ml PM779",
     "Holsten Pils 4PK",
     "Cruzcampo PM749",
-    "1664 Biere 4PK PM \u00a37.95"
+    "1664 Biere 4PK PM \u00a37.95",
+    "1664 Biere PM795"
    ],
    "item_barcodes": [
     "5410228337379",
     "5014379034837",
     "5010153871247",
     "5035766066811",
-    "5016325855237"
+    "5016325855237",
+    "5010153874613"
    ],
    "headline": "Stella, Budweiser And More 568ML",
    "promo_name": "Only \u00a36.49",
@@ -13788,6 +13671,14 @@
      "size": "568ML",
      "picture": "",
      "photo": "pimg/5016325855237.jpg"
+    },
+    {
+     "name": "1664 Biere PM795",
+     "barcode": "5010153874613",
+     "price": "7.95",
+     "size": "",
+     "picture": "img/5010153874613.jpg",
+     "photo": "pimg/5010153874613.jpg"
     }
    ],
    "pictures": [
