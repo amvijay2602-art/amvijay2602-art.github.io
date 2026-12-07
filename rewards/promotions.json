@@ -1,6 +1,6 @@
 {
- "updated": "7 December 2026, 6:11pm",
- "updated_iso": "2026-12-07T18:11:43+00:00",
+ "updated": "7 December 2026, 9:17pm",
+ "updated_iso": "2026-12-07T21:17:51+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -3557,6 +3557,115 @@
     0.83,
     0.798,
     0.797
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15321",
+   "source": "till",
+   "title": "Cad Double Decke and 5 more",
+   "deal": "2 for \u00a32.00",
+   "normal": "\u00a31.45 each",
+   "end": "3 January 2027",
+   "end_iso": "2027-01-03T23:59:59+00:00",
+   "start_iso": "2026-12-07T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/7622201439095.jpg",
+   "note": "Mix and match, 6 products; Loyal customers only on the till",
+   "pack": "74.6G",
+   "barcode": "7622201439095",
+   "barcodes": [
+    "7622201439095",
+    "7622201460792",
+    "7622201461232",
+    "7622201675349",
+    "7622201746742",
+    "7622202824920"
+   ],
+   "items": [
+    "Cad Double Decke",
+    "Cadburys Boost D",
+    "Cadbury Wispa Duo",
+    "Cad Twirl Extra Duo",
+    "Cadburys Starbar Duo",
+    "Cad Crunchie Duo"
+   ],
+   "item_barcodes": [
+    "7622201439095",
+    "7622201460792",
+    "7622201461232",
+    "7622201675349",
+    "7622201746742",
+    "7622202824920"
+   ],
+   "headline": "Cad, Cadburys And More",
+   "promo_name": "Any 2 For \u00a32.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "1.45",
+   "save": "0.90",
+   "lines": [
+    {
+     "name": "Cad Double Decke",
+     "barcode": "7622201439095",
+     "price": "1.45",
+     "size": "74.6G",
+     "picture": "",
+     "photo": "pimg/7622201439095.jpg"
+    },
+    {
+     "name": "Cadburys Boost D",
+     "barcode": "7622201460792",
+     "price": "1.30",
+     "size": "63G",
+     "picture": "img/7622201460792.jpg",
+     "photo": "pimg/7622201460792.jpg"
+    },
+    {
+     "name": "Cadbury Wispa Duo",
+     "barcode": "7622201461232",
+     "price": "1.40",
+     "size": "",
+     "picture": "",
+     "photo": "pimg/7622201461232.jpg"
+    },
+    {
+     "name": "Cad Twirl Extra Duo",
+     "barcode": "7622201675349",
+     "price": "1.40",
+     "size": "54G",
+     "picture": "img/7622201675349.jpg",
+     "photo": "pimg/7622201675349.jpg"
+    },
+    {
+     "name": "Cadburys Starbar Duo",
+     "barcode": "7622201746742",
+     "price": "1.40",
+     "size": "74G",
+     "picture": "img/7622201746742.jpg",
+     "photo": "pimg/7622201746742.jpg"
+    },
+    {
+     "name": "Cad Crunchie Duo",
+     "barcode": "7622202824920",
+     "price": "1.45",
+     "size": "52G",
+     "picture": "",
+     "photo": "pimg/7622202824920.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/7622201439095.jpg",
+    "pimg/7622201460792.jpg",
+    "pimg/7622201461232.jpg"
+   ],
+   "picture_ratios": [
+    1.345,
+    1.456,
+    4.688
    ],
    "photo_source": "Parfetts"
   },
