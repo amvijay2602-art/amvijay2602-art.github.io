@@ -1,6 +1,6 @@
 {
- "updated": "8 December 2026, 6:15pm",
- "updated_iso": "2026-12-08T18:15:22+00:00",
+ "updated": "8 December 2026, 9:39pm",
+ "updated_iso": "2026-12-08T21:39:06+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -938,7 +938,7 @@
   {
    "id": "till-15327",
    "source": "till",
-   "title": "Aero Pepp/bubb Bag \u00a31.50 and 3 more",
+   "title": "Aero Pepp/bubb Bag \u00a31.50 and 4 more",
    "deal": "Now \u00a31.15",
    "normal": "\u00a31.50 each",
    "end": "3 January 2027",
@@ -947,28 +947,31 @@
    "department": "Snacks",
    "dept_key": "snacks",
    "picture": "pimg/8445292847940.jpg",
-   "note": "Mix and match, 4 products",
+   "note": "Mix and match, 5 products",
    "pack": "80G",
    "barcode": "8445292847940",
    "barcodes": [
     "8445292847940",
     "8445292848107",
     "8445292848244",
-    "8445292847803"
+    "8445292847803",
+    "8445291876316"
    ],
    "items": [
     "Aero Pepp/bubb Bag \u00a31.50",
     "Aero Bubb Caramel \u00a31.50",
     "Nestle Munchies \u00a31.50",
-    "M/bar Gnt/buttn Bag 1.50"
+    "M/bar Gnt/buttn Bag 1.50",
+    "Aero Giant Peppermint"
    ],
    "item_barcodes": [
     "8445292847940",
     "8445292848107",
     "8445292848244",
-    "8445292847803"
+    "8445292847803",
+    "8445291876316"
    ],
-   "headline": "Aero, Nestle And More",
+   "headline": "Aero Range",
    "promo_name": "Only \u00a31.15",
    "kind": "price",
    "qty": 1,
@@ -1008,6 +1011,14 @@
      "size": "85G",
      "picture": "img/8445292847803.jpg",
      "photo": "pimg/8445292847803.jpg"
+    },
+    {
+     "name": "Aero Giant Peppermint",
+     "barcode": "8445291876316",
+     "price": "1.65",
+     "size": "",
+     "picture": "img/8445291876316.jpg",
+     "photo": "pimg/8445291876316.jpg"
     }
    ],
    "pictures": [
@@ -1909,7 +1920,7 @@
   {
    "id": "till-15270",
    "source": "till",
-   "title": "Barefoot Merlot and 7 more",
+   "title": "Barefoot Merlot and 11 more",
    "deal": "Now \u00a36.99",
    "normal": "\u00a39.49 each",
    "end": "3 January 2027",
@@ -1918,7 +1929,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/18341751109.jpg",
-   "note": "Mix and match, 8 products",
+   "note": "Mix and match, 12 products",
    "pack": "75CL",
    "barcode": "18341751109",
    "barcodes": [
@@ -1929,7 +1940,11 @@
     "85000031926",
     "85000014448",
     "18341751024",
-    "85000031384"
+    "85000031384",
+    "085000021569",
+    "018341751017",
+    "018341751024",
+    "085000014448"
    ],
    "items": [
     "Barefoot Merlot",
@@ -1939,7 +1954,11 @@
     "Barefoot Buttery",
     "Barefoot Pinot Grigio",
     "Barefoot Sauvign",
-    "Barefoot Jammy Red"
+    "Barefoot Jammy Red",
+    "Barefoot Malbec",
+    "Barefoot Caberne Sauvign",
+    "Barefoot Sauvignon Blanc",
+    "Barefoot Pinot Grigio"
    ],
    "item_barcodes": [
     "18341751109",
@@ -1949,7 +1968,11 @@
     "85000031926",
     "85000014448",
     "18341751024",
-    "85000031384"
+    "85000031384",
+    "085000021569",
+    "018341751017",
+    "018341751024",
+    "085000014448"
    ],
    "headline": "Barefoot 75CL",
    "promo_name": "Only \u00a36.99",
@@ -2023,6 +2046,38 @@
      "size": "75CL",
      "picture": "img/85000031384.jpg",
      "photo": "pimg/85000031384.jpg"
+    },
+    {
+     "name": "Barefoot Malbec",
+     "barcode": "085000021569",
+     "price": "7.49",
+     "size": "75CL",
+     "picture": "img/085000021569.jpg",
+     "photo": "pimg/085000021569.jpg"
+    },
+    {
+     "name": "Barefoot Caberne Sauvign",
+     "barcode": "018341751017",
+     "price": "7.99",
+     "size": "75CL",
+     "picture": "img/018341751017.jpg",
+     "photo": "pimg/018341751017.jpg"
+    },
+    {
+     "name": "Barefoot Sauvignon Blanc",
+     "barcode": "018341751024",
+     "price": "8.99",
+     "size": "75CL",
+     "picture": "img/018341751024.jpg",
+     "photo": "pimg/018341751024.jpg"
+    },
+    {
+     "name": "Barefoot Pinot Grigio",
+     "barcode": "085000014448",
+     "price": "8.79",
+     "size": "75CL",
+     "picture": "img/085000014448.jpg",
+     "photo": "pimg/085000014448.jpg"
     }
    ],
    "pictures": [
@@ -2035,70 +2090,7 @@
     0.297,
     0.297
    ],
-   "photo_source": "Appy Shop"
-  },
-  {
-   "id": "till-15271",
-   "source": "till",
-   "title": "Barefoot Pink Moscato and 1 more",
-   "deal": "Now \u00a35.99",
-   "normal": "\u00a38.49 each",
-   "end": "3 January 2027",
-   "end_iso": "2027-01-03T23:59:59+00:00",
-   "start_iso": "2026-12-07T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/85000021095.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "75CL",
-   "barcode": "85000021095",
-   "barcodes": [
-    "85000021095",
-    "85000016688"
-   ],
-   "items": [
-    "Barefoot Pink Moscato",
-    "Barefoot Moscato"
-   ],
-   "item_barcodes": [
-    "85000021095",
-    "85000016688"
-   ],
-   "headline": "Barefoot 75CL",
-   "promo_name": "Only \u00a35.99",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "5.99",
-   "normal_price": "8.49",
-   "save": "2.50",
-   "lines": [
-    {
-     "name": "Barefoot Pink Moscato",
-     "barcode": "85000021095",
-     "price": "8.49",
-     "size": "75CL",
-     "picture": "img/85000021095.jpg",
-     "photo": "pimg/85000021095.jpg"
-    },
-    {
-     "name": "Barefoot Moscato",
-     "barcode": "85000016688",
-     "price": "6.99",
-     "size": "75CL",
-     "picture": "",
-     "photo": "pimg/85000016688.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/85000021095.jpg",
-    "pimg/85000016688.jpg"
-   ],
-   "picture_ratios": [
-    0.297,
-    0.297
-   ],
-   "photo_source": "Appy Shop"
+   "photo_source": "Appy Shop, Parfetts"
   },
   {
    "id": "till-15272",
@@ -2864,7 +2856,7 @@
   {
    "id": "till-15273",
    "source": "till",
-   "title": "Blossom Hill Rose and 4 more",
+   "title": "Blossom Hill Rose and 5 more",
    "deal": "Now \u00a34.99",
    "normal": "\u00a38.49 each",
    "end": "3 January 2027",
@@ -2873,7 +2865,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5060078180375.jpg",
-   "note": "Mix and match, 5 products",
+   "note": "Mix and match, 6 products",
    "pack": "75CL",
    "barcode": "5060078180375",
    "barcodes": [
@@ -2881,21 +2873,24 @@
     "5060078180146",
     "5060078183536",
     "5060078180061",
-    "5060078183505"
+    "5060078183505",
+    "5060078183345"
    ],
    "items": [
     "Blossom Hill Rose",
     "Blossom Hill Red",
     "Blossom Hill White",
     "Blossom Hill Classics White",
-    "Blossom Hill Classic Rose"
+    "Blossom Hill Classic Rose",
+    "Blossom Hill Classic Red"
    ],
    "item_barcodes": [
     "5060078180375",
     "5060078180146",
     "5060078183536",
     "5060078180061",
-    "5060078183505"
+    "5060078183505",
+    "5060078183345"
    ],
    "headline": "Blossom Hill 75CL",
    "promo_name": "Only \u00a34.99",
@@ -2945,6 +2940,14 @@
      "size": "",
      "picture": "img/5060078183505.jpg",
      "photo": "pimg/5060078183505.jpg"
+    },
+    {
+     "name": "Blossom Hill Classic Red",
+     "barcode": "5060078183345",
+     "price": "6.99",
+     "size": "",
+     "picture": "img/5060078183345.jpg",
+     "photo": "pimg/5060078183345.jpg"
     }
    ],
    "pictures": [
@@ -3787,7 +3790,7 @@
   {
    "id": "till-15278",
    "source": "till",
-   "title": "Campo Viejo Tempranillo and 3 more",
+   "title": "Campo Viejo Tempranillo and 4 more",
    "deal": "Now \u00a37.49",
    "normal": "\u00a39.49 each",
    "end": "3 January 2027",
@@ -3796,26 +3799,29 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/8410302106300.jpg",
-   "note": "Mix and match, 4 products",
+   "note": "Mix and match, 5 products",
    "pack": "75CL",
    "barcode": "8410302106300",
    "barcodes": [
     "8410302106300",
     "8410302952228",
     "8410302981242",
-    "8410302122850"
+    "8410302122850",
+    "8410302107697"
    ],
    "items": [
     "Campo Viejo Tempranillo",
     "Campoviejo Bianc",
     "Campo Viejo Rioja Rose 75CL",
+    "Campo Viejo Rioj",
     "Campo Viejo Rioj"
    ],
    "item_barcodes": [
     "8410302106300",
     "8410302952228",
     "8410302981242",
-    "8410302122850"
+    "8410302122850",
+    "8410302107697"
    ],
    "headline": "Campo Viejo Range 75CL",
    "promo_name": "Only \u00a37.49",
@@ -3857,6 +3863,14 @@
      "size": "75CL",
      "picture": "",
      "photo": "pimg/8410302122850.jpg"
+    },
+    {
+     "name": "Campo Viejo Rioj",
+     "barcode": "8410302107697",
+     "price": "12.99",
+     "size": "75CL",
+     "picture": "img/8410302107697.jpg",
+     "photo": "pimg/8410302107697.jpg"
     }
    ],
    "pictures": [
@@ -9083,7 +9097,7 @@
   {
    "id": "till-15179",
    "source": "till",
-   "title": "Lancer White Btl ?4.99",
+   "title": "Lancer White Btl ?4.99 and 1 more",
    "deal": "Now \u00a34.49",
    "normal": "\u00a34.99 each",
    "end": "3 January 2027",
@@ -9092,15 +9106,22 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5059630008097.jpg",
-   "note": "",
+   "note": "Mix and match, 2 products",
    "pack": "1",
    "barcode": "5059630008097",
    "barcodes": [
-    "5059630008097"
+    "5059630008097",
+    "5059630008103"
    ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Lancer White Btl ?",
+   "items": [
+    "Lancer White Btl ?4.99",
+    "Lancer White Btl \u00a35.89"
+   ],
+   "item_barcodes": [
+    "5059630008097",
+    "5059630008103"
+   ],
+   "headline": "Lancer White Btl 2.5L",
    "promo_name": "Only \u00a34.49",
    "kind": "price",
    "qty": 1,
@@ -9116,20 +9137,30 @@
      "size": "1",
      "picture": "img/5059630008097.jpg",
      "photo": "pimg/5059630008097.jpg"
+    },
+    {
+     "name": "Lancer White Btl \u00a35.89",
+     "barcode": "5059630008103",
+     "price": "5.89",
+     "size": "2.5L",
+     "picture": "img/5059630008103.jpg",
+     "photo": "pimg/5059630008103.jpg"
     }
    ],
    "pictures": [
-    "pimg/5059630008097.jpg"
+    "pimg/5059630008097.jpg",
+    "pimg/5059630008103.jpg"
    ],
    "picture_ratios": [
-    0.35
+    0.35,
+    0.37
    ],
    "photo_source": "Parfetts"
   },
   {
    "id": "till-15320",
    "source": "till",
-   "title": "Lindt Lindor Ass and 1 more",
+   "title": "Lindt Lindor Ass and 2 more",
    "deal": "Now \u00a35.50",
    "normal": "\u00a37.50 each",
    "end": "3 January 2027",
@@ -9138,20 +9169,23 @@
    "department": "Snacks",
    "dept_key": "snacks",
    "picture": "pimg/8003340090276.jpg",
-   "note": "Mix and match, 2 products",
+   "note": "Mix and match, 3 products",
    "pack": "200G",
    "barcode": "8003340090276",
    "barcodes": [
     "8003340090276",
-    "8003340097619"
+    "8003340097619",
+    "8003340090535"
    ],
    "items": [
     "Lindt Lindor Ass",
-    "Lindt Lindor Str"
+    "Lindt Lindor Str",
+    "Lindt Lindor Mil"
    ],
    "item_barcodes": [
     "8003340090276",
-    "8003340097619"
+    "8003340097619",
+    "8003340090535"
    ],
    "headline": "Lindt Lindor 200G",
    "promo_name": "Only \u00a35.50",
@@ -9177,15 +9211,25 @@
      "size": "200G",
      "picture": "img/8003340097619.jpg",
      "photo": "pimg/8003340097619.jpg"
+    },
+    {
+     "name": "Lindt Lindor Mil",
+     "barcode": "8003340090535",
+     "price": "7.50",
+     "size": "200G",
+     "picture": "img/8003340090535.jpg",
+     "photo": "pimg/8003340090535.jpg"
     }
    ],
    "pictures": [
     "pimg/8003340090276.jpg",
-    "pimg/8003340097619.jpg"
+    "pimg/8003340097619.jpg",
+    "pimg/8003340090535.jpg"
    ],
    "picture_ratios": [
     0.694,
-    0.684
+    0.684,
+    0.68
    ],
    "photo_source": "Parfetts"
   },
