@@ -1,6 +1,6 @@
 {
- "updated": "8 December 2026, 9:23am",
- "updated_iso": "2026-12-08T09:23:01+00:00",
+ "updated": "8 December 2026, 1:19pm",
+ "updated_iso": "2026-12-08T13:19:37+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -5490,7 +5490,7 @@
   {
    "id": "till-15265",
    "source": "till",
-   "title": "Desperados Daquiri Can and 2 more",
+   "title": "Desperados Daquiri Can and 3 more",
    "deal": "2 for \u00a34.00",
    "normal": "\u00a32.45 each",
    "end": "3 January 2027",
@@ -5499,25 +5499,28 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5410263931525.jpg",
-   "note": "Mix and match, 3 products",
+   "note": "Mix and match, 4 products",
    "pack": "330ML",
    "barcode": "5410263931525",
    "barcodes": [
     "5410263931525",
     "5410263931495",
-    "5410263931471"
+    "5410263931471",
+    "5014201655414"
    ],
    "items": [
     "Desperados Daquiri Can",
     "Desperados Mojito Can",
-    "Desperados Red Caipi Can"
+    "Desperados Red Caipi Can",
+    "Henry Weston Vintage Cider"
    ],
    "item_barcodes": [
     "5410263931525",
     "5410263931495",
-    "5410263931471"
+    "5410263931471",
+    "5014201655414"
    ],
-   "headline": "Desperados 330ML",
+   "headline": "Desperados Range",
    "promo_name": "Any 2 For \u00a34.00",
    "kind": "multi",
    "qty": 2,
@@ -5549,6 +5552,14 @@
      "size": "330ML",
      "picture": "",
      "photo": "pimg/5410263931471.jpg"
+    },
+    {
+     "name": "Henry Weston Vintage Cider",
+     "barcode": "5014201655414",
+     "price": "3.29",
+     "size": "500ML",
+     "picture": "img/5014201655414.jpg",
+     "photo": "pimg/5014201655414.jpg"
     }
    ],
    "pictures": [
