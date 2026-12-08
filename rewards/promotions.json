@@ -1,6 +1,6 @@
 {
- "updated": "8 December 2026, 3:22pm",
- "updated_iso": "2026-12-08T15:22:09+00:00",
+ "updated": "8 December 2026, 6:15pm",
+ "updated_iso": "2026-12-08T18:15:22+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -2103,7 +2103,7 @@
   {
    "id": "till-15272",
    "source": "till",
-   "title": "Barefoot White Z",
+   "title": "Barefoot White Z and 1 more",
    "deal": "Now \u00a35.49",
    "normal": "\u00a37.49 each",
    "end": "3 January 2027",
@@ -2112,15 +2112,22 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/18341751062.jpg",
-   "note": "",
+   "note": "Mix and match, 2 products",
    "pack": "75CL",
    "barcode": "18341751062",
    "barcodes": [
-    "18341751062"
+    "18341751062",
+    "018341751062"
    ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Barefoot White Z 75CL",
+   "items": [
+    "Barefoot White Z",
+    "Barefoot White Zinfandel"
+   ],
+   "item_barcodes": [
+    "18341751062",
+    "018341751062"
+   ],
+   "headline": "Barefoot White 75CL",
    "promo_name": "Only \u00a35.49",
    "kind": "price",
    "qty": 1,
@@ -2136,15 +2143,25 @@
      "size": "75CL",
      "picture": "img/18341751062.jpg",
      "photo": "pimg/18341751062.jpg"
+    },
+    {
+     "name": "Barefoot White Zinfandel",
+     "barcode": "018341751062",
+     "price": "7.49",
+     "size": "75CL",
+     "picture": "img/018341751062.jpg",
+     "photo": "pimg/018341751062.jpg"
     }
    ],
    "pictures": [
-    "pimg/18341751062.jpg"
+    "pimg/18341751062.jpg",
+    "pimg/018341751062.jpg"
    ],
    "picture_ratios": [
-    0.297
+    0.297,
+    0.273
    ],
-   "photo_source": "Appy Shop"
+   "photo_source": "Appy Shop, Parfetts"
   },
   {
    "id": "till-15292",
@@ -7417,7 +7434,7 @@
   {
    "id": "till-15279",
    "source": "till",
-   "title": "I Heart Sauvignon Blanc and 10 more",
+   "title": "I Heart Sauvignon Blanc and 11 more",
    "deal": "Now \u00a35.99",
    "normal": "\u00a37.49 each",
    "end": "3 January 2027",
@@ -7426,7 +7443,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5060215330830.jpg",
-   "note": "Mix and match, 11 products",
+   "note": "Mix and match, 12 products",
    "pack": "75CL",
    "barcode": "5060215330830",
    "barcodes": [
@@ -7440,7 +7457,8 @@
     "5060215330014",
     "5060215332063",
     "5060215335439",
-    "5060215336269"
+    "5060215336269",
+    "5060215336221"
    ],
    "items": [
     "I Heart Sauvignon Blanc",
@@ -7453,7 +7471,8 @@
     "I Shiz",
     "I Heart Pinot Noir",
     "Ihear Pinot Grigio Blush",
-    "I Heart White Zinfandel"
+    "I Heart White Zinfandel",
+    "I Heart Pinot Grigio"
    ],
    "item_barcodes": [
     "5060215330830",
@@ -7466,7 +7485,8 @@
     "5060215330014",
     "5060215332063",
     "5060215335439",
-    "5060215336269"
+    "5060215336269",
+    "5060215336221"
    ],
    "headline": "Ihear And More 75CL",
    "promo_name": "Only \u00a35.99",
@@ -7564,6 +7584,14 @@
      "size": "75CL",
      "picture": "img/5060215336269.jpg",
      "photo": "pimg/5060215336269.jpg"
+    },
+    {
+     "name": "I Heart Pinot Grigio",
+     "barcode": "5060215336221",
+     "price": "6.99",
+     "size": "1",
+     "picture": "img/5060215336221.jpg",
+     "photo": "pimg/5060215336221.jpg"
     }
    ],
    "pictures": [
@@ -7576,7 +7604,7 @@
     0.274,
     0.274
    ],
-   "photo_source": "Parfetts"
+   "photo_source": "Parfetts, Appy Shop"
   },
   {
    "id": "till-14591",
@@ -13844,7 +13872,7 @@
      "barcode": "5016325855237",
      "price": "7.95",
      "size": "568ML",
-     "picture": "",
+     "picture": "img/5016325855237.jpg",
      "photo": "pimg/5016325855237.jpg"
     },
     {
@@ -16266,7 +16294,7 @@
      "barcode": "5000382132585",
      "price": "1.49",
      "size": "2LTR",
-     "picture": "",
+     "picture": "img/5000382132585.jpg",
      "photo": "pimg/5000382132585.jpg"
     }
    ],
