@@ -1,6 +1,6 @@
 {
- "updated": "9 December 2026, 5:12pm",
- "updated_iso": "2026-12-09T17:12:02+00:00",
+ "updated": "9 December 2026, 9:15pm",
+ "updated_iso": "2026-12-09T21:15:27+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -1080,7 +1080,7 @@
   {
    "id": "till-15327",
    "source": "till",
-   "title": "Aero Pepp/bubb Bag \u00a31.50 and 4 more",
+   "title": "Aero Pepp/bubb Bag \u00a31.50 and 5 more",
    "deal": "Now \u00a31.15",
    "normal": "\u00a31.50 each",
    "end": "3 January 2027",
@@ -1089,7 +1089,7 @@
    "department": "Snacks",
    "dept_key": "snacks",
    "picture": "pimg/8445292847940.jpg",
-   "note": "Mix and match, 5 products",
+   "note": "Mix and match, 6 products",
    "pack": "80G",
    "barcode": "8445292847940",
    "barcodes": [
@@ -1097,21 +1097,24 @@
     "8445292848107",
     "8445292848244",
     "8445292847803",
-    "8445291876316"
+    "8445291876316",
+    "8445291876354"
    ],
    "items": [
     "Aero Pepp/bubb Bag \u00a31.50",
     "Aero Bubb Caramel \u00a31.50",
     "Nestle Munchies \u00a31.50",
     "M/bar Gnt/buttn Bag 1.50",
-    "Aero Giant Peppermint"
+    "Aero Giant Peppermint",
+    "Aero Hazelnut Bloc \u00a31.65"
    ],
    "item_barcodes": [
     "8445292847940",
     "8445292848107",
     "8445292848244",
     "8445292847803",
-    "8445291876316"
+    "8445291876316",
+    "8445291876354"
    ],
    "headline": "Aero Range",
    "promo_name": "Only \u00a31.15",
@@ -1161,6 +1164,14 @@
      "size": "",
      "picture": "img/8445291876316.jpg",
      "photo": "pimg/8445291876316.jpg"
+    },
+    {
+     "name": "Aero Hazelnut Bloc \u00a31.65",
+     "barcode": "8445291876354",
+     "price": "1.65",
+     "size": "90G",
+     "picture": "img/8445291876354.jpg",
+     "photo": "pimg/8445291876354.jpg"
     }
    ],
    "pictures": [
@@ -5497,7 +5508,7 @@
   {
    "id": "till-15354",
    "source": "till",
-   "title": "Dela Steri Straw Milk and 6 more",
+   "title": "Dela Steri Straw Milk and 9 more",
    "deal": "Now \u00a31.15",
    "normal": "\u00a31.65 each",
    "end": "3 January 2027",
@@ -5506,7 +5517,7 @@
    "department": "Bakery",
    "dept_key": "bakery",
    "picture": "pimg/5016860338202.jpg",
-   "note": "Mix and match, 7 products",
+   "note": "Mix and match, 10 products",
    "pack": "500ML",
    "barcode": "5016860338202",
    "barcodes": [
@@ -5516,7 +5527,10 @@
     "5016860000475",
     "5016860001366",
     "5016860000185",
-    "5016860001977"
+    "5016860001977",
+    "5016860959483",
+    "5016860639286",
+    "5016860000178"
    ],
    "items": [
     "Dela Steri Straw Milk",
@@ -5525,7 +5539,10 @@
     "Delamere Dairy Iced Latte",
     "Delamere Dairy Vanlla Milk",
     "Dela Steri Banan Milk",
-    "Dd Cookie & Cream Milk"
+    "Dd Cookie & Cream Milk",
+    "Delamere Straw F",
+    "Delamere Dairy Choc Milk",
+    "Delamere Banana"
    ],
    "item_barcodes": [
     "5016860338202",
@@ -5534,9 +5551,12 @@
     "5016860000475",
     "5016860001366",
     "5016860000185",
-    "5016860001977"
+    "5016860001977",
+    "5016860959483",
+    "5016860639286",
+    "5016860000178"
    ],
-   "headline": "Dela, Del/jd And More 500ML",
+   "headline": "Delamere Range 500ML",
    "promo_name": "Only \u00a31.15",
    "kind": "price",
    "qty": 1,
@@ -5600,6 +5620,30 @@
      "size": "500ML",
      "picture": "",
      "photo": "pimg/5016860001977.jpg"
+    },
+    {
+     "name": "Delamere Straw F",
+     "barcode": "5016860959483",
+     "price": "1.55",
+     "size": "500ML",
+     "picture": "img/5016860959483.jpg",
+     "photo": "pimg/5016860959483.jpg"
+    },
+    {
+     "name": "Delamere Dairy Choc Milk",
+     "barcode": "5016860639286",
+     "price": "1.55",
+     "size": "500ML",
+     "picture": "img/5016860639286.jpg",
+     "photo": "pimg/5016860639286.jpg"
+    },
+    {
+     "name": "Delamere Banana",
+     "barcode": "5016860000178",
+     "price": "1.55",
+     "size": "500ML",
+     "picture": "img/5016860000178.jpg",
+     "photo": "pimg/5016860000178.jpg"
     }
    ],
    "pictures": [
@@ -6978,7 +7022,7 @@
   {
    "id": "till-15243",
    "source": "till",
-   "title": "Gordons Gin 70CL",
+   "title": "Gordons Gin 70CL and 1 more",
    "deal": "Now \u00a314.99",
    "normal": "\u00a318.19 each",
    "end": "3 January 2027",
@@ -6987,15 +7031,22 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5000289939898.jpg",
-   "note": "Loyal customers only on the till",
+   "note": "Mix and match, 2 products; Loyal customers only on the till",
    "pack": "35CL",
    "barcode": "5000289939898",
    "barcodes": [
-    "5000289939898"
+    "5000289939898",
+    "5000289938440"
    ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Gordons Gin 70CL 35CL",
+   "items": [
+    "Gordons Gin 70CL",
+    "Gordons Pink Gin 70Cl"
+   ],
+   "item_barcodes": [
+    "5000289939898",
+    "5000289938440"
+   ],
+   "headline": "Gordons 35CL",
    "promo_name": "Only \u00a314.99",
    "kind": "price",
    "qty": 1,
@@ -7011,12 +7062,22 @@
      "size": "35CL",
      "picture": "img/5000289939898.jpg",
      "photo": "pimg/5000289939898.jpg"
+    },
+    {
+     "name": "Gordons Pink Gin 70Cl",
+     "barcode": "5000289938440",
+     "price": "17.99",
+     "size": "1",
+     "picture": "img/5000289938440.jpg",
+     "photo": "pimg/5000289938440.jpg"
     }
    ],
    "pictures": [
-    "pimg/5000289939898.jpg"
+    "pimg/5000289939898.jpg",
+    "pimg/5000289938440.jpg"
    ],
    "picture_ratios": [
+    0.337,
     0.337
    ],
    "photo_source": "Appy Shop"
@@ -8899,23 +8960,30 @@
   {
    "id": "till-15376",
    "source": "till",
-   "title": "Kleenex Balsam PM \u00a32.25",
+   "title": "Kleenex Balsam PM225 and 1 more",
    "deal": "Now \u00a31.49",
    "normal": "\u00a32.25 each",
    "end": "3 January 2027",
    "end_iso": "2027-01-03T23:59:59+00:00",
    "start_iso": "2026-12-07T00:00:00+00:00",
-   "department": "Household",
-   "dept_key": "household",
-   "picture": "pimg/5029053583525.jpg",
-   "note": "",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/5029053580081.jpg",
+   "note": "Mix and match, 2 products",
    "pack": "",
-   "barcode": "5029053583525",
+   "barcode": "5029053580081",
    "barcodes": [
+    "5029053580081",
     "5029053583525"
    ],
-   "items": [],
-   "item_barcodes": [],
+   "items": [
+    "Kleenex Balsam PM225",
+    "Kleenex Balsam PM \u00a32.25"
+   ],
+   "item_barcodes": [
+    "5029053580081",
+    "5029053583525"
+   ],
    "headline": "Kleenex Balsam",
    "promo_name": "Only \u00a31.49",
    "kind": "price",
@@ -8926,6 +8994,14 @@
    "save": "0.76",
    "lines": [
     {
+     "name": "Kleenex Balsam PM225",
+     "barcode": "5029053580081",
+     "price": "2.25",
+     "size": "",
+     "picture": "",
+     "photo": "pimg/5029053580081.jpg"
+    },
+    {
      "name": "Kleenex Balsam PM \u00a32.25",
      "barcode": "5029053583525",
      "price": "2.25",
@@ -8935,9 +9011,11 @@
     }
    ],
    "pictures": [
+    "pimg/5029053580081.jpg",
     "pimg/5029053583525.jpg"
    ],
    "picture_ratios": [
+    1.929,
     1.929
    ],
    "photo_source": "Parfetts"
@@ -11675,7 +11753,7 @@
   {
    "id": "till-15304",
    "source": "till",
-   "title": "Pepsi Regular Pet PM145 and 4 more",
+   "title": "Pepsi Regular Pet PM145 and 2 more",
    "deal": "2 for \u00a31.80",
    "normal": "\u00a31.45 each",
    "end": "3 January 2027",
@@ -11684,27 +11762,21 @@
    "department": "Soft drinks",
    "dept_key": "soft_drinks",
    "picture": "pimg/4062139024421.jpg",
-   "note": "Mix and match, 5 products",
+   "note": "Mix and match, 3 products",
    "pack": "",
    "barcode": "4062139024421",
    "barcodes": [
     "4062139024421",
-    "4062139032853",
-    "4062139032952",
     "4062139024216",
     "4062139024247"
    ],
    "items": [
     "Pepsi Regular Pet PM145",
-    "Pepsi Max Pet \u00a31.45",
-    "Pep Max Cherry \u00a31.45",
     "Pepsi Max Pet \u00a31.39",
     "Pepsi Max Cherry Pet PM139"
    ],
    "item_barcodes": [
     "4062139024421",
-    "4062139032853",
-    "4062139032952",
     "4062139024216",
     "4062139024247"
    ],
@@ -11726,22 +11798,6 @@
      "photo": "pimg/4062139024421.jpg"
     },
     {
-     "name": "Pepsi Max Pet \u00a31.45",
-     "barcode": "4062139032853",
-     "price": "1.45",
-     "size": "500ML",
-     "picture": "img/4062139032853.jpg",
-     "photo": "pimg/4062139032853.jpg"
-    },
-    {
-     "name": "Pep Max Cherry \u00a31.45",
-     "barcode": "4062139032952",
-     "price": "1.45",
-     "size": "500ML",
-     "picture": "img/4062139032952.jpg",
-     "photo": "pimg/4062139032952.jpg"
-    },
-    {
      "name": "Pepsi Max Pet \u00a31.39",
      "barcode": "4062139024216",
      "price": "1.39",
@@ -11760,12 +11816,12 @@
    ],
    "pictures": [
     "pimg/4062139024421.jpg",
-    "pimg/4062139032853.jpg",
-    "pimg/4062139032952.jpg"
+    "pimg/4062139024216.jpg",
+    "pimg/4062139024247.jpg"
    ],
    "picture_ratios": [
     0.314,
-    0.313,
+    0.314,
     0.313
    ],
    "photo_source": "Parfetts"
@@ -17900,7 +17956,7 @@
   {
    "id": "till-14455",
    "source": "till",
-   "title": "Pepsi Max Pet \u00a31.39 and 48 more",
+   "title": "Pepsi Max Pet \u00a31.39 and 46 more",
    "deal": "3 for \u00a33.00",
    "normal": "\u00a31.39 each",
    "end": null,
@@ -17909,15 +17965,13 @@
    "department": "Soft drinks",
    "dept_key": "soft_drinks",
    "picture": "pimg/4062139024216.jpg",
-   "note": "Mix and match, 49 products",
+   "note": "Mix and match, 47 products",
    "pack": "500ML",
    "barcode": "4062139024216",
    "barcodes": [
     "4062139024216",
     "4062139024247",
     "4062139024421",
-    "4062139032853",
-    "4062139032952",
     "5000112684315",
     "5000112684483",
     "5000112684520",
@@ -17967,31 +18021,31 @@
     "Pepsi Max Pet \u00a31.39",
     "Pepsi Max Cherry Pet PM139",
     "Pepsi Regular Pet PM145",
-    "Pepsi Max Pet \u00a31.45",
-    "Pep Max Cherry \u00a31.45",
     "Coca Cola Zero \u00a31.40",
     "Diet Coke 500ML",
     "Fanta Orange \u00a31.40",
     "Fanta Fruit Twist PM140",
     "Fanta Lemon 500ML",
     "Bounty Trio Bar",
-    "Jacobs Cheeselets Pm?1.25"
+    "Jacobs Cheeselets Pm?1.25",
+    "Jacob M/c Chpl&lime 1.25",
+    "Jacobs Mini Cheddar 1.25"
    ],
    "item_barcodes": [
     "4062139024216",
     "4062139024247",
     "4062139024421",
-    "4062139032853",
-    "4062139032952",
     "5000112684315",
     "5000112684483",
     "5000112684520",
     "5000112684766",
     "5000112685411",
     "5000159610582",
-    "5000168012551"
+    "5000168012551",
+    "5000168012773",
+    "5000168039718"
    ],
-   "headline": "Pepsi, Pep And More",
+   "headline": "Pepsi, Coca And More",
    "promo_name": "3FOR \u00a33.00 M&m1",
    "kind": "multi",
    "qty": 3,
@@ -18023,22 +18077,6 @@
      "size": "",
      "picture": "img/4062139024421.jpg",
      "photo": "pimg/4062139024421.jpg"
-    },
-    {
-     "name": "Pepsi Max Pet \u00a31.45",
-     "barcode": "4062139032853",
-     "price": "1.45",
-     "size": "500ML",
-     "picture": "img/4062139032853.jpg",
-     "photo": "pimg/4062139032853.jpg"
-    },
-    {
-     "name": "Pep Max Cherry \u00a31.45",
-     "barcode": "4062139032952",
-     "price": "1.45",
-     "size": "500ML",
-     "picture": "img/4062139032952.jpg",
-     "photo": "pimg/4062139032952.jpg"
     },
     {
      "name": "Coca Cola Zero \u00a31.40",
@@ -18534,7 +18572,7 @@
   {
    "id": "till-4120",
    "source": "till",
-   "title": "Shephard Neame S and 2 more",
+   "title": "Shephard Neame S and 3 more",
    "deal": "3 for \u00a37.99",
    "normal": "\u00a33.00 each",
    "end": null,
@@ -18543,23 +18581,26 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5012686001009.jpg",
-   "note": "Mix and match, 3 products",
+   "note": "Mix and match, 4 products",
    "pack": "500ML",
    "barcode": "5012686001009",
    "barcodes": [
     "5012686001009",
     "5012686001184",
-    "5012686019509"
+    "5012686019509",
+    "90496066"
    ],
    "items": [
     "Shephard Neame S",
     "Spitfire Amber",
-    "Shepherd Neame S"
+    "Shepherd Neame S",
+    "Red Bull Energy S/free PM170"
    ],
    "item_barcodes": [
     "5012686001009",
     "5012686001184",
-    "5012686019509"
+    "5012686019509",
+    "90496066"
    ],
    "headline": "Shephard, Spitfire And More 500ML",
    "promo_name": "Buy 3 For \u00a37.99",
@@ -18593,6 +18634,14 @@
      "size": "500ML",
      "picture": "img/5012686019509.jpg",
      "photo": "pimg/5012686019509.jpg"
+    },
+    {
+     "name": "Red Bull Energy S/free PM170",
+     "barcode": "90496066",
+     "price": "1.70",
+     "size": "1",
+     "picture": "img/90496066.jpg",
+     "photo": "pimg/90496066.jpg"
     }
    ],
    "pictures": [
