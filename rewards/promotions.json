@@ -1,6 +1,6 @@
 {
- "updated": "10 December 2026, 7:39am",
- "updated_iso": "2026-12-10T07:39:25+00:00",
+ "updated": "10 December 2026, 9:20am",
+ "updated_iso": "2026-12-10T09:20:09+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -8498,80 +8498,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-15337",
-   "source": "till",
-   "title": "Kell Ri/k Sq Ch/ca \u00a32.25 and 2 more",
-   "deal": "Now \u00a31.75",
-   "normal": "\u00a32.25 each",
-   "end": "3 January 2027",
-   "end_iso": "2027-01-03T23:59:59+00:00",
-   "start_iso": "2026-12-07T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/5059321006135.jpg",
-   "note": "Mix and match, 3 products",
-   "pack": "4X36G",
-   "barcode": "5059321006135",
-   "barcodes": [
-    "5059321006135",
-    "5059321006166",
-    "5059321006197"
-   ],
-   "items": [
-    "Kell Ri/k Sq Ch/ca \u00a32.25",
-    "Kel R/k Sq Choc \u00a32.25",
-    "Rks Mrshmllw Multipack PM225"
-   ],
-   "item_barcodes": [
-    "5059321006135",
-    "5059321006166",
-    "5059321006197"
-   ],
-   "headline": "Kell, Kel And More 4x36g",
-   "promo_name": "Only \u00a31.75",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.75",
-   "normal_price": "2.25",
-   "save": "0.50",
-   "lines": [
-    {
-     "name": "Kell Ri/k Sq Ch/ca \u00a32.25",
-     "barcode": "5059321006135",
-     "price": "2.25",
-     "size": "4X36G",
-     "picture": "img/5059321006135.jpg",
-     "photo": "pimg/5059321006135.jpg"
-    },
-    {
-     "name": "Kel R/k Sq Choc \u00a32.25",
-     "barcode": "5059321006166",
-     "price": "2.25",
-     "size": "4X36G",
-     "picture": "",
-     "photo": "pimg/5059321006166.jpg"
-    },
-    {
-     "name": "Rks Mrshmllw Multipack PM225",
-     "barcode": "5059321006197",
-     "price": "2.25",
-     "size": "1",
-     "picture": "img/5059321006197.jpg",
-     "photo": ""
-    }
-   ],
-   "pictures": [
-    "pimg/5059321006135.jpg",
-    "pimg/5059321006166.jpg"
-   ],
-   "picture_ratios": [
-    1.923,
-    1.913
-   ],
-   "photo_source": "Appy Shop"
-  },
-  {
    "id": "till-15335",
    "source": "till",
    "title": "Kellogg Krave Choconut PM369 and 2 more",
@@ -13549,7 +13475,7 @@
   {
    "id": "till-15247",
    "source": "till",
-   "title": "Smirnoff R/b Crush 18.99 and 2 more",
+   "title": "Smirnoff R/b Crush 18.99 and 4 more",
    "deal": "Now \u00a316.99",
    "normal": "\u00a318.99 each",
    "end": "3 January 2027",
@@ -13558,23 +13484,29 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5410316961424.jpg",
-   "note": "Mix and match, 3 products",
+   "note": "Mix and match, 5 products",
    "pack": "70CL",
    "barcode": "5410316972123",
    "barcodes": [
     "5410316972123",
     "5410316972147",
-    "5410316961424"
+    "5410316961424",
+    "5410316961738",
+    "5410316991476"
    ],
    "items": [
     "Smirnoff R/b Crush 18.99",
     "Smirnoff Man&pass \u00a318.99",
-    "Smirnoff Miami Peach"
+    "Smirnoff Miami Peach",
+    "Smirnoff Man&pass \u00a318.39",
+    "Smirnoff Lime 70"
    ],
    "item_barcodes": [
     "5410316972123",
     "5410316972147",
-    "5410316961424"
+    "5410316961424",
+    "5410316961738",
+    "5410316991476"
    ],
    "headline": "Smirnoff 70CL",
    "promo_name": "Only \u00a316.99",
@@ -13608,20 +13540,40 @@
      "size": "70CL",
      "picture": "img/5410316961424.jpg",
      "photo": "pimg/5410316961424.jpg"
+    },
+    {
+     "name": "Smirnoff Man&pass \u00a318.39",
+     "barcode": "5410316961738",
+     "price": "18.39",
+     "size": "70CL",
+     "picture": "img/5410316961738.jpg",
+     "photo": "pimg/5410316961738.jpg"
+    },
+    {
+     "name": "Smirnoff Lime 70",
+     "barcode": "5410316991476",
+     "price": "20.99",
+     "size": "70CL",
+     "picture": "img/5410316991476.jpg",
+     "photo": "pimg/5410316991476.jpg"
     }
    ],
    "pictures": [
-    "pimg/5410316961424.jpg"
+    "pimg/5410316961424.jpg",
+    "pimg/5410316961738.jpg",
+    "pimg/5410316991476.jpg"
    ],
    "picture_ratios": [
-    0.293
+    0.293,
+    0.286,
+    0.316
    ],
-   "photo_source": "Parfetts"
+   "photo_source": "Parfetts, Appy Shop"
   },
   {
    "id": "till-15246",
    "source": "till",
-   "title": "Smirnoff Vodka PM \u00a317.99",
+   "title": "Smirnoff Vodka PM \u00a317.99 and 1 more",
    "deal": "Now \u00a314.99",
    "normal": "\u00a317.99 each",
    "end": "3 January 2027",
@@ -13630,15 +13582,22 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5410316972000.jpg",
-   "note": "Loyal customers only on the till",
+   "note": "Mix and match, 2 products; Loyal customers only on the till",
    "pack": "70CL",
    "barcode": "5410316972000",
    "barcodes": [
-    "5410316972000"
+    "5410316972000",
+    "5410316961653"
    ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Smirnoff Vodka 70CL",
+   "items": [
+    "Smirnoff Vodka PM \u00a317.99",
+    "Smirnoff Red PM1759"
+   ],
+   "item_barcodes": [
+    "5410316972000",
+    "5410316961653"
+   ],
+   "headline": "Smirnoff 70CL",
    "promo_name": "Only \u00a314.99",
    "kind": "price",
    "qty": 1,
@@ -13654,12 +13613,22 @@
      "size": "70CL",
      "picture": "",
      "photo": "pimg/5410316972000.jpg"
+    },
+    {
+     "name": "Smirnoff Red PM1759",
+     "barcode": "5410316961653",
+     "price": "17.59",
+     "size": "1",
+     "picture": "img/5410316961653.jpg",
+     "photo": "pimg/5410316961653.jpg"
     }
    ],
    "pictures": [
-    "pimg/5410316972000.jpg"
+    "pimg/5410316972000.jpg",
+    "pimg/5410316961653.jpg"
    ],
    "picture_ratios": [
+    0.29,
     0.29
    ],
    "photo_source": "Parfetts"
@@ -15101,7 +15070,7 @@
   {
    "id": "till-15384",
    "source": "till",
-   "title": "Whisk 1+ Pouch Chicken and 1 more",
+   "title": "Whisk 1+ Pouch Chicken and 2 more",
    "deal": "2 for \u00a31.00",
    "normal": "\u00a30.79 each",
    "end": "3 January 2027",
@@ -15110,22 +15079,25 @@
    "department": "Household",
    "dept_key": "household",
    "picture": "pimg/3065890155220.jpg",
-   "note": "Mix and match, 2 products",
+   "note": "Mix and match, 3 products",
    "pack": "85G",
    "barcode": "3065890155220",
    "barcodes": [
     "3065890155220",
-    "3065890155145"
+    "3065890155145",
+    "3065890155169"
    ],
    "items": [
     "Whisk 1+ Pouch Chicken",
-    "Whisk 1+ Pouch Tuna"
+    "Whisk 1+ Pouch Tuna",
+    "Whiskas 1+ Pouch Chick Jelly"
    ],
    "item_barcodes": [
     "3065890155220",
-    "3065890155145"
+    "3065890155145",
+    "3065890155169"
    ],
-   "headline": "Whisk 1+ Pouch 85G",
+   "headline": "Whisk 1+ Pouch Range 85G",
    "promo_name": "Any 2 For \u00a31.00",
    "kind": "multi",
    "qty": 2,
@@ -15149,15 +15121,25 @@
      "size": "85G",
      "picture": "img/3065890155145.jpg",
      "photo": "pimg/3065890155145.jpg"
+    },
+    {
+     "name": "Whiskas 1+ Pouch Chick Jelly",
+     "barcode": "3065890155169",
+     "price": "0.79",
+     "size": "85G",
+     "picture": "img/3065890155169.jpg",
+     "photo": "pimg/3065890155169.jpg"
     }
    ],
    "pictures": [
     "pimg/3065890155220.jpg",
-    "pimg/3065890155145.jpg"
+    "pimg/3065890155145.jpg",
+    "pimg/3065890155169.jpg"
    ],
    "picture_ratios": [
     0.713,
-    0.658
+    0.658,
+    0.713
    ],
    "photo_source": "Parfetts"
   },
