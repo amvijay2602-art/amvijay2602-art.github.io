@@ -416,7 +416,7 @@
   function saveLocal(doc, st_) { var loc = jget(K.docs, {}); doc.updated = londonAt(); if (st_) doc.localStatus = st_; loc[doc.id] = doc; jset(K.docs, loc); }
   function say(id, t, k) { $(id).innerHTML = "<div class='msg " + (k || "ok") + "'>" + esc(t) + "</div>"; }
   // tabs
-  var TABS = [["home", "Home"], ["scan", "Invoice Scanner"], ["new", "New delivery"], ["ud", "Milk and bread"], ["drafts", "Drafts"], ["approval", "Pending Approval"], ["errors", "Posting Errors"], ["posted", "Posted Deliveries"], ["suppliers", "Suppliers"], ["reports", "Supplier Reports"], ["manager", "Manager"]];
+  var TABS = [["home", "Home"], ["scan", "Invoice Scanner"], ["new", "New delivery"], ["dj", "Delivery checks"], ["ud", "Milk and bread"], ["drafts", "Drafts"], ["approval", "Pending Approval"], ["errors", "Posting Errors"], ["posted", "Posted Deliveries"], ["suppliers", "Suppliers"], ["reports", "Supplier Reports"], ["manager", "Manager"]];
   function counts() {
     var c = { drafts: 0, approval: 0, errors: 0 };
     allDocs().forEach(function (d) { var s = status(d); if (s === "draft" || s === "local" || s === "recorded") c.drafts++; if (s === "pending_approval" || s === "till_draft") c.approval++; if (s === "error" || s === "needs_fix") c.errors++; });
@@ -435,7 +435,7 @@
   VIEWS.home = function () {
     var c = counts(), posted = allDocs().filter(function (d) { return status(d) === "posted"; }).length;
     $("view").innerHTML = "<div class='card'><h2>Start here: choose the supplier</h2><div class='row' style='flex-wrap:wrap;gap:6px'>" + SUPFLOWS.map(function (f) { return "<button type='button' class='btn small " + (f.st === "soon" ? "sec" : "") + "' data-sup='" + f.k + "' style='flex:0 0 auto'>" + esc(f.name) + "</button>"; }).join("") + "</div></div><div class='tiles'>" +
-      tile("scan", "&#129534;", "Invoice Scanner", "Photo or PDF of the invoice makes the draft") + tile("new", "&#128666;", "New delivery", "Choose the supplier, then check the invoice") + tile("ud", "&#129371;", "Milk and bread delivery", "Unique Dairies order list and delivery entry") +
+      tile("scan", "&#129534;", "Invoice Scanner", "Photo or PDF of the invoice makes the draft") + tile("new", "&#128666;", "New delivery", "Choose the supplier, then check the invoice") + tile("dj", ((SI.deliveries || {}).ready || []).length + ((SI.deliveries || {}).active || []).length, "Delivery checks", "Received / difference / missing, then Draft Stock In") + tile("ud", "&#129371;", "Milk and bread delivery", "Unique Dairies order list and delivery entry") +
       tile("drafts", c.drafts, "Drafts", "Saved, not sent to the till") + tile("approval", c.approval, "Pending Approval", "Till drafts waiting to be finished") +
       tile("errors", c.errors, "Posting Errors", "Fix or send again") + tile("posted", posted, "Posted Deliveries", "In the till, stock before and after") +
       tile("suppliers", (SI.suppliers || []).length, "Suppliers", "Profiles and till link") + tile("reports", "&#128202;", "Supplier Reports", "Spend, deliveries, audit log") + "</div>" +
@@ -482,6 +482,192 @@
     bindOpen();
   };
 
+  // ---------------- Delivery checking (11 Dec 2026, Pound Wholesale first; the same screens work for any supplier delivery)
+  // Received / Quantity difference / Missing per line, Add Missing Item (scan against till products, read-only), review, Save Draft,
+  // Confirm & Finish. Finish makes a Draft Stock In only (the box does it). Nothing is posted; selling prices are never changed.
+  var KDJ = "birkhill-dj-v1", DJ = { add: null };
+  function djData() { return (SI && SI.deliveries) || { ready: [], active: [], history: [], staff: [] }; }
+  function djEid() { return "E" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function djLoc() { return jget(KDJ, {}); }
+  function djPut(id, v) { var o = djLoc(); o[id] = v; jset(KDJ, o); }
+  function djCan() { var me = (staff() || "").toLowerCase(); return (djData().staff || []).some(function (n) { return String(n).toLowerCase() === me; }); }
+  function djFind(id) { var D = djData(), all = (D.ready || []).concat(D.active || [], D.history || []); return all.filter(function (d) { return d.job_id === id; })[0] || null; }
+  function djState(d) {   // local copy wins while it is newer than the box copy
+    var L = djLoc()[d.job_id], J = d.job || null;
+    if (J && (!L || (J.rev || 0) > (L.rev || 0) || ["finished", "till_draft", "posted"].indexOf(J.status) >= 0 && L.status !== "finished"))
+      return { job_id: d.job_id, rev: J.rev, status: J.status, checks: (J.data || {}).checks || {}, extras: (J.data || {}).extras || [], unknown: (J.data || {}).unknown || [], box: true };
+    return L || null;
+  }
+  function djMoney(n) { return "\u00a3" + (Math.round(Number(n || 0) * 100) / 100).toFixed(2); }
+  function djReview(d, s) {
+    var r = { missing: [], diffs: [], unchecked: [], held: [], short: 0, recv: 0 };
+    d.lines.forEach(function (l) {
+      if (l.state !== "expected") return;
+      var c = (s.checks || {})[String(l.n)], p = Number(l.unit_price || 0);
+      if (!c) { r.unchecked.push(l); return; }
+      var got = c.s === "received" ? l.expected_units : (c.s === "missing" ? 0 : Number(c.q || 0));
+      r.recv += p * got; if (got < l.expected_units) r.short += p * (l.expected_units - got);
+      if (c.s === "missing") r.missing.push({ l: l, got: 0 }); else if (got !== l.expected_units) r.diffs.push({ l: l, got: got });
+      if ((l.hold || []).length && got > 0 && !c.bc) r.held.push(l);
+    });
+    return r;
+  }
+  VIEWS.dj = function () {
+    var D = djData(), loc = djLoc(), me = staff();
+    var fin = function (d) { var s = djState(d); return s && ["finished", "till_draft", "posted"].indexOf(s.status) >= 0; };
+    var ready = (D.ready || []).filter(function (d) { return !loc[d.job_id] && !fin(d); });
+    var active = (D.ready || []).concat(D.active || []).filter(function (d) { var s = djState(d); return s && !fin(d) && s.status !== "cancelled"; });
+    var hist = (D.history || []).concat((D.ready || []).concat(D.active || []).filter(fin));
+    var row = function (d, btn, cls) {
+      return "<div class='card'><b>" + esc(d.supplier) + "</b> order " + esc(d.order_no) + " &middot; delivery note " + esc(d.delivery_note_no || "-") + " &middot; invoice " + esc(d.invoice_no || "-") +
+        "<div class='m'>" + d.counts.expected + " lines to check" + (d.counts.refunded ? ", " + d.counts.refunded + " refunded by supplier" : "") + ". Order date " + ukDate(d.order_date) + ".</div>" +
+        (d.dup && d.dup.kind !== "none" ? "<div class='msg warn' style='margin-top:6px'>" + esc(d.dup.message) + "</div>" : "") +
+        "<button class='btn " + (cls || "") + "' data-dj='" + esc(d.job_id) + "' data-act='" + btn[0] + "' style='margin-top:8px'>" + btn[1] + "</button></div>";
+    };
+    var h = "<div class='card'><h2>Delivery checks</h2><div class='m'>Check what actually arrived, line by line, with the picture. Confirm &amp; Finish saves a <b>Draft Stock In</b> only. Nothing is posted to the till and selling prices are not changed.</div>" +
+      (djCan() ? "" : "<div class='msg err' style='margin-top:8px'>" + esc(me || "You") + " is not on the delivery staff list. Ask Vijay to add you. You can look, but not finish.</div>") + "</div>";
+    h += "<h3 style='margin:12px 4px 4px'>Ready to check (" + ready.length + ")</h3>" + (ready.map(function (d) { return row(d, ["start", "&#128666; Start delivery check"]); }).join("") || "<div class='empty'>Nothing waiting.</div>");
+    h += "<h3 style='margin:12px 4px 4px'>In progress (" + active.length + ")</h3>" + (active.map(function (d) { return row(d, ["open", "Continue checking"]); }).join("") || "<div class='empty'>None.</div>");
+    h += "<h3 style='margin:12px 4px 4px'>Delivery history (" + hist.length + ")</h3>" + (hist.map(function (d) {
+      var s = djState(d) || {}, j = d.job || {}, doc = d.doc || {};
+      return "<div class='card'><b>" + esc(d.supplier) + "</b> order " + esc(d.order_no) + " &middot; DN " + esc(d.delivery_note_no) + "<div class='m'>Finished by " + esc(j.finished_by || s.by || staff()) + (j.finished_at ? " at " + esc(j.finished_at.replace("T", " ")) + " UK" : " (waiting for the box)") +
+        ". " + (doc.status === "till_draft" ? "Saved on the till as DRAFT " + esc((doc.till_draft || {}).review_id) + ". Not posted." : doc.status ? "Status: " + esc(STATUS[doc.status] || doc.status) : "Draft Stock In is made at the next update.") + "</div>" +
+        "<button class='btn sec small' data-dj='" + esc(d.job_id) + "' data-act='hist' style='margin-top:6px'>Open report</button></div>";
+    }).join("") || "<div class='empty'>No finished checks yet.</div>");
+    $("view").innerHTML = h;
+    each("[data-dj]", function (b) { b.onclick = function () { var id = b.getAttribute("data-dj"), a = b.getAttribute("data-act"); if (a === "start") djStart(id); else if (a === "hist") go("djhist", id); else go("djcheck", id); }; });
+  };
+  function djStart(id, choice) {
+    var d = djFind(id); if (!d) return;
+    if (!djCan()) { alert("You are not on the delivery staff list. Ask Vijay to add you."); return; }
+    if (d.dup && d.dup.kind !== "none" && !choice) {
+      var posted = d.dup.kind === "posted", docs = d.dup.docs || [], td = d.dup.till_drafts || [];
+      $("view").innerHTML = "<div class='card' id='djDup'><h2>" + (posted ? "Already posted on the till" : "This delivery already has a draft") + "</h2><div class='m'>" + esc(d.dup.message) + "</div><ul class='m'>" +
+        docs.map(function (x) { return "<li>App draft " + esc(x.id) + " (" + esc(STATUS[x.status] || x.status) + ")" + (x.till_draft ? ", till draft " + esc(x.till_draft) : "") + "</li>"; }).join("") +
+        td.map(function (x) { return "<li>Till draft " + esc(x.id) + ": " + esc(x.ref) + "</li>"; }).join("") + (d.dup.till_posted || []).map(function (x) { return "<li>Posted stock in " + esc(x.id) + ": " + esc(x.ref) + "</li>"; }).join("") + "</ul>" +
+        "<button class='btn' id='djOpenEx'>Open Existing Draft</button>" + (posted ? "" : "<button class='btn o' id='djUpdEx' style='margin-top:8px'>Update Existing Draft</button>") +
+        "<button class='btn sec' id='djCancel' style='margin-top:8px'>Cancel</button><div class='m' style='margin-top:6px'>Update Existing Draft checks this delivery and replaces the lines of the SAME draft. No second draft is made.</div></div>";
+      $("djOpenEx").onclick = function () { queueEv({ t: "dj_start", delivery: id, by: staff(), eid: djEid(), choice: "open" }); if (docs[0]) openDoc(docs[0].id); else go("drafts"); };
+      if ($("djUpdEx")) $("djUpdEx").onclick = function () { djStart(id, "update"); };
+      $("djCancel").onclick = function () { go("dj"); };
+      return;
+    }
+    queueEv({ t: "dj_start", delivery: id, by: staff(), eid: djEid(), choice: choice || undefined });
+    djPut(id, { job_id: id, rev: 1, status: "open", checks: {}, extras: [], unknown: [], choice: choice || "start", started: londonAt(), by: staff() });
+    go("djcheck", id);
+  }
+  function djLineHtml(d, l, s) {
+    var c = (s.checks || {})[String(l.n)] || {}, t = l.till || {};
+    var pic = l.image ? "<img alt='' src='" + esc(l.image) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : (t.pid ? picHtml(t.pid) : "&#128230;");
+    var on = function (k) { return c.s === k ? " style='outline:3px solid #111'" : ""; };
+    return "<div class='card djline' data-n='" + l.n + "' style='" + (c.s ? "background:" + (c.s === "received" ? "#eef9f0" : c.s === "missing" ? "#fdeeee" : "#fff7e6") : "") + "'>" +
+      "<div class='row' style='gap:10px;align-items:flex-start'><div class='pic' style='width:72px;height:72px;flex:0 0 72px'>" + pic + "</div><div style='flex:1'>" +
+      "<b>" + esc(l.name) + "</b><div class='m'>Code " + esc(l.sku) + " &middot; barcode " + esc(l.barcode || "missing") + (t.pid ? " &middot; till: " + esc(t.name) : " &middot; <b style='color:#b00'>not matched to the till</b>") + "</div>" +
+      "<div style='font-size:1.15rem;margin-top:2px'><b>" + l.expected_units + " units</b>" + (l.cases_text ? " <span class='m'>(" + esc(l.cases_text) + ")</span>" : " <span class='m'>(case size " + (l.case_size || "missing") + ")</span>") + " &middot; " + djMoney(l.unit_price) + " each</div>" +
+      ((l.hold || []).length ? "<div class='msg warn' style='margin-top:4px'>Check: " + esc(l.hold.join("; ")) + "</div><input class='djscan' data-n='" + l.n + "' inputmode='numeric' placeholder='Scan or type the item barcode' value='" + esc(c.bc || "") + "' style='margin-top:4px'>" : "") +
+      "</div></div><div class='row' style='gap:6px;margin-top:8px'>" +
+      "<button class='btn small' data-k='received' data-n='" + l.n + "'" + on("received") + ">&#9989; Received</button>" +
+      "<button class='btn small o' data-k='diff' data-n='" + l.n + "'" + on("diff") + ">&#9888;&#65039; Quantity difference</button>" +
+      "<button class='btn small sec' data-k='missing' data-n='" + l.n + "'" + on("missing") + ">&#10060; Missing</button></div>" +
+      (c.s === "diff" ? "<label class='f'>Units actually received</label><input class='djq' data-n='" + l.n + "' type='number' min='0' inputmode='numeric' value='" + (c.q == null ? "" : esc(c.q)) + "'>" : "") + "</div>";
+  }
+  VIEWS.djcheck = function (id) {
+    id = id || cur.dj; cur.dj = id; var d = djFind(id); if (!d) return VIEWS.dj();
+    var s = djState(d) || { job_id: id, rev: 1, checks: {}, extras: [], unknown: [] };
+    if (["finished", "till_draft", "posted"].indexOf(s.status) >= 0) return go("djhist", id);
+    var exp = d.lines.filter(function (l) { return l.state === "expected"; }), done = exp.filter(function (l) { return (s.checks || {})[String(l.n)]; }).length;
+    var h = "<div class='card'><div class='row' style='align-items:center'><h2 style='margin:0'>" + esc(d.supplier) + " delivery check</h2><div style='flex:0 0 auto'><button class='btn small sec' id='djBack'>All checks</button></div></div>" +
+      "<div class='m'>Order " + esc(d.order_no) + " &middot; invoice " + esc(d.invoice_no) + " &middot; delivery note " + esc(d.delivery_note_no) + (s.choice === "update" ? " &middot; <b>updating the existing draft</b>" : "") + "</div>" +
+      "<div style='margin-top:6px;font-size:1.1rem'><b id='djProg'>" + done + " of " + exp.length + " lines checked</b></div>" +
+      "<button class='btn small' id='djAllRec' style='margin-top:6px'>Mark every unchecked line Received</button>" +
+      (d.discrepancies || []).map(function (x) { return "<div class='msg warn' style='margin-top:6px'>Supplier paperwork: " + esc(x) + "</div>"; }).join("") + "</div>";
+    h += exp.map(function (l) { return djLineHtml(d, l, s); }).join("");
+    var refd = d.lines.filter(function (l) { return l.state === "refunded"; });
+    if (refd.length) h += "<div class='card' style='opacity:.8'><h3>Refunded by supplier (not delivered, not missing)</h3>" + refd.map(function (l) { return "<div class='m'>" + esc(l.sku) + " " + esc(l.name) + ": " + esc(l.refund_note) + "</div>"; }).join("") + "</div>";
+    h += djAddHtml(s) + "<div class='card'><button class='btn' id='djToReview'>Review before finishing</button><div id='djMsg'></div></div>";
+    $("view").innerHTML = h;
+    $("djBack").onclick = function () { go("dj"); };
+    $("djAllRec").onclick = function () { exp.forEach(function (l) { if (!s.checks[String(l.n)]) s.checks[String(l.n)] = { s: "received" }; }); djPut(id, s); VIEWS.djcheck(id); };
+    each("[data-k]", function (b) { b.onclick = function () { var n = b.getAttribute("data-n"), k = b.getAttribute("data-k"), o = s.checks[n] || {}; s.checks[n] = { s: k, q: k === "diff" ? o.q : undefined, bc: o.bc }; djPut(id, s); var y = window.scrollY; VIEWS.djcheck(id); window.scrollTo(0, y); }; });
+    each(".djq", function (i) { i.oninput = function () { var n = i.getAttribute("data-n"); s.checks[n].q = i.value === "" ? null : parseInt(i.value, 10); djPut(id, s); }; });
+    each(".djscan", function (i) { i.onchange = function () { var n = i.getAttribute("data-n"); s.checks[n] = Object.assign({}, s.checks[n] || {}, { bc: digits(i.value) }); djPut(id, s); }; });
+    djAddBind(id, s);
+    $("djToReview").onclick = function () { go("djreview", id); };
+  };
+  function djAddHtml(s) {
+    var a = DJ.add;
+    var h = "<div class='card'><h3 style='margin-top:0'>Items received but not on the delivery note</h3>" +
+      (s.extras || []).map(function (e, i) { return "<div class='m'>&#10133; " + esc(e.name) + " (" + esc(e.bc || e.pid) + ") x" + e.q + " <a href='#' data-rx='" + i + "'>remove</a></div>"; }).join("") +
+      (s.unknown || []).map(function (u, i) { return "<div class='m' style='color:#b00'>&#10067; Unrecognised barcode " + esc(u.bc) + " x" + u.q + " (flagged for review) <a href='#' data-ru='" + i + "'>remove</a></div>"; }).join("");
+    if (!a) return h + "<button class='btn o' id='djAdd' style='margin-top:6px'>&#10133; Add Missing Item</button></div>";
+    h += "<label class='f'>Scan or type the barcode</label><div class='row' style='gap:6px'><input id='djAddBc' inputmode='numeric' value='" + esc(a.bc || "") + "'><button class='btn small sec' id='djAddCam' style='flex:0 0 auto'>&#128247;</button></div><video id='video' class='hidden' playsinline muted></video>";
+    if (a.bc) {
+      var p = lookup(a.bc);
+      h += p ? "<div class='row' style='gap:8px;margin-top:6px'><div class='pic' style='width:56px;height:56px;flex:0 0 56px'>" + picHtml(p.id) + "</div><div><b>" + esc(p.n) + " " + esc(p.s) + "</b><div class='m'>Till product " + p.id + ", till stock " + p.q + "</div></div></div>"
+             : "<div class='msg warn' style='margin-top:6px'>Barcode " + esc(a.bc) + " is not on the till. It will be flagged for manual review (no product is created).</div>";
+      h += "<label class='f'>Units received</label><input id='djAddQ' type='number' min='1' inputmode='numeric' value='" + esc(a.q || "") + "'><button class='btn' id='djAddOk' style='margin-top:6px'>" + (p ? "Add this item" : "Record unrecognised barcode") + "</button>";
+    }
+    return h + "<button class='btn sec small' id='djAddX' style='margin-top:6px'>Close</button></div>";
+  }
+  function djAddBind(id, s) {
+    var re = function () { var y = window.scrollY; VIEWS.djcheck(id); window.scrollTo(0, y); };
+    if ($("djAdd")) $("djAdd").onclick = function () { DJ.add = { bc: "" }; re(); };
+    if ($("djAddX")) $("djAddX").onclick = function () { stopCam(); DJ.add = null; re(); };
+    if ($("djAddBc")) $("djAddBc").onchange = function () { DJ.add.bc = digits(this.value); re(); };
+    if ($("djAddCam")) $("djAddCam").onclick = function () { startCam(function (code) { stopCam(); DJ.add.bc = digits(code); re(); }); };
+    if ($("djAddQ")) $("djAddQ").oninput = function () { DJ.add.q = parseInt(this.value, 10) || ""; };
+    if ($("djAddOk")) $("djAddOk").onclick = function () {
+      var q = parseInt($("djAddQ").value, 10); if (!(q > 0)) { alert("Type how many units came."); return; }
+      var p = lookup(DJ.add.bc);
+      if (p) s.extras.push({ pid: p.id, bc: DJ.add.bc, q: q, name: p.n + " " + p.s, confirmed: true }); else s.unknown.push({ bc: DJ.add.bc, q: q });
+      DJ.add = null; djPut(id, s); re();
+    };
+    each("[data-rx]", function (a) { a.onclick = function (e) { e.preventDefault(); s.extras.splice(+a.getAttribute("data-rx"), 1); djPut(id, s); re(); }; });
+    each("[data-ru]", function (a) { a.onclick = function (e) { e.preventDefault(); s.unknown.splice(+a.getAttribute("data-ru"), 1); djPut(id, s); re(); }; });
+  }
+  VIEWS.djreview = function (id) {
+    id = id || cur.dj; cur.dj = id; var d = djFind(id); if (!d) return VIEWS.dj();
+    var s = djState(d), r = djReview(d, s);
+    var list = function (t, arr, f) { return "<h3>" + t + " (" + arr.length + ")</h3>" + (arr.length ? arr.map(function (x) { return "<div class='m'>" + f(x) + "</div>"; }).join("") : "<div class='m'>None</div>"); };
+    var h = "<div class='card'><h2>Review before finishing</h2><div class='m'>Order " + esc(d.order_no) + ", delivery note " + esc(d.delivery_note_no) + ". Checked by " + esc(staff()) + ".</div>" +
+      (r.unchecked.length ? "<div class='msg err' style='margin-top:6px'>" + r.unchecked.length + " line(s) not checked yet: " + esc(r.unchecked.map(function (l) { return l.sku; }).join(", ")) + "</div>" : "") +
+      list("&#10060; Missing products", r.missing, function (x) { return esc(x.l.sku) + " " + esc(x.l.name) + ": expected " + x.l.expected_units + ", received 0 (" + djMoney(x.l.unit_price * x.l.expected_units) + ")"; }) +
+      list("&#9888;&#65039; Quantity differences", r.diffs, function (x) { return esc(x.l.sku) + " " + esc(x.l.name) + ": expected " + x.l.expected_units + ", received " + x.got + " (" + (x.got - x.l.expected_units > 0 ? "+" : "") + (x.got - x.l.expected_units) + ")"; }) +
+      list("&#10133; Additional products", s.extras || [], function (e) { return esc(e.name) + " x" + e.q; }) +
+      list("&#10067; Unrecognised barcodes (flagged for manual review)", s.unknown || [], function (u) { return esc(u.bc) + " x" + u.q; }) +
+      list("Held for review (not on the draft until matched)", r.held, function (l) { return esc(l.sku) + ": " + esc((l.hold || []).join("; ")); }) +
+      "<div style='font-size:1.25rem;margin-top:10px'><b>Total shortage value: " + djMoney(r.short) + "</b> <span class='m'>ex VAT</span></div><div class='m'>Received value " + djMoney(r.recv) + " ex VAT.</div></div>" +
+      "<div class='card'><button class='btn sec' id='djEdit'>Edit</button><button class='btn o' id='djSave' style='margin-top:8px'>Save Draft</button>" +
+      "<button class='btn' id='djFinish' style='margin-top:8px'" + (r.unchecked.length || !djCan() ? " disabled" : "") + ">Confirm &amp; Finish</button>" +
+      "<div class='m' style='margin-top:6px'>Confirm &amp; Finish saves a Draft Stock In with the received quantities only (missing items left out, extras included, unrecognised barcodes flagged). It is never posted to the till.</div><div id='djMsg'></div></div>";
+    $("view").innerHTML = h;
+    var payload = function () { return { checks: s.checks, extras: s.extras, unknown: s.unknown }; };
+    $("djEdit").onclick = function () { go("djcheck", id); };
+    $("djSave").onclick = function () { if (!djCan()) return say("djMsg", "You are not on the delivery staff list.", "err"); queueEv({ t: "dj_save", job: id, rev: s.rev, by: staff(), eid: djEid(), data: payload() }); s.rev += 1; s.status = "saved"; djPut(id, s); say("djMsg", "Saved as a draft in this app. Nothing goes to the till until Confirm & Finish.", "ok"); };
+    $("djFinish").onclick = function () {
+      if (r.unchecked.length) return say("djMsg", "Check every line first.", "err");
+      if (!confirm("Confirm & Finish? A Draft Stock In is saved. Nothing is posted to the till.")) return;
+      queueEv({ t: "dj_finish", job: id, rev: s.rev, by: staff(), eid: djEid(), data: payload() });
+      s.status = "finished"; s.by = staff(); s.finished_at = londonAt(); djPut(id, s); go("djhist", id);
+    };
+  };
+  VIEWS.djhist = function (id) {
+    id = id || cur.dj; cur.dj = id; var d = djFind(id); if (!d) return VIEWS.dj();
+    var s = djState(d) || {}, j = d.job || {}, doc = d.doc || {}, r = djReview(d, s);
+    var h = "<div class='card'><div class='row' style='align-items:center'><h2 style='margin:0'>Delivery check finished</h2><div style='flex:0 0 auto'><button class='btn small sec' id='djBack'>All checks</button></div></div>" +
+      "<div class='m'>" + esc(d.supplier) + " order " + esc(d.order_no) + ", invoice " + esc(d.invoice_no) + ", delivery note " + esc(d.delivery_note_no) + "</div>" +
+      "<div class='m'>Finished by <b>" + esc(j.finished_by || s.by || "") + "</b> at " + esc((j.finished_at || s.finished_at || "").replace("T", " ")) + " UK</div>" +
+      "<div class='msg ok' style='margin-top:6px'>" + (doc.status === "till_draft" ? "Saved on the till as DRAFT Stock In " + esc((doc.till_draft || {}).review_id) + ". Not posted: finish it on the till's Stock In screen." : doc.status ? "Status: " + esc(STATUS[doc.status] || doc.status) + (doc.waiting ? ". " + esc(doc.waiting) : "") : "Sent. The box makes the Draft Stock In at the next update. Nothing is posted.") + "</div>" +
+      "<h3>Delivery confirmation</h3><div class='m'>" + (d.counts.expected - r.missing.length) + " lines received, " + r.missing.length + " missing, " + r.diffs.length + " different, " + (s.extras || []).length + " extra, " + (s.unknown || []).length + " unrecognised. Received " + djMoney(r.recv) + ", shortage " + djMoney(r.short) + " ex VAT.</div>" +
+      (r.missing.concat(r.diffs).length ? "<h3>Missing and differences</h3>" + r.missing.concat(r.diffs).map(function (x) { return "<div class='m'>" + esc(x.l.sku) + " " + esc(x.l.name) + ": expected " + x.l.expected_units + ", received " + x.got + "</div>"; }).join("") : "") +
+      (doc.credit_request_text ? "<h3>Supplier credit request (DRAFT, not sent)</h3><pre style='white-space:pre-wrap;font-size:12px;background:#f6f6f6;padding:8px'>" + esc(doc.credit_request_text) + "</pre>" : "") +
+      (doc.reports ? "<div class='m'>Reports saved on the shop computer: " + esc(Object.keys(doc.reports).join(", ")) + "</div>" : "") +
+      (djCan() && doc.status !== "posted" ? "<button class='btn sec' id='djReopen' style='margin-top:8px'>Edit this check (authorised staff)</button>" : "") + "</div>";
+    $("view").innerHTML = h;
+    $("djBack").onclick = function () { go("dj"); };
+    if ($("djReopen")) $("djReopen").onclick = function () { queueEv({ t: "dj_reopen", job: id, by: staff(), eid: djEid() }); s.status = "saved"; s.rev = (s.rev || 1) + 1; s.box = false; djPut(id, s); go("djcheck", id); };
+  };
+
   // ---------------- Supplier choice + per-supplier invoice check (VJ t1379u / t1380u, 23 Nov 2026)
   var SUPFLOWS = [
     { k: "parfetts", sid: "SUP-001", name: "Parfetts", st: "ok", tag: "Invoice check + till sync", how: "Load the Parfetts invoice file (EDN / Invoice Data CSV). The app compares every line with the till Stock In draft. Once you have pressed Finish, Grok Bot can fix the till draft (draft only) at the next update." },
@@ -491,6 +677,7 @@
     { k: "tns", sid: "SUP-008", name: "TNS Wholesale", st: "ok", tag: "Sign in, upload, or website invoice", how: "Sign in yourself and upload the invoice or EDN file, or use Get invoice from supplier website. Only a Stock In draft is made. Nothing is posted and selling prices are not changed. Typing the lines by hand still works." },
     { k: "cc", sid: "SUP-004", name: "Country Choice", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. Typing the lines by hand still works." },
     { k: "galaxy", sid: "", name: "Galaxy", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. A supplier the app does not know yet is added as 'waiting for approval' for a manager." },
+    { k: "pw", sid: "SUP-010", name: "Pound Wholesale", st: "ok", tag: "Delivery check (web order)", how: "The order, invoice and delivery note come from the Pound Wholesale website (read only). Check each product with its picture: Received, Quantity difference or Missing. Add Missing Item for extras. Confirm & Finish saves a Draft Stock In only. Nothing is posted to the till." },
     { k: "ud", sid: "SUP-003", name: "Unique Dairies", st: "ok", tag: "Milk and bread screen", how: "Use the quick Milk and bread screen for the daily delivery and returns." },
     { k: "inpost", sid: "", name: "InPost (newspapers)", st: "part", tag: "Paper app + Invoice Scanner", how: "Daily newspaper and magazine counts stay in the Paper app. The newspaper invoice can be photographed here like any other supplier." },
     { k: "other", sid: "", name: "Any other supplier", st: "part", tag: "Invoice Scanner (any supplier)", how: "Photo or PDF of the invoice: Grok Bot reads it on the box (any layout), checks the maths, matches barcodes and verified supplier codes, and keeps a draft in this app. Check it, then press Finish to save a DRAFT Stock In on the till. Unmatched lines are listed for checking. A new supplier is found on the invoice and waits for a manager to approve it (Suppliers tab)." }
@@ -539,6 +726,7 @@
     var h = "<div class='card'><div class='row' style='align-items:center'><h2 style='margin:0'>" + esc(f.name) + "</h2><div style='flex:0 0 auto'><button class='btn small sec' id='supBack'>All suppliers</button></div></div>" +
       "<div class='m' style='margin-top:6px'><b style='color:" + STCOL[f.st] + "'>" + esc(STTXT[f.st]) + "</b> &middot; " + esc(f.how) + "</div></div>";
     if (f.k === "parfetts") h += parfettsCard();
+    else if (f.k === "pw") { $("view").innerHTML = h; VIEWS.dj(); $("view").insertAdjacentHTML("afterbegin", h); var sb = $("supBack"); if (sb) sb.onclick = function () { go("new"); }; return; }
     else {
       h += "<div class='card'>";
       if (f.k === "eden") h += "<button class='btn o' id='supEdn' style='margin-bottom:8px'>&#128666; Eden EDN delivery check</button>";
