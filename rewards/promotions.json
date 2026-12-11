@@ -1,6 +1,6 @@
 {
- "updated": "11 December 2026, 3:22pm",
- "updated_iso": "2026-12-11T15:22:58+00:00",
+ "updated": "11 December 2026, 5:18pm",
+ "updated_iso": "2026-12-11T17:18:05+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -1686,7 +1686,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5060926500331.jpg",
-   "note": "Mix and match, 10 products; Loyal customers only on the till",
+   "note": "Mix and match, 10 products",
    "pack": "330ML",
    "barcode": "5060926500331",
    "barcodes": [
@@ -1695,11 +1695,11 @@
     "5060926500584",
     "5060926500607",
     "5060926501680",
+    "5060926502182",
     "5060926502199",
     "5060926503233",
     "5060926503240",
-    "5060926503615",
-    "5060926502182"
+    "5060926503615"
    ],
    "items": [
     "Au Vodka Blue Raspberry",
@@ -1707,11 +1707,11 @@
     "Au Vodka Pineapple Crush",
     "Au Vodka Cherryade Rtd",
     "Au Vodka Pink Lemonade",
+    "Au Vodka Juicy Peach 330ML",
     "Au Vodka Juicy Peach",
     "Au Vodka X Tango Orange",
     "Au Vodka X Tango Apple",
-    "Au Vodka Bubblegum Rtd",
-    "Au Vodka Juicy Peach 330ML"
+    "Au Vodka Bubblegum Rtd"
    ],
    "item_barcodes": [
     "5060926500331",
@@ -1719,11 +1719,11 @@
     "5060926500584",
     "5060926500607",
     "5060926501680",
+    "5060926502182",
     "5060926502199",
     "5060926503233",
     "5060926503240",
-    "5060926503615",
-    "5060926502182"
+    "5060926503615"
    ],
    "headline": "Au Vodka Blue Raspberry And More 330ML",
    "promo_name": "Any 2 For \u00a33.00",
@@ -1775,6 +1775,14 @@
      "photo": "pimg/5060926501680.jpg"
     },
     {
+     "name": "Au Vodka Juicy Peach 330ML",
+     "barcode": "5060926502182",
+     "price": "2.50",
+     "size": "1",
+     "picture": "img/5060926502182.jpg",
+     "photo": "pimg/5060926502182.jpg"
+    },
+    {
      "name": "Au Vodka Juicy Peach",
      "barcode": "5060926502199",
      "price": "2.89",
@@ -1805,14 +1813,6 @@
      "size": "1",
      "picture": "img/5060926503615.jpg",
      "photo": "pimg/5060926503615.jpg"
-    },
-    {
-     "name": "Au Vodka Juicy Peach 330ML",
-     "barcode": "5060926502182",
-     "price": "2.50",
-     "size": "1",
-     "picture": "img/5060926502182.jpg",
-     "photo": "pimg/5060926502182.jpg"
     }
    ],
    "pictures": [
