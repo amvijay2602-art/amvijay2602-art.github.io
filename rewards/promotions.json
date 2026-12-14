@@ -1,6 +1,6 @@
 {
- "updated": "14 December 2026, 10:17am",
- "updated_iso": "2026-12-14T10:17:33+00:00",
+ "updated": "14 December 2026, 11:21am",
+ "updated_iso": "2026-12-14T11:21:21+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -7388,18 +7388,20 @@
      "price": "1.79",
      "size": "750ML",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/5010459001119.jpg"
     }
    ],
    "pictures": [
     "pimg/5010459000891.jpg",
-    "pimg/5010459000952.jpg"
+    "pimg/5010459000952.jpg",
+    "pimg/5010459001119.jpg"
    ],
    "picture_ratios": [
     0.699,
-    0.61
+    0.61,
+    0.36
    ],
-   "photo_source": "Parfetts"
+   "photo_source": "Parfetts, Appy Shop"
   },
   {
    "id": "till-15282",
@@ -13422,7 +13424,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Chilled and frozen",
    "dept_key": "chilled",
-   "picture": "pimg/5391527000976.jpg",
+   "picture": "pimg/5391527000969.jpg",
    "note": "Mix and match, 2 products",
    "pack": "1",
    "barcode": "5391527000969",
@@ -13453,7 +13455,7 @@
      "price": "1.50",
      "size": "1",
      "picture": "img/5391527000969.jpg",
-     "photo": ""
+     "photo": "pimg/5391527000969.jpg"
     },
     {
      "name": "Sm Pepperoni Pizza PM150",
@@ -13465,9 +13467,11 @@
     }
    ],
    "pictures": [
+    "pimg/5391527000969.jpg",
     "pimg/5391527000976.jpg"
    ],
    "picture_ratios": [
+    1.0,
     1.0
    ],
    "photo_source": "Appy Shop"
