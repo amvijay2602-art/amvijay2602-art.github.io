@@ -1,6 +1,6 @@
 {
- "updated": "14 December 2026, 5:08pm",
- "updated_iso": "2026-12-14T17:08:39+00:00",
+ "updated": "14 December 2026, 6:42pm",
+ "updated_iso": "2026-12-14T18:42:11+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -16375,6 +16375,52 @@
    "photo_source": "Parfetts, Bestway, Appy Shop"
   },
   {
+   "id": "till-15387",
+   "source": "till",
+   "title": "Fanta Diablo Apple Cherry",
+   "deal": "2 for \u00a31.20",
+   "normal": "\u00a31.05 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-14T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5449000097071.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5449000097071",
+   "barcodes": [
+    "5449000097071"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Fanta Diablo Apple Cherry",
+   "promo_name": "2 For \u00a31.20",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.20",
+   "normal_price": "1.05",
+   "save": "0.90",
+   "lines": [
+    {
+     "name": "Fanta Diablo Apple Cherry",
+     "barcode": "5449000097071",
+     "price": "1.05",
+     "size": "",
+     "picture": "img/5449000097071.jpg",
+     "photo": "pimg/5449000097071.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5449000097071.jpg"
+   ],
+   "picture_ratios": [
+    0.544
+   ],
+   "photo_source": "Bestway"
+  },
+  {
    "id": "till-5751",
    "source": "till",
    "title": "Felix Agail Chick 3f1.59 and 2 more",
@@ -17072,48 +17118,6 @@
    "photo_source": "Parfetts"
   },
   {
-   "id": "till-15171",
-   "source": "till",
-   "title": "Irn-bru 330ML",
-   "deal": "2 for \u00a31.20",
-   "normal": "\u00a30.90 each",
-   "end": null,
-   "end_iso": null,
-   "start_iso": "2026-12-02T00:00:00+00:00",
-   "department": "Soft drinks",
-   "dept_key": "soft_drinks",
-   "picture": "img/5000382122289.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "5000382122289",
-   "barcodes": [
-    "5000382122289"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Irn-bru 330ML",
-   "promo_name": "2 For \u00a31.20",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "1.20",
-   "normal_price": "0.90",
-   "save": "0.60",
-   "lines": [
-    {
-     "name": "Irn-bru 330ML",
-     "barcode": "5000382122289",
-     "price": "0.90",
-     "size": "",
-     "picture": "img/5000382122289.jpg",
-     "photo": ""
-    }
-   ],
-   "pictures": [],
-   "picture_ratios": [],
-   "photo_source": ""
-  },
-  {
    "id": "till-15172",
    "source": "till",
    "title": "Irn-bru 330ML",
@@ -17148,6 +17152,63 @@
      "price": "0.90",
      "size": "",
      "picture": "img/5000382122289.jpg",
+     "photo": ""
+    }
+   ],
+   "pictures": [],
+   "picture_ratios": [],
+   "photo_source": ""
+  },
+  {
+   "id": "till-15171",
+   "source": "till",
+   "title": "Irn-bru 330ML and 1 more",
+   "deal": "2 for \u00a31.00",
+   "normal": "\u00a30.90 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-02T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "img/5000382122289.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "",
+   "barcode": "5000382122289",
+   "barcodes": [
+    "5000382122289",
+    "9917964982079"
+   ],
+   "items": [
+    "Irn-bru 330ML",
+    "Caprisun 200ML"
+   ],
+   "item_barcodes": [
+    "5000382122289",
+    "9917964982079"
+   ],
+   "headline": "Irn-bru And Caprisun",
+   "promo_name": "Buy 2 For \u00a31.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "0.90",
+   "save": "0.80",
+   "lines": [
+    {
+     "name": "Irn-bru 330ML",
+     "barcode": "5000382122289",
+     "price": "0.90",
+     "size": "",
+     "picture": "img/5000382122289.jpg",
+     "photo": ""
+    },
+    {
+     "name": "Caprisun 200ML",
+     "barcode": "9917964982079",
+     "price": "0.75",
+     "size": "1",
+     "picture": "",
      "photo": ""
     }
    ],
@@ -18663,7 +18724,7 @@
    "id": "till-13016",
    "source": "till",
    "title": "Twix Hazelnut Single and 1 more",
-   "deal": "2 for \u00a31.00",
+   "deal": "3 for \u00a31.00",
    "normal": "\u00a30.89 each",
    "end": null,
    "end_iso": null,
@@ -18687,13 +18748,13 @@
     "5000159609203"
    ],
    "headline": "Twix Hazelnut",
-   "promo_name": "Buy 2 For \u00a31.00",
+   "promo_name": "Buy 3 For \u00a31.00",
    "kind": "multi",
-   "qty": 2,
+   "qty": 3,
    "free_qty": 0,
    "price": "1.00",
    "normal_price": "0.89",
-   "save": "0.78",
+   "save": "1.67",
    "lines": [
     {
      "name": "Twix Hazelnut Single",
