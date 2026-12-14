@@ -1,6 +1,6 @@
 {
- "updated": "14 December 2026, 6:42pm",
- "updated_iso": "2026-12-14T18:42:11+00:00",
+ "updated": "14 December 2026, 7:11pm",
+ "updated_iso": "2026-12-14T19:11:26+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -17796,6 +17796,52 @@
    ],
    "picture_ratios": [
     0.761
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15388",
+   "source": "till",
+   "title": "Ped Schmackos Mu",
+   "deal": "2 for \u00a31.80",
+   "normal": "\u00a31.25 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-14T00:00:00+00:00",
+   "department": "Household",
+   "dept_key": "household",
+   "picture": "pimg/5010394001038.jpg",
+   "note": "",
+   "pack": "12STK",
+   "barcode": "5010394001038",
+   "barcodes": [
+    "5010394001038"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Ped Schmackos Mu 12STK",
+   "promo_name": "2 For \u00a31.80",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.80",
+   "normal_price": "1.25",
+   "save": "0.70",
+   "lines": [
+    {
+     "name": "Ped Schmackos Mu",
+     "barcode": "5010394001038",
+     "price": "1.25",
+     "size": "12STK",
+     "picture": "img/5010394001038.jpg",
+     "photo": "pimg/5010394001038.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010394001038.jpg"
+   ],
+   "picture_ratios": [
+    0.659
    ],
    "photo_source": "Parfetts"
   },
