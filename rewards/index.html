@@ -163,6 +163,41 @@
     .alcohol-note, .install { color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
     .install { background: var(--green-soft); color: var(--green-dark); padding: 12px 14px; border-radius: 12px; }
     .hidden { display: none !important; }
+
+    /* Tap-to-open card hint on the normal card */
+    .club.tappable { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .club.tappable:active { transform: scale(0.99); }
+    .club.tappable:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+    .tap-hint { display: inline-block; margin-top: 6px; font-weight: 700; color: #fff; background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 0.88rem; }
+    /* Full-screen scanning card (white background, black codes, nothing else) */
+    body.fs-open { overflow: hidden; background: #fff; padding: 0; }
+    body.fs-open > :not(#fsCard) { display: none !important; }
+    #fsCard {
+      position: fixed; inset: 0; z-index: 2147483647;
+      background: #ffffff; color: #000000;
+      display: flex; flex-direction: column; align-items: stretch;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      overflow: auto; overscroll-behavior: contain; touch-action: manipulation;
+    }
+    #fsCard.hidden { display: none !important; }
+    #fsCard .fs-top { display: flex; justify-content: flex-end; }
+    #fsClose {
+      min-height: 56px; min-width: 132px; font-size: 1.15rem; font-weight: 800;
+      background: #000; color: #fff; border-radius: 14px; padding: 10px 18px;
+    }
+    #fsCard .fs-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 6px 0; }
+    #fsQr { width: min(78vw, 46vh, 420px); aspect-ratio: 1 / 1; background: #fff; }
+    #fsQr svg { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
+    #fsBarWrap { width: min(94vw, 560px); background: #fff; }
+    #fsBarcode { width: 100%; height: min(17vh, 150px); display: block; shape-rendering: crispEdges; }
+    #fsNum { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(1.7rem, 8.5vw, 2.6rem); font-weight: 800; letter-spacing: 0.12em; color: #000; text-align: center; }
+    #fsHint { margin: 0; color: #444; font-size: 0.95rem; text-align: center; }
+    @media (orientation: landscape) and (max-height: 600px) {
+      #fsCard .fs-body { flex-direction: row; flex-wrap: wrap; gap: 18px; }
+      #fsQr { width: min(40vw, 62vh); }
+      #fsBarWrap { width: min(52vw, 560px); }
+      #fsBarcode { height: min(28vh, 150px); }
+    }
   </style>
   <script src="../sentry-init.js"></script>
 </head>
@@ -182,13 +217,13 @@
   </section>
 
   <section id="cardView" class="hidden">
-    <article class="club">
+    <article class="club tappable" id="clubCard" role="button" tabindex="0" aria-label="Open your card full screen for scanning at the till">
       <div class="who" id="cardName">Birkhill Rewards</div>
       <div class="num" id="cardNum"></div>
       <div class="barcode-wrap">
         <svg id="barcode" role="img" aria-label="Club card barcode"></svg>
       </div>
-      <p class="hint">Show this barcode at the till when you pay.</p>
+      <p class="hint">Show this barcode at the till when you pay.<br><span class="tap-hint">Tap your card to show it full screen</span></p>
       <div class="actions">
         <button type="button" class="secondary" id="nameBtn">Add your name</button>
         <button type="button" class="secondary" id="changeBtn">Change card</button>
@@ -207,7 +242,18 @@
     <p class="alcohol-note hidden" id="alcoholNote">Alcohol promotions are for people aged 18 or over.</p>
   </section>
 
+  <div id="fsCard" class="hidden" role="dialog" aria-modal="true" aria-label="Your membership card for scanning">
+    <div class="fs-top"><button type="button" id="fsClose" aria-label="Close card">&#x2715; Close</button></div>
+    <div class="fs-body">
+      <div id="fsQr" role="img" aria-label="Membership QR code"></div>
+      <div id="fsBarWrap"><svg id="fsBarcode" role="img" aria-label="Membership barcode"></svg></div>
+      <div id="fsNum"></div>
+      <p id="fsHint">Turn your screen brightness up for scanning.</p>
+    </div>
+  </div>
+
   <script src="jsbarcode.min.js"></script>
+  <script src="qrcode.js"></script>
   <script src="poster/html-to-image.js"></script>
   <script src="poster/poster.js"></script>
   <script>
@@ -297,6 +343,109 @@
         if (name == null) return;
         setCard(cur.number, String(name).trim().slice(0, 40));
       });
+
+      /* ---------- Full-screen membership card ---------- */
+      var fs = { open: false, lock: null, scrollY: 0, theme: null, pushed: false, wentFull: false };
+      function qrSvg(text) {
+        var qr = qrcode(0, "M");            // auto version, medium error correction
+        qr.addData(text, "Byte");
+        qr.make();
+        var n = qr.getModuleCount(), q = 4, size = n + q * 2, d = "";
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) d += "M" + (c + q) + " " + (r + q) + "h1v1h-1z";
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges">' +
+          '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/><path d="' + d + '" fill="#000000"/></svg>';
+      }
+      function drawFsCodes(num) {
+        $("fsQr").innerHTML = qrSvg(num);
+        var svg = $("fsBarcode");
+        JsBarcode(svg, num, { format: "CODE128", displayValue: false, width: 4, height: 160, margin: 44,
+          background: "#ffffff", lineColor: "#000000" });   // margin = 11 modules quiet zone each side
+        var w = parseFloat(svg.getAttribute("width")), h = parseFloat(svg.getAttribute("height"));
+        svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        svg.setAttribute("preserveAspectRatio", "none");    // stretch to full width; bar ratios stay exact
+        svg.removeAttribute("width"); svg.removeAttribute("height"); svg.style.transform = "";
+        $("fsNum").textContent = num;
+      }
+      function wakeLockOn() {
+        if (!fs.open || !("wakeLock" in navigator) || fs.lock) return;
+        navigator.wakeLock.request("screen").then(function (l) {
+          if (!fs.open) { l.release().catch(function () {}); return; }
+          fs.lock = l;
+          l.addEventListener("release", function () { if (fs.lock === l) fs.lock = null; });
+        }).catch(function () {});
+      }
+      function wakeLockOff() {
+        var l = fs.lock; fs.lock = null;
+        if (l) l.release().catch(function () {});
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && fs.open) wakeLockOn();
+      });
+      function setTheme(color) {
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (!m) return;
+        if (fs.theme == null) fs.theme = m.getAttribute("content");
+        m.setAttribute("content", color);
+      }
+      function openFsCard() {
+        if (fs.open) return;
+        var num = norm(loadCard().number);
+        if (!valid(num)) return;
+        try { drawFsCodes(num); } catch (e) { return; }
+        fs.open = true;
+        fs.scrollY = window.scrollY || 0;
+        document.body.classList.add("fs-open");
+        show($("fsCard"), true);
+        setTheme("#ffffff");
+        try { history.pushState({ bkFsCard: 1 }, "", location.href); fs.pushed = true; } catch (e) { fs.pushed = false; }
+        var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req && !(document.fullscreenElement || document.webkitFullscreenElement)) {
+          try {
+            var pr = req.call(el, { navigationUI: "hide" });
+            fs.wentFull = true;
+            if (pr && pr.catch) pr.catch(function () { fs.wentFull = false; });
+          } catch (e) { fs.wentFull = false; }
+        }
+        wakeLockOn();
+        $("fsClose").focus();
+      }
+      function closeFsCard(fromHistory) {
+        if (!fs.open) return;
+        fs.open = false;
+        wakeLockOff();
+        if (fs.wentFull && (document.fullscreenElement || document.webkitFullscreenElement)) {
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          try { var pr = ex && ex.call(document); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+        }
+        fs.wentFull = false;
+        show($("fsCard"), false);
+        document.body.classList.remove("fs-open");
+        if (fs.theme != null) { setTheme(fs.theme); fs.theme = null; }
+        window.scrollTo(0, fs.scrollY);
+        var wasPushed = fs.pushed; fs.pushed = false;
+        if (!fromHistory && wasPushed && history.state && history.state.bkFsCard) history.back();
+        var cardEl = $("clubCard"); if (cardEl) try { cardEl.focus({ preventScroll: true }); } catch (e) {}
+      }
+      window.addEventListener("popstate", function () { if (fs.open) closeFsCard(true); });
+      function onFsChange() {
+        // Android back / swipe leaves browser full screen first: treat that as closing the card.
+        if (fs.open && fs.wentFull && !(document.fullscreenElement || document.webkitFullscreenElement)) closeFsCard(false);
+      }
+      document.addEventListener("fullscreenchange", onFsChange);
+      document.addEventListener("webkitfullscreenchange", onFsChange);
+      document.addEventListener("keydown", function (e) { if (fs.open && e.key === "Escape") closeFsCard(false); });
+      $("fsClose").addEventListener("click", function () { closeFsCard(false); });
+      $("clubCard").addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("button")) return;   // Add name / Change card keep working
+        openFsCard();
+      });
+      $("clubCard").addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); openFsCard(); }
+      });
+      if (history.state && history.state.bkFsCard) { try { history.replaceState(null, "", location.href); } catch (e) {} }
+      window.BirkhillCard = { open: openFsCard, close: closeFsCard };
 
       function isCurrent(p, now) {
         if (p.start_iso) {
