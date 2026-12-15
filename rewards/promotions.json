@@ -1,6 +1,6 @@
 {
- "updated": "15 December 2026, 4:16pm",
- "updated_iso": "2026-12-15T16:16:27+00:00",
+ "updated": "15 December 2026, 5:36pm",
+ "updated_iso": "2026-12-15T17:36:46+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -1931,7 +1931,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "",
-   "note": "Loyal customers only on the till",
+   "note": "",
    "pack": "",
    "barcode": "7610113034088",
    "barcodes": [
@@ -3745,7 +3745,7 @@
    "department": "Snacks",
    "dept_key": "snacks",
    "picture": "pimg/7622201439095.jpg",
-   "note": "Mix and match, 6 products; Loyal customers only on the till",
+   "note": "Mix and match, 6 products",
    "pack": "74.6G",
    "barcode": "7622201439095",
    "barcodes": [
@@ -4192,7 +4192,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5000281083704.jpg",
-   "note": "Loyal customers only on the till",
+   "note": "",
    "pack": "70CL",
    "barcode": "5000281083704",
    "barcodes": [
@@ -4614,7 +4614,7 @@
    "department": "Soft drinks",
    "dept_key": "soft_drinks",
    "picture": "pimg/5000112693683.jpg",
-   "note": "Mix and match, 2 products; Loyal customers only on the till",
+   "note": "Mix and match, 2 products",
    "pack": "",
    "barcode": "5000112693683",
    "barcodes": [
@@ -7022,7 +7022,7 @@
   {
    "id": "till-15243",
    "source": "till",
-   "title": "Gordons Gin 70CL and 1 more",
+   "title": "Gordons Gin 70CL",
    "deal": "Now \u00a314.99",
    "normal": "\u00a318.19 each",
    "end": "3 January 2027",
@@ -7031,22 +7031,15 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5000289939898.jpg",
-   "note": "Mix and match, 2 products; Loyal customers only on the till",
+   "note": "",
    "pack": "35CL",
    "barcode": "5000289939898",
    "barcodes": [
-    "5000289939898",
-    "5000289938440"
+    "5000289939898"
    ],
-   "items": [
-    "Gordons Gin 70CL",
-    "Gordons Pink Gin 70Cl"
-   ],
-   "item_barcodes": [
-    "5000289939898",
-    "5000289938440"
-   ],
-   "headline": "Gordons 35CL",
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Gordons Gin 70CL 35CL",
    "promo_name": "Only \u00a314.99",
    "kind": "price",
    "qty": 1,
@@ -7062,22 +7055,12 @@
      "size": "35CL",
      "picture": "img/5000289939898.jpg",
      "photo": "pimg/5000289939898.jpg"
-    },
-    {
-     "name": "Gordons Pink Gin 70Cl",
-     "barcode": "5000289938440",
-     "price": "17.99",
-     "size": "1",
-     "picture": "img/5000289938440.jpg",
-     "photo": "pimg/5000289938440.jpg"
     }
    ],
    "pictures": [
-    "pimg/5000289939898.jpg",
-    "pimg/5000289938440.jpg"
+    "pimg/5000289939898.jpg"
    ],
    "picture_ratios": [
-    0.337,
     0.337
    ],
    "photo_source": "Appy Shop"
@@ -7085,39 +7068,50 @@
   {
    "id": "till-15244",
    "source": "till",
-   "title": "Gordons Pink Gin \u00a318.99 and 1 more",
+   "title": "Gordons Pink Gin 70Cl and 2 more",
    "deal": "Now \u00a316.99",
-   "normal": "\u00a318.99 each",
+   "normal": "\u00a317.99 each",
    "end": "3 January 2027",
    "end_iso": "2027-01-03T23:59:59+00:00",
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "pimg/5000289939911.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "70CL",
-   "barcode": "5000289939911",
+   "picture": "pimg/5000289938440.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "1",
+   "barcode": "5000289938440",
    "barcodes": [
+    "5000289938440",
     "5000289939911",
     "5000289939935"
    ],
    "items": [
+    "Gordons Pink Gin 70Cl",
     "Gordons Pink Gin \u00a318.99",
     "Gord Lem Meri Gin \u00a318.99"
    ],
    "item_barcodes": [
+    "5000289938440",
     "5000289939911",
     "5000289939935"
    ],
-   "headline": "Gordons And Gord 70CL",
+   "headline": "Gordons Pink Gin Range 70CL",
    "promo_name": "Only \u00a316.99",
    "kind": "price",
    "qty": 1,
    "free_qty": 0,
    "price": "16.99",
-   "normal_price": "18.99",
-   "save": "2.00",
+   "normal_price": "17.99",
+   "save": "1.00",
    "lines": [
+    {
+     "name": "Gordons Pink Gin 70Cl",
+     "barcode": "5000289938440",
+     "price": "17.99",
+     "size": "1",
+     "picture": "img/5000289938440.jpg",
+     "photo": "pimg/5000289938440.jpg"
+    },
     {
      "name": "Gordons Pink Gin \u00a318.99",
      "barcode": "5000289939911",
@@ -7136,12 +7130,14 @@
     }
    ],
    "pictures": [
+    "pimg/5000289938440.jpg",
     "pimg/5000289939911.jpg"
    ],
    "picture_ratios": [
+    0.337,
     0.31
    ],
-   "photo_source": "Parfetts"
+   "photo_source": "Appy Shop, Parfetts"
   },
   {
    "id": "till-15222",
@@ -8751,137 +8747,6 @@
    ],
    "picture_ratios": [
     1.401
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-15322",
-   "source": "till",
-   "title": "Kit Kat Chunkyduo Sltd Carml and 7 more",
-   "deal": "Now \u00a30.85",
-   "normal": "\u00a31.50 each",
-   "end": "3 January 2027",
-   "end_iso": "2027-01-03T23:59:59+00:00",
-   "start_iso": "2026-12-07T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/3800020401231.jpg",
-   "note": "Mix and match, 8 products; Loyal customers only on the till",
-   "pack": "68G",
-   "barcode": "3800020401231",
-   "barcodes": [
-    "3800020401231",
-    "3800020418697",
-    "7613033126390",
-    "7613034043870",
-    "7613036513005",
-    "7613036521208",
-    "8445291384941",
-    "8445291892439"
-   ],
-   "items": [
-    "Kit Kat Chunkyduo Sltd Carml",
-    "Nestle Kit Kat Chunky Duo 64G",
-    "Nestle Yorkie Mi",
-    "Nestle Yorkie Raisin & Biscuit Duo",
-    "Nestle Lion Milk Duo",
-    "Lion White Duo S",
-    "Yorkie Brownie Duo",
-    "Yorkie Duo Caramel Pretzel"
-   ],
-   "item_barcodes": [
-    "3800020401231",
-    "3800020418697",
-    "7613033126390",
-    "7613034043870",
-    "7613036513005",
-    "7613036521208",
-    "8445291384941",
-    "8445291892439"
-   ],
-   "headline": "Kit, Nestle And More",
-   "promo_name": "Only \u00a30.85",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "0.85",
-   "normal_price": "1.50",
-   "save": "0.65",
-   "lines": [
-    {
-     "name": "Kit Kat Chunkyduo Sltd Carml",
-     "barcode": "3800020401231",
-     "price": "1.50",
-     "size": "68G",
-     "picture": "img/3800020401231.jpg",
-     "photo": "pimg/3800020401231.jpg"
-    },
-    {
-     "name": "Nestle Kit Kat Chunky Duo 64G",
-     "barcode": "3800020418697",
-     "price": "1.40",
-     "size": "64G",
-     "picture": "img/3800020418697.jpg",
-     "photo": "pimg/3800020418697.jpg"
-    },
-    {
-     "name": "Nestle Yorkie Mi",
-     "barcode": "7613033126390",
-     "price": "1.40",
-     "size": "72G",
-     "picture": "img/7613033126390.jpg",
-     "photo": "pimg/7613033126390.jpg"
-    },
-    {
-     "name": "Nestle Yorkie Raisin & Biscuit Duo",
-     "barcode": "7613034043870",
-     "price": "1.40",
-     "size": "66G",
-     "picture": "img/7613034043870.jpg",
-     "photo": "pimg/7613034043870.jpg"
-    },
-    {
-     "name": "Nestle Lion Milk Duo",
-     "barcode": "7613036513005",
-     "price": "1.40",
-     "size": "60G",
-     "picture": "img/7613036513005.jpg",
-     "photo": "pimg/7613036513005.jpg"
-    },
-    {
-     "name": "Lion White Duo S",
-     "barcode": "7613036521208",
-     "price": "1.40",
-     "size": "60G",
-     "picture": "img/7613036521208.jpg",
-     "photo": "pimg/7613036521208.jpg"
-    },
-    {
-     "name": "Yorkie Brownie Duo",
-     "barcode": "8445291384941",
-     "price": "1.40",
-     "size": "",
-     "picture": "img/8445291384941.jpg",
-     "photo": "pimg/8445291384941.jpg"
-    },
-    {
-     "name": "Yorkie Duo Caramel Pretzel",
-     "barcode": "8445291892439",
-     "price": "1.45",
-     "size": "66G",
-     "picture": "img/8445291892439.jpg",
-     "photo": "pimg/8445291892439.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/3800020401231.jpg",
-    "pimg/3800020418697.jpg",
-    "pimg/7613033126390.jpg"
-   ],
-   "picture_ratios": [
-    1.286,
-    1.291,
-    1.264
    ],
    "photo_source": "Parfetts"
   },
@@ -13577,29 +13442,29 @@
   {
    "id": "till-15246",
    "source": "till",
-   "title": "Smirnoff Vodka PM \u00a317.99 and 1 more",
+   "title": "Smirnoff Red PM1759 and 1 more",
    "deal": "Now \u00a314.99",
-   "normal": "\u00a317.99 each",
+   "normal": "\u00a317.59 each",
    "end": "3 January 2027",
    "end_iso": "2027-01-03T23:59:59+00:00",
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "pimg/5410316972000.jpg",
-   "note": "Mix and match, 2 products; Loyal customers only on the till",
-   "pack": "70CL",
-   "barcode": "5410316972000",
+   "picture": "pimg/5410316961653.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "1",
+   "barcode": "5410316961653",
    "barcodes": [
-    "5410316972000",
-    "5410316961653"
+    "5410316961653",
+    "5410316972000"
    ],
    "items": [
-    "Smirnoff Vodka PM \u00a317.99",
-    "Smirnoff Red PM1759"
+    "Smirnoff Red PM1759",
+    "Smirnoff Vodka PM \u00a317.99"
    ],
    "item_barcodes": [
-    "5410316972000",
-    "5410316961653"
+    "5410316961653",
+    "5410316972000"
    ],
    "headline": "Smirnoff 70CL",
    "promo_name": "Only \u00a314.99",
@@ -13607,17 +13472,9 @@
    "qty": 1,
    "free_qty": 0,
    "price": "14.99",
-   "normal_price": "17.99",
-   "save": "3.00",
+   "normal_price": "17.59",
+   "save": "2.60",
    "lines": [
-    {
-     "name": "Smirnoff Vodka PM \u00a317.99",
-     "barcode": "5410316972000",
-     "price": "17.99",
-     "size": "70CL",
-     "picture": "",
-     "photo": "pimg/5410316972000.jpg"
-    },
     {
      "name": "Smirnoff Red PM1759",
      "barcode": "5410316961653",
@@ -13625,11 +13482,19 @@
      "size": "1",
      "picture": "img/5410316961653.jpg",
      "photo": "pimg/5410316961653.jpg"
+    },
+    {
+     "name": "Smirnoff Vodka PM \u00a317.99",
+     "barcode": "5410316972000",
+     "price": "17.99",
+     "size": "70CL",
+     "picture": "",
+     "photo": "pimg/5410316972000.jpg"
     }
    ],
    "pictures": [
-    "pimg/5410316972000.jpg",
-    "pimg/5410316961653.jpg"
+    "pimg/5410316961653.jpg",
+    "pimg/5410316972000.jpg"
    ],
    "picture_ratios": [
     0.29,
@@ -15816,6 +15681,190 @@
    "photo_source": "Appy Shop"
   },
   {
+   "id": "till-15322",
+   "source": "till",
+   "title": "Kit Kat Chunkyduo Sltd Carml and 12 more",
+   "deal": "3 for \u00a33.00",
+   "normal": "\u00a31.50 each",
+   "end": "31 January 2027",
+   "end_iso": "2027-01-31T23:59:59+00:00",
+   "start_iso": "2026-12-07T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/3800020401231.jpg",
+   "note": "Mix and match, 13 products",
+   "pack": "68G",
+   "barcode": "3800020401231",
+   "barcodes": [
+    "3800020401231",
+    "3800020418697",
+    "5000159558181",
+    "5000159605144",
+    "5000159605441",
+    "5000159606165",
+    "5000159610582",
+    "7613033126390",
+    "7613034043870",
+    "7613036513005",
+    "7613036521208",
+    "8445291384941",
+    "8445291892439"
+   ],
+   "items": [
+    "Kit Kat Chunkyduo Sltd Carml",
+    "Nestle Kit Kat Chunky Duo 64G",
+    "Twix Xtra Twin Mlk Chocolate",
+    "Mars Duo Bar",
+    "Snickers Duo Bar",
+    "Twix White Xtra Twin 75G",
+    "Bounty Trio Bar",
+    "Nestle Yorkie Mi",
+    "Nestle Yorkie Raisin & Biscuit Duo",
+    "Nestle Lion Milk Duo",
+    "Lion White Duo S",
+    "Yorkie Brownie Duo"
+   ],
+   "item_barcodes": [
+    "3800020401231",
+    "3800020418697",
+    "5000159558181",
+    "5000159605144",
+    "5000159605441",
+    "5000159606165",
+    "5000159610582",
+    "7613033126390",
+    "7613034043870",
+    "7613036513005",
+    "7613036521208",
+    "8445291384941"
+   ],
+   "headline": "Kit, Nestle And More",
+   "promo_name": "Buy 3 For \u00a33.00 Duo",
+   "kind": "multi",
+   "qty": 3,
+   "free_qty": 0,
+   "price": "3.00",
+   "normal_price": "1.50",
+   "save": "1.50",
+   "lines": [
+    {
+     "name": "Kit Kat Chunkyduo Sltd Carml",
+     "barcode": "3800020401231",
+     "price": "1.50",
+     "size": "68G",
+     "picture": "img/3800020401231.jpg",
+     "photo": "pimg/3800020401231.jpg"
+    },
+    {
+     "name": "Nestle Kit Kat Chunky Duo 64G",
+     "barcode": "3800020418697",
+     "price": "1.40",
+     "size": "64G",
+     "picture": "img/3800020418697.jpg",
+     "photo": "pimg/3800020418697.jpg"
+    },
+    {
+     "name": "Twix Xtra Twin Mlk Chocolate",
+     "barcode": "5000159558181",
+     "price": "1.50",
+     "size": "",
+     "picture": "img/5000159558181.jpg",
+     "photo": "pimg/5000159558181.jpg"
+    },
+    {
+     "name": "Mars Duo Bar",
+     "barcode": "5000159605144",
+     "price": "1.45",
+     "size": "69G",
+     "picture": "img/5000159605144.jpg",
+     "photo": "pimg/5000159605144.jpg"
+    },
+    {
+     "name": "Snickers Duo Bar",
+     "barcode": "5000159605441",
+     "price": "1.45",
+     "size": "69G",
+     "picture": "img/5000159605441.jpg",
+     "photo": "pimg/5000159605441.jpg"
+    },
+    {
+     "name": "Twix White Xtra Twin 75G",
+     "barcode": "5000159606165",
+     "price": "1.45",
+     "size": "",
+     "picture": "img/5000159606165.jpg",
+     "photo": "pimg/5000159606165.jpg"
+    },
+    {
+     "name": "Bounty Trio Bar",
+     "barcode": "5000159610582",
+     "price": "1.45",
+     "size": "85G",
+     "picture": "img/5000159610582.jpg",
+     "photo": "pimg/5000159610582.jpg"
+    },
+    {
+     "name": "Nestle Yorkie Mi",
+     "barcode": "7613033126390",
+     "price": "1.40",
+     "size": "72G",
+     "picture": "img/7613033126390.jpg",
+     "photo": "pimg/7613033126390.jpg"
+    },
+    {
+     "name": "Nestle Yorkie Raisin & Biscuit Duo",
+     "barcode": "7613034043870",
+     "price": "1.40",
+     "size": "66G",
+     "picture": "img/7613034043870.jpg",
+     "photo": "pimg/7613034043870.jpg"
+    },
+    {
+     "name": "Nestle Lion Milk Duo",
+     "barcode": "7613036513005",
+     "price": "1.40",
+     "size": "60G",
+     "picture": "img/7613036513005.jpg",
+     "photo": "pimg/7613036513005.jpg"
+    },
+    {
+     "name": "Lion White Duo S",
+     "barcode": "7613036521208",
+     "price": "1.40",
+     "size": "60G",
+     "picture": "img/7613036521208.jpg",
+     "photo": "pimg/7613036521208.jpg"
+    },
+    {
+     "name": "Yorkie Brownie Duo",
+     "barcode": "8445291384941",
+     "price": "1.40",
+     "size": "",
+     "picture": "img/8445291384941.jpg",
+     "photo": "pimg/8445291384941.jpg"
+    },
+    {
+     "name": "Yorkie Duo Caramel Pretzel",
+     "barcode": "8445291892439",
+     "price": "1.45",
+     "size": "66G",
+     "picture": "img/8445291892439.jpg",
+     "photo": "pimg/8445291892439.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/3800020401231.jpg",
+    "pimg/3800020418697.jpg",
+    "pimg/5000159558181.jpg"
+   ],
+   "picture_ratios": [
+    1.286,
+    1.291,
+    1.769
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-14465",
    "source": "till",
    "title": "Rowntrees Mango Ice Lolly",
@@ -17339,7 +17388,7 @@
   {
    "id": "till-5457",
    "source": "till",
-   "title": "Jacks Basmati Rice Mc PM119 and 3 more",
+   "title": "Jacks Basmati Rice Mc PM119 and 4 more",
    "deal": "2 for \u00a32.00",
    "normal": "\u00a31.19 each",
    "end": null,
@@ -17348,26 +17397,29 @@
    "department": "Grocery",
    "dept_key": "grocery",
    "picture": "pimg/5059944013497.jpg",
-   "note": "Mix and match, 4 products",
+   "note": "Mix and match, 5 products",
    "pack": "1",
    "barcode": "5059944013497",
    "barcodes": [
     "5059944013497",
     "5059944013510",
     "5059944013534",
-    "5059944013558"
+    "5059944013558",
+    "5063249308318"
    ],
    "items": [
     "Jacks Basmati Rice Mc PM119",
     "Jacks Egg Fried \u00a31.19",
     "Jacks Lg Grn Rice \u00a31.19",
-    "Jacks Sp Mex Rice Mic PM119"
+    "Jacks Sp Mex Rice Mic PM119",
+    "Jacks Bsm Mc PM119 PM2F200"
    ],
    "item_barcodes": [
     "5059944013497",
     "5059944013510",
     "5059944013534",
-    "5059944013558"
+    "5059944013558",
+    "5063249308318"
    ],
    "headline": "Jacks",
    "promo_name": "2 For 2.00",
@@ -17409,6 +17461,14 @@
      "size": "",
      "picture": "img/5059944013558.jpg",
      "photo": "pimg/5059944013558.jpg"
+    },
+    {
+     "name": "Jacks Bsm Mc PM119 PM2F200",
+     "barcode": "5063249308318",
+     "price": "1.19",
+     "size": "1",
+     "picture": "",
+     "photo": ""
     }
    ],
    "pictures": [
