@@ -149,6 +149,7 @@
   <div id="stockinSyncBar" class="si-sync-bar">
     <button type="button" id="stockinSyncBtn" class="si-sync-btn">Synchronize</button>
     <p id="stockinSyncMeta" class="si-sync-meta">Last synced: not yet</p>
+    <p id="stockinSyncAlert" class="si-sync-meta is-error" style="font-weight:700" hidden></p>
     <ul id="stockinSyncSuppliers" class="si-sync-sups" hidden></ul>
   </div>
   <div id="pill" class="pill hidden"></div>
@@ -2012,7 +2013,37 @@
     if (!when) return "Last synced: not yet";
     return "Last synced " + when;
   }
+  // 15 Dec 2026 (Vijay): red alert in the sync bar when a finished delivery is still not on the till after 5 minutes.
+  // In-app only. Uses the box alert in stockin_sync.json plus this phone's own finished jobs.
+  function localUnsynced() {
+    var loc = jget(K.docs, {}) || {}, sd = SI ? docsById() : {}, now = Date.now(), out = [];
+    Object.keys(loc).forEach(function (id) {
+      var L = loc[id], S = sd[id];
+      if (!L || L.localStatus !== "approved") return;
+      if (S && (DONE_STATUS[S.status] || S.status === "pending_approval" || (S.till_draft && (S.rev || 0) >= (L.rev || 0)))) return;
+      var at = Date.parse(L.updated || "") || 0;
+      if (!at || now - at < 5 * 60 * 1000 || now - at > 7 * 864e5) return;
+      out.push({ ref: L.ref || id, at: at });
+    });
+    return out;
+  }
+  function renderDeliveryAlert() {
+    var el = $("stockinSyncAlert"); if (!el) return;
+    var msgs = [], mine = [], box = stockinSyncInfo && stockinSyncInfo.alert;
+    try { mine = localUnsynced(); } catch (e) { mine = []; }
+    if (mine.length) {
+      var q = (jget(K.queue, []) || []).length;
+      msgs.push("\u26A0 " + mine.length + (mine.length === 1 ? " delivery" : " deliveries") + " finished on this phone " + (mine.length === 1 ? "is" : "are") + " not on the till yet after 5 minutes: " +
+        mine.slice(0, 4).map(function (m) { var t = ""; try { t = new Date(m.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }); } catch (e) {} return m.ref + (t ? " (finished " + t + ")" : ""); }).join(", ") + ". " +
+        (q ? "This phone still has " + q + " save" + (q === 1 ? "" : "s") + " to send: check the signal and keep the app open." : "It is saved and queued, nothing is lost. Press Synchronize. If this stays, tell the manager."));
+    }
+    if (box) msgs.push("\u26A0 " + box);
+    el.textContent = msgs.join(" ");
+    el.hidden = !msgs.length;
+  }
+  setInterval(function () { try { renderDeliveryAlert(); } catch (e) {} }, 60000);
   function applyStockinSync(info) {
+    setTimeout(function () { try { renderDeliveryAlert(); } catch (e) {} }, 0);
     stockinSyncInfo = info || stockinSyncInfo;
     var waiting = _siSyncUntil && Date.now() < _siSyncUntil;
     if (!waiting) syncBtns(false);
