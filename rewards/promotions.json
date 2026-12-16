@@ -1,6 +1,6 @@
 {
- "updated": "16 December 2026, 7:21pm",
- "updated_iso": "2026-12-16T19:21:38+00:00",
+ "updated": "16 December 2026, 8:21pm",
+ "updated_iso": "2026-12-16T20:21:55+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15633,6 +15633,52 @@
     0.377
    ],
    "photo_source": "Appy Shop"
+  },
+  {
+   "id": "till-15389",
+   "source": "till",
+   "title": "Walkers L&p Worcester PM149",
+   "deal": "2 for \u00a32.00",
+   "normal": "\u00a31.49 each",
+   "end": "30 January 2027",
+   "end_iso": "2027-01-30T23:59:59+00:00",
+   "start_iso": "2026-12-16T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000328085906.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5000328085906",
+   "barcodes": [
+    "5000328085906"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Walkers L&p Worcester",
+   "promo_name": "Now 2 For \u00a32",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "1.49",
+   "save": "0.98",
+   "lines": [
+    {
+     "name": "Walkers L&p Worcester PM149",
+     "barcode": "5000328085906",
+     "price": "1.49",
+     "size": "",
+     "picture": "img/5000328085906.jpg",
+     "photo": "pimg/5000328085906.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000328085906.jpg"
+   ],
+   "picture_ratios": [
+    0.823
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15322",
