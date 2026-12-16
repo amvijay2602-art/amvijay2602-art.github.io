@@ -1,54 +1,8 @@
 {
- "updated": "15 December 2026, 9:16pm",
- "updated_iso": "2026-12-15T21:16:50+00:00",
+ "updated": "16 December 2026, 7:25am",
+ "updated_iso": "2026-12-16T07:25:20+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15142",
-   "source": "till",
-   "title": "Walkers Cheese&onion 6PK",
-   "deal": "Now \u00a31.35",
-   "normal": "\u00a32.49 each",
-   "end": "15 December 2026",
-   "end_iso": "2026-12-15T23:59:59+00:00",
-   "start_iso": "2026-11-17T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/5000328375373.jpg",
-   "note": "",
-   "pack": "6X25G",
-   "barcode": "5000328375373",
-   "barcodes": [
-    "5000328375373"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Walkers Cheese&onion 6PK 6x25g",
-   "promo_name": "Only \u00a31.35 O/d",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.35",
-   "normal_price": "2.49",
-   "save": "1.14",
-   "lines": [
-    {
-     "name": "Walkers Cheese&onion 6PK",
-     "barcode": "5000328375373",
-     "price": "2.49",
-     "size": "6X25G",
-     "picture": "img/5000328375373.jpg",
-     "photo": "pimg/5000328375373.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000328375373.jpg"
-   ],
-   "picture_ratios": [
-    0.766
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-15159",
    "source": "till",
