@@ -1,6 +1,6 @@
 {
- "updated": "18 December 2026, 4:07pm",
- "updated_iso": "2026-12-18T16:07:52+00:00",
+ "updated": "18 December 2026, 5:09pm",
+ "updated_iso": "2026-12-18T17:09:05+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -361,7 +361,7 @@
      "barcode": "8006530376884",
      "price": "5.99",
      "size": "16'S",
-     "picture": "",
+     "picture": "img/8006530376884.jpg",
      "photo": "pimg/8006530376884.jpg"
     },
     {
@@ -5562,7 +5562,7 @@
     {
      "name": "Dela Steri Banan Milk",
      "barcode": "5016860000185",
-     "price": "1.59",
+     "price": "1.65",
      "size": "500ML",
      "picture": "",
      "photo": "pimg/5016860000185.jpg"
@@ -12020,7 +12020,7 @@
      "barcode": "5000232040893",
      "price": "1.59",
      "size": "432G",
-     "picture": "",
+     "picture": "img/5000232040893.jpg",
      "photo": "pimg/5000232040893.jpg"
     }
    ],
@@ -16718,6 +16718,82 @@
    "photo_source": "Appy Shop"
   },
   {
+   "id": "till-15391",
+   "source": "till",
+   "title": "Fruit Shoot Orange Nas PM99 and 2 more",
+   "deal": "2 for \u00a31.50",
+   "normal": "\u00a30.99 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-18T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5010102352070.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "",
+   "barcode": "5010102352070",
+   "barcodes": [
+    "5010102352070",
+    "5010102352100",
+    "5010102352131"
+   ],
+   "items": [
+    "Fruit Shoot Orange Nas PM99",
+    "Fruit Shoot App&blkcrnt PM99",
+    "F/sht Summr Frt Ls 99P"
+   ],
+   "item_barcodes": [
+    "5010102352070",
+    "5010102352100",
+    "5010102352131"
+   ],
+   "headline": "Fruit Shoot Range 275ML",
+   "promo_name": "2 For \u00a31.50",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.50",
+   "normal_price": "0.99",
+   "save": "0.48",
+   "lines": [
+    {
+     "name": "Fruit Shoot Orange Nas PM99",
+     "barcode": "5010102352070",
+     "price": "0.99",
+     "size": "",
+     "picture": "img/5010102352070.jpg",
+     "photo": "pimg/5010102352070.jpg"
+    },
+    {
+     "name": "Fruit Shoot App&blkcrnt PM99",
+     "barcode": "5010102352100",
+     "price": "0.99",
+     "size": "",
+     "picture": "img/5010102352100.jpg",
+     "photo": "pimg/5010102352100.jpg"
+    },
+    {
+     "name": "F/sht Summr Frt Ls 99P",
+     "barcode": "5010102352131",
+     "price": "0.99",
+     "size": "275ML",
+     "picture": "img/5010102352131.jpg",
+     "photo": "pimg/5010102352131.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5010102352070.jpg",
+    "pimg/5010102352100.jpg",
+    "pimg/5010102352131.jpg"
+   ],
+   "picture_ratios": [
+    1.0,
+    0.998,
+    0.997
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-5741",
    "source": "till",
    "title": "Gourmet Beefingravy PM2/129 and 1 more",
@@ -17539,6 +17615,52 @@
    "pictures": [],
    "picture_ratios": [],
    "photo_source": ""
+  },
+  {
+   "id": "till-15390",
+   "source": "till",
+   "title": "Ka Spark Blck Grap \u00a31.19",
+   "deal": "2 for \u00a31.80",
+   "normal": "\u00a31.19 each",
+   "end": null,
+   "end_iso": null,
+   "start_iso": "2026-12-18T00:00:00+00:00",
+   "department": "Soft drinks",
+   "dept_key": "soft_drinks",
+   "picture": "pimg/5000382127543.jpg",
+   "note": "",
+   "pack": "500ML",
+   "barcode": "5000382127543",
+   "barcodes": [
+    "5000382127543"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Ka Spark Blck Grap 500ML",
+   "promo_name": "2 For \u00a31.80",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.80",
+   "normal_price": "1.19",
+   "save": "0.58",
+   "lines": [
+    {
+     "name": "Ka Spark Blck Grap \u00a31.19",
+     "barcode": "5000382127543",
+     "price": "1.19",
+     "size": "500ML",
+     "picture": "img/5000382127543.jpg",
+     "photo": "pimg/5000382127543.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000382127543.jpg"
+   ],
+   "picture_ratios": [
+    0.316
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-14454",
