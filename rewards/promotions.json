@@ -1,6 +1,6 @@
 {
- "updated": "20 December 2026, 6:13pm",
- "updated_iso": "2026-12-20T18:13:24+00:00",
+ "updated": "20 December 2026, 7:20pm",
+ "updated_iso": "2026-12-20T19:20:41+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15565,6 +15565,69 @@
     0.959
    ],
    "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15395",
+   "source": "till",
+   "title": "Maltesers Reindeer and 1 more",
+   "deal": "2 for \u00a31.00",
+   "normal": "\u00a31.00 each",
+   "end": "10 January 2027",
+   "end_iso": "2027-01-10T23:59:59+00:00",
+   "start_iso": "2026-12-20T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000159551281.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "1",
+   "barcode": "5000159551281",
+   "barcodes": [
+    "5000159551281",
+    "5056357915110"
+   ],
+   "items": [
+    "Maltesers Reindeer",
+    "Malteser Gingerbd R/deer"
+   ],
+   "item_barcodes": [
+    "5000159551281",
+    "5056357915110"
+   ],
+   "headline": "Maltesers And Malteser 29G",
+   "promo_name": "2 For \u00a31.00",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.00",
+   "save": "1.00",
+   "lines": [
+    {
+     "name": "Maltesers Reindeer",
+     "barcode": "5000159551281",
+     "price": "1.00",
+     "size": "1",
+     "picture": "",
+     "photo": "pimg/5000159551281.jpg"
+    },
+    {
+     "name": "Malteser Gingerbd R/deer",
+     "barcode": "5056357915110",
+     "price": "0.65",
+     "size": "29G",
+     "picture": "",
+     "photo": "pimg/5056357915110.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000159551281.jpg",
+    "pimg/5056357915110.jpg"
+   ],
+   "picture_ratios": [
+    0.98,
+    1.397
+   ],
+   "photo_source": "Bestway, Parfetts"
   },
   {
    "id": "till-15174",
