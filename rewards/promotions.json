@@ -1,6 +1,6 @@
 {
- "updated": "21 December 2026, 6:13pm",
- "updated_iso": "2026-12-21T18:13:05+00:00",
+ "updated": "21 December 2026, 7:08pm",
+ "updated_iso": "2026-12-21T19:08:15+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15767,6 +15767,52 @@
    "pictures": [],
    "picture_ratios": [],
    "photo_source": ""
+  },
+  {
+   "id": "till-15397",
+   "source": "till",
+   "title": "Cruzcampo Seville Orange",
+   "deal": "Now \u00a34.50",
+   "normal": "\u00a35.99 each",
+   "end": "31 January 2027",
+   "end_iso": "2027-01-31T23:59:59+00:00",
+   "start_iso": "2026-12-21T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/5035766066743.jpg",
+   "note": "",
+   "pack": "440ML",
+   "barcode": "5035766066743",
+   "barcodes": [
+    "5035766066743"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Cruzcampo Seville Orange 440ML",
+   "promo_name": "Only \u00a34.50",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.50",
+   "normal_price": "5.99",
+   "save": "1.49",
+   "lines": [
+    {
+     "name": "Cruzcampo Seville Orange",
+     "barcode": "5035766066743",
+     "price": "5.99",
+     "size": "440ML",
+     "picture": "img/5035766066743.jpg",
+     "photo": "pimg/5035766066743.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5035766066743.jpg"
+   ],
+   "picture_ratios": [
+    0.905
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15322",
