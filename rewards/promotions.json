@@ -1,6 +1,6 @@
 {
- "updated": "21 December 2026, 4:13pm",
- "updated_iso": "2026-12-21T16:13:23+00:00",
+ "updated": "21 December 2026, 5:11pm",
+ "updated_iso": "2026-12-21T17:11:59+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -155,52 +155,6 @@
    ],
    "picture_ratios": [
     0.65
-   ],
-   "photo_source": "Parfetts"
-  },
-  {
-   "id": "till-14625",
-   "source": "till",
-   "title": "Lyons Viscount Biscuits",
-   "deal": "Now \u00a31.00",
-   "normal": "\u00a31.29 each",
-   "end": "31 December 2026",
-   "end_iso": "2026-12-31T23:59:59+00:00",
-   "start_iso": "2026-11-08T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/072417199578.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "072417199578",
-   "barcodes": [
-    "072417199578"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Lyons Viscount Biscuits",
-   "promo_name": "Only \u00a31 O/d",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "1.29",
-   "save": "0.29",
-   "lines": [
-    {
-     "name": "Lyons Viscount Biscuits",
-     "barcode": "072417199578",
-     "price": "1.29",
-     "size": "",
-     "picture": "img/072417199578.jpg",
-     "photo": "pimg/072417199578.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/072417199578.jpg"
-   ],
-   "picture_ratios": [
-    3.667
    ],
    "photo_source": "Parfetts"
   },
@@ -696,7 +650,7 @@
      "barcode": "5000112687422",
      "price": "2.59",
      "size": "330ML",
-     "picture": "",
+     "picture": "img/5000112687422.jpg",
      "photo": "pimg/5000112687422.jpg"
     },
     {
@@ -3699,7 +3653,7 @@
     {
      "name": "Cad Twirl Extra Duo",
      "barcode": "7622201675349",
-     "price": "1.40",
+     "price": "1.45",
      "size": "54G",
      "picture": "img/7622201675349.jpg",
      "photo": "pimg/7622201675349.jpg"
@@ -5006,7 +4960,7 @@
     {
      "name": "Colmans Seafood",
      "barcode": "8714100535301",
-     "price": "1.35",
+     "price": "1.99",
      "size": "155G",
      "picture": "img/8714100535301.jpg",
      "photo": "pimg/8714100535301.jpg"
@@ -7894,7 +7848,7 @@
      "barcode": "5000112687422",
      "price": "2.59",
      "size": "330ML",
-     "picture": "",
+     "picture": "img/5000112687422.jpg",
      "photo": "pimg/5000112687422.jpg"
     }
    ],
@@ -9709,7 +9663,7 @@
      "barcode": "5000354930485",
      "price": "1.99",
      "size": "1.1KG",
-     "picture": "",
+     "picture": "img/5000354930485.jpg",
      "photo": "pimg/5000354930485.jpg"
     }
    ],
@@ -11955,7 +11909,7 @@
      "barcode": "5000232040749",
      "price": "1.59",
      "size": "410G",
-     "picture": "",
+     "picture": "img/5000232040749.jpg",
      "photo": "pimg/5000232040749.jpg"
     },
     {
@@ -11963,7 +11917,7 @@
      "barcode": "5000232040787",
      "price": "1.59",
      "size": "410G",
-     "picture": "",
+     "picture": "img/5000232040787.jpg",
      "photo": "pimg/5000232040787.jpg"
     },
     {
@@ -18737,7 +18691,7 @@
     {
      "name": "Cad Twirl Extra Duo",
      "barcode": "7622201675349",
-     "price": "1.40",
+     "price": "1.45",
      "size": "54G",
      "picture": "img/7622201675349.jpg",
      "photo": "pimg/7622201675349.jpg"
