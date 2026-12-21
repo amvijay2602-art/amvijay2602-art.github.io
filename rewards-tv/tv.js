@@ -331,13 +331,20 @@ var BirkhillTv = (function () {
     }
     /* Chime only when the visible poster actually changes, not on first paint. */
     if (chime && next !== prev) playChime();
+    if (VOICE_READINGS) speakPoster(!!(chime && next !== prev));
   }
 
   function armSlides() {
+    if (VOICE_READINGS) return; /* speakPoster plans the next poster instead */
     if (slideTimer) clearInterval(slideTimer);
     slideTimer = null;
     if (slideCount < 2) return;
     slideTimer = setInterval(function () { showPoster(slideIndex + 1, true); }, SLIDE_MS);
+  }
+
+  function isTvExtra(node) {
+    var id = node && node.id;
+    return id === "promovoice" || id === "voicepill" || id === "xmaslights" || id === "xmasbanner" || id === "xmassnow";
   }
 
   function hideSlides() {
@@ -346,7 +353,8 @@ var BirkhillTv = (function () {
     var i;
     var node;
     slidesOn = false;
-    if (slideTimer) clearInterval(slideTimer);
+    if (VOICE_READINGS) stopVoice();
+    if (slideTimer) { clearInterval(slideTimer); clearTimeout(slideTimer); }
     slideTimer = null;
     slideCount = 0;
     slideKey = "";
@@ -356,7 +364,7 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint") node.style.display = "";
+      if (node && node.style && node.id !== "slides" && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint" && !isTvExtra(node)) node.style.display = "";
     }
   }
 
@@ -382,9 +390,10 @@ var BirkhillTv = (function () {
     nodes = document.body.childNodes;
     for (i = 0; i < nodes.length; i++) {
       node = nodes[i];
-      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint") node.style.display = "none";
+      if (node && node.style && node !== stage && node.id !== "keepawake" && node.id !== "slidechime" && node.id !== "advertbox" && node.id !== "soundhint" && !isTvExtra(node)) node.style.display = "none";
     }
     slideCount = posters.length;
+    slidePosters = posters;
     slideKey = key;
     slideIndex = 0;
     slidesOn = true;
@@ -447,6 +456,223 @@ var BirkhillTv = (function () {
     try { s.async = false; } catch (e) {}
     s.src = HIGHLIGHTS_URL + "?t=" + new Date().getTime();
     head.appendChild(s);
+  }
+
+
+  /* Promotion voice readings (21 Dec 2026).
+     Each Highlights poster is read aloud from the Rewards backend, which makes and caches a UK neural voice MP3:
+     GET /api/tv/tts/promo/<poster id>. The corner slideshow stays muted so it never talks over the reading.
+     The next poster waits until the reading has finished plus VOICE_PAUSE_MS. If the reading errors, is blocked
+     by autoplay, or is not finished within VOICE_MAX_MS, the slideshow moves on as normal and never stalls. */
+  var VOICE_READINGS = true;
+  var VOICE_URL = "https://rewards-club-staging-production.up.railway.app/api/tv/tts/promo/";
+  var VOICE_PAUSE_MS = 2000;
+  var VOICE_MAX_MS = 22000;
+  var VOICE_AFTER_CHIME_MS = 900;
+  var VOICE_START_WAIT_MS = 6000;
+  var slidePosters = [];
+  var voiceEl = null;
+  var voiceUnlocked = false;
+  var voiceBlocked = false;
+  var voiceSeq = 0;
+  var voiceTimers = [];
+  var voiceDelayTimer = null;
+
+  function clearVoiceTimers() {
+    var i;
+    for (i = 0; i < voiceTimers.length; i++) clearTimeout(voiceTimers[i]);
+    voiceTimers = [];
+    if (voiceDelayTimer) clearTimeout(voiceDelayTimer);
+    voiceDelayTimer = null;
+  }
+
+  function ensureVoice() {
+    var a;
+    if (voiceEl) return voiceEl;
+    if (typeof document === "undefined" || !document.createElement) return null;
+    try {
+      a = document.createElement("audio");
+      a.id = "promovoice";
+      try { a.preload = "auto"; } catch (e0) {}
+      if (document.body) document.body.appendChild(a);
+      voiceEl = a;
+    } catch (e) { voiceEl = null; }
+    return voiceEl;
+  }
+
+  function stopVoice() {
+    voiceSeq++;
+    clearVoiceTimers();
+    try { if (voiceEl && typeof voiceEl.pause === "function") voiceEl.pause(); } catch (e) {}
+  }
+
+  function showVoicePill(show) {
+    var el;
+    try {
+      el = document.getElementById("voicepill");
+      if (el && el.style) el.style.display = show ? "block" : "none";
+    } catch (e) {}
+  }
+
+  function ensureVoicePill() {
+    var el;
+    if (typeof document === "undefined" || !document.createElement || !document.body) return;
+    if (document.getElementById("voicepill")) return;
+    try {
+      el = document.createElement("div");
+      el.id = "voicepill";
+      el.innerHTML = "Tap / Press OK for Sound";
+      el.style.display = "none";
+      el.onclick = function () { unlockMedia(); };
+      document.body.appendChild(el);
+    } catch (e) {}
+  }
+
+  /* Plan when to move on from the poster now showing. */
+  function scheduleAdvance(ms) {
+    if (slideTimer) { clearTimeout(slideTimer); clearInterval(slideTimer); }
+    slideTimer = null;
+    if (slideCount < 2) return;
+    slideTimer = setTimeout(function () { showPoster(slideIndex + 1, true); }, ms);
+  }
+
+  function speakPoster(afterChime) {
+    var p;
+    var a;
+    var id;
+    var seq;
+    var started = false;
+    var done = false;
+    if (!VOICE_READINGS || !slidesOn || !slideCount) return;
+    p = slidePosters[slideIndex];
+    id = p && p.id ? String(p.id) : "";
+    stopVoice();
+    seq = voiceSeq;
+    if (!id || typeof encodeURIComponent !== "function") { scheduleAdvance(SLIDE_MS); return; }
+    a = ensureVoice();
+    if (!a) { scheduleAdvance(SLIDE_MS); return; }
+
+    function finish(extraMs) {
+      if (done || seq !== voiceSeq) return;
+      done = true;
+      clearVoiceTimers();
+      scheduleAdvance(extraMs);
+    }
+    function blocked() {
+      if (seq !== voiceSeq) return;
+      voiceBlocked = true;
+      if (!voiceUnlocked) showVoicePill(true);
+      finish(SLIDE_MS);
+    }
+    function playing() {
+      if (started || seq !== voiceSeq) return;
+      started = true;
+      voiceBlocked = false;
+      voiceUnlocked = true;
+      showVoicePill(false);
+    }
+
+    function start() {
+      var pr;
+      if (seq !== voiceSeq) return;
+      try {
+        a.onended = function () { finish(VOICE_PAUSE_MS); };
+        a.onerror = function () { finish(SLIDE_MS); };
+        a.onplaying = function () { playing(); };
+        a.src = VOICE_URL + encodeURIComponent(id);
+        try { a.muted = false; } catch (e0) {}
+        try { a.volume = 1; } catch (e1) {}
+      } catch (e2) { finish(SLIDE_MS); return; }
+      /* Never stall: hard limit for the whole reading. */
+      voiceTimers.push(setTimeout(function () { finish(VOICE_PAUSE_MS); }, VOICE_MAX_MS));
+      /* If playback has not started soon, treat it as blocked or failed. */
+      voiceTimers.push(setTimeout(function () {
+        if (!started && seq === voiceSeq && !done) {
+          if (a.paused === false && a.currentTime > 0) { playing(); return; }
+          blocked();
+        }
+      }, VOICE_START_WAIT_MS));
+      try {
+        if (typeof a.play !== "function") { finish(SLIDE_MS); return; }
+        pr = a.play();
+        if (pr && typeof pr.then === "function") {
+          pr.then(function () { playing(); }, function () { blocked(); });
+        }
+      } catch (e3) { blocked(); }
+    }
+
+    if (afterChime) voiceDelayTimer = setTimeout(start, VOICE_AFTER_CHIME_MS);
+    else start();
+  }
+
+  /* Called after sound is unlocked by a remote button, click or the pill. */
+  function keepAdvertMuted() {
+    try { applyAdvertAudio(document.getElementById("advert")); } catch (e) {}
+  }
+
+  function unlockVoice() {
+    voiceUnlocked = true;
+    showVoicePill(false);
+    if (voiceBlocked && slidesOn) speakPoster(false);
+  }
+
+  /* Full Christmas theme (approved by Vijay, 21 Dec 2026).
+     One switch: set CHRISTMAS_THEME = false (here) to turn it all off, e.g. in January.
+     Everything is drawn with plain elements and CSS classes (no canvas), pointer-events none, and a small
+     number of snowflakes so the Fire TV Stick Silk browser stays smooth. Styles live in index.html / build.py. */
+  var CHRISTMAS_THEME = true;
+  var XMAS_SNOWFLAKES = 26;
+  var XMAS_LIGHTS = 30;
+
+  function xmasAddClass(el, name) {
+    if (!el) return;
+    if ((" " + (el.className || "") + " ").indexOf(" " + name + " ") < 0) el.className = (el.className ? el.className + " " : "") + name;
+  }
+
+  function setupChristmas() {
+    var body, lights, banner, snow, i, el, colors, size;
+    if (typeof document === "undefined" || !document.body || !document.createElement) return;
+    body = document.body;
+    if (!CHRISTMAS_THEME) return;
+    xmasAddClass(body, "christmas-mode");
+    try {
+      if (!document.getElementById("xmaslights")) {
+        lights = document.createElement("div");
+        lights.id = "xmaslights";
+        colors = ["xl-r", "xl-g", "xl-y", "xl-b"];
+        for (i = 0; i < XMAS_LIGHTS; i++) {
+          el = document.createElement("span");
+          el.className = "xl " + colors[i % colors.length] + (i % 3 === 1 ? " xl-d1" : (i % 3 === 2 ? " xl-d2" : ""));
+          lights.appendChild(el);
+        }
+        body.appendChild(lights);
+      }
+      if (!document.getElementById("xmasbanner")) {
+        banner = document.createElement("div");
+        banner.id = "xmasbanner";
+        banner.innerHTML = "&#10052; Merry Christmas from Birkhill Stores &#10052;";
+        body.appendChild(banner);
+      }
+      if (!document.getElementById("xmassnow")) {
+        snow = document.createElement("div");
+        snow.id = "xmassnow";
+        for (i = 0; i < XMAS_SNOWFLAKES; i++) {
+          el = document.createElement("span");
+          size = 8 + ((i * 7) % 12);
+          el.className = "sf" + (i % 4 === 0 ? " sf-big" : "");
+          el.innerHTML = i % 3 === 0 ? "&#10052;" : "&#8226;";
+          el.style.left = ((i * 37 + 5) % 100) + "%";
+          el.style.fontSize = size + "px";
+          el.style.opacity = String(0.45 + ((i * 13) % 50) / 100);
+          el.style.webkitAnimationDuration = (9 + ((i * 5) % 9)) + "s";
+          el.style.animationDuration = (9 + ((i * 5) % 9)) + "s";
+          el.style.webkitAnimationDelay = "-" + ((i * 3) % 14) + "s";
+          el.style.animationDelay = "-" + ((i * 3) % 14) + "s";
+          snow.appendChild(el);
+        }
+        body.appendChild(snow);
+      }
+    } catch (e) {}
   }
 
   /* Soft chime when the Highlights poster changes.
@@ -518,6 +744,11 @@ var BirkhillTv = (function () {
 
   function applyAdvertAudio(v) {
     if (!v) return;
+    if (VOICE_READINGS) {
+      /* Corner slideshow stays muted so it never talks over the promotion voice reading. */
+      try { v.muted = true; } catch (eV) {}
+      return;
+    }
     if (mediaUnlocked || chimeUnlocked) {
       try { v.muted = false; } catch (e0) {}
       try { v.volume = ADVERT_VOL; } catch (e1) {}
@@ -895,6 +1126,7 @@ var BirkhillTv = (function () {
     unlockChime();
     unlockAdvert();
     unlockKeepAwake();
+    unlockVoice();
   }
 
   function watchUnlock() {
@@ -956,6 +1188,8 @@ var BirkhillTv = (function () {
     watchVisibility();
     ensureChime();
     watchUnlock();
+    setupChristmas();
+    if (VOICE_READINGS) { ensureVoice(); ensureVoicePill(); hideSoundHint(); keepAdvertMuted(); }
     loadFeed();
     loadHighlights();
     setInterval(function () {

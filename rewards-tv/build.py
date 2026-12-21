@@ -38,6 +38,30 @@ PAGE = """<!DOCTYPE html>
   body.advertbig #tvcontent { padding-right:52%; }
   body.advertbig #advertbox { width:48%; }
   #slides { overflow:hidden; }
+  /* Promotion voice readings: "Tap / Press OK for Sound" pill, shown only while the TV blocks sound. */
+  #voicepill { display:none; position:absolute; left:18px; bottom:18px; z-index:30; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 26px; border:3px solid #ffffff; border-radius:30px; -webkit-border-radius:30px; }
+  /* Christmas theme: switched on by tv.js adding class christmas-mode to the body (CHRISTMAS_THEME = true in tv.js). */
+  body.christmas-mode { background:#3a0608; background:-webkit-linear-gradient(top left, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); background:linear-gradient(135deg, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); }
+  body.christmas-mode #slides { background:transparent !important; padding-top:62px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+  body.christmas-mode #slides > div > table { border:5px solid #f2c14e; border-radius:16px; -webkit-border-radius:16px; -webkit-box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); }
+  body.christmas-mode #advertbox { border:5px solid #f2c14e; -webkit-box-shadow:0 0 20px 5px rgba(242,193,78,0.8), 0 0 40px 10px rgba(15,122,58,0.6); box-shadow:0 0 20px 5px rgba(242,193,78,0.8), 0 0 40px 10px rgba(15,122,58,0.6); }
+  body.christmas-mode #tvcontent { padding-top:62px; }
+  #xmaslights { position:absolute; left:0; top:0; width:100%; height:30px; z-index:20; pointer-events:none; text-align:center; overflow:hidden; background:#1d0506; border-bottom:3px solid #0f7a3a; white-space:nowrap; }
+  #xmaslights .xl { display:inline-block; width:15px; height:21px; margin:5px 1.4% 0 1.4%; border-radius:50% 50% 45% 45%; -webkit-border-radius:50% 50% 45% 45%; -webkit-animation:xltwinkle 1.6s ease-in-out infinite alternate; animation:xltwinkle 1.6s ease-in-out infinite alternate; }
+  #xmaslights .xl-d1 { -webkit-animation-delay:0.5s; animation-delay:0.5s; }
+  #xmaslights .xl-d2 { -webkit-animation-delay:1s; animation-delay:1s; }
+  #xmaslights .xl-r { background:#ff3b30; -webkit-box-shadow:0 0 10px 4px rgba(255,59,48,0.9); box-shadow:0 0 10px 4px rgba(255,59,48,0.9); }
+  #xmaslights .xl-g { background:#2ecc40; -webkit-box-shadow:0 0 10px 4px rgba(46,204,64,0.9); box-shadow:0 0 10px 4px rgba(46,204,64,0.9); }
+  #xmaslights .xl-y { background:#ffd21f; -webkit-box-shadow:0 0 10px 4px rgba(255,210,31,0.9); box-shadow:0 0 10px 4px rgba(255,210,31,0.9); }
+  #xmaslights .xl-b { background:#3fa9f5; -webkit-box-shadow:0 0 10px 4px rgba(63,169,245,0.9); box-shadow:0 0 10px 4px rgba(63,169,245,0.9); }
+  @-webkit-keyframes xltwinkle { from { opacity:1; } to { opacity:0.35; } }
+  @keyframes xltwinkle { from { opacity:1; } to { opacity:0.35; } }
+  #xmasbanner { position:absolute; left:0; top:33px; width:66%; z-index:19; pointer-events:none; text-align:center; font-size:22px; line-height:26px; font-weight:bold; color:#ffe08a; letter-spacing:1px; text-shadow:0 0 6px rgba(255,210,31,0.8), 1px 1px 0 #5a0a0f; }
+  body.advertbig #xmasbanner { width:48%; }
+  #xmassnow { position:absolute; left:0; top:0; width:100%; height:100%; z-index:18; pointer-events:none; overflow:hidden; }
+  #xmassnow .sf { position:absolute; top:-30px; color:#ffffff; line-height:1; -webkit-animation-name:xsfall; animation-name:xsfall; -webkit-animation-timing-function:linear; animation-timing-function:linear; -webkit-animation-iteration-count:infinite; animation-iteration-count:infinite; }
+  @-webkit-keyframes xsfall { 0% { -webkit-transform:translate(0, -30px); } 50% { -webkit-transform:translate(18px, 540px); } 100% { -webkit-transform:translate(-12px, 1140px); } }
+  @keyframes xsfall { 0% { transform:translate(0, -30px); } 50% { transform:translate(18px, 540px); } 100% { transform:translate(-12px, 1140px); } }
 </style>
 </head>
 <body bgcolor="#0b1c14" text="#ffffff" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
@@ -85,7 +109,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js?v=20261221snow"></script>
+<script src="tv.js?v=20261221xmas"></script>
 </body>
 </html>
 """
