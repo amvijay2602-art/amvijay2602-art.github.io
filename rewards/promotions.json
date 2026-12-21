@@ -1,6 +1,6 @@
 {
- "updated": "21 December 2026, 5:11pm",
- "updated_iso": "2026-12-21T17:11:59+00:00",
+ "updated": "21 December 2026, 6:13pm",
+ "updated_iso": "2026-12-21T18:13:05+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15725,6 +15725,48 @@
     0.886
    ],
    "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15396",
+   "source": "till",
+   "title": "Bigga Apple 600ML",
+   "deal": "Now \u00a31.00",
+   "normal": "\u00a31.49 each",
+   "end": "31 January 2027",
+   "end_iso": "2027-01-31T23:59:59+00:00",
+   "start_iso": "2026-12-21T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "img/766200886089.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "766200886089",
+   "barcodes": [
+    "766200886089"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Bigga Apple 600ML",
+   "promo_name": "Now Only \u00a31 O/d",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.49",
+   "save": "0.49",
+   "lines": [
+    {
+     "name": "Bigga Apple 600ML",
+     "barcode": "766200886089",
+     "price": "1.49",
+     "size": "",
+     "picture": "img/766200886089.jpg",
+     "photo": ""
+    }
+   ],
+   "pictures": [],
+   "picture_ratios": [],
+   "photo_source": ""
   },
   {
    "id": "till-15322",
