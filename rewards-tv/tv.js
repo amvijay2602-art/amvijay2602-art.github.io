@@ -483,10 +483,16 @@ var BirkhillTv = (function () {
 
   var ADVERT_VOL = 0.5;
   var ADVERT_CLIPS = [
-    { src: "advert.mp4", big: false },
-    { src: "advert2.mp4", big: false },
-    { src: "advert3.mp4", big: false },
-    { src: "advert4.mp4", big: true }
+    { src: "promo01.mp4?v=20261221snow", big: false },
+    { src: "promo02.mp4?v=20261221snow", big: false },
+    { src: "promo03.mp4?v=20261221snow", big: false },
+    { src: "promo04.mp4?v=20261221snow", big: false },
+    { src: "promo05.mp4?v=20261221snow", big: false },
+    { src: "promo06.mp4?v=20261221snow", big: false },
+    { src: "promo07.mp4?v=20261221snow", big: false },
+    { src: "promo08.mp4?v=20261221snow", big: false },
+    { src: "promo09.mp4?v=20261221snow", big: false },
+    { src: "promo10.mp4?v=20261221snow", big: false }
   ];
   var advertIndex = 0;
   var advertEndedHooked = false;

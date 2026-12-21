@@ -48,16 +48,16 @@ PAGE = """<!DOCTYPE html>
   tv.js plays the Highlights posters from the Rewards staff app, one at a time.
   If those posters cannot be loaded, the till offers below stay on screen.
   A full-screen looping video (#keepawake) stays behind the posters so the Fire Stick does not go to sleep.
-  The shop advert plays in a box in the bottom-right corner (#advertbox). It plays one of advert.mp4, advert2.mp4, advert3.mp4 or advert4.mp4 for a whole hour, then the next, chosen from the TV's local wall-clock hour so a reload keeps the same clip. When advert4 is on, the box grows to about half the screen and the posters shrink to the left; other clips stay in the usual corner box. Highlights posters use the left side of the screen. A "Press OK for sound" hint stays on the box until a remote button unmutes the video.
+  The shop advert plays in a box in the bottom-right corner (#advertbox). It plays one of the 10 Birkhill Deals Snow Slideshow videos (promo01.mp4 to promo10.mp4) for a whole hour, then the next, chosen from the TV's local wall-clock hour so a reload keeps the same clip. A clip marked big grows the box to about half the screen and the posters shrink to the left; the slideshows stay in the usual corner box. Highlights posters use the left side of the screen. A "Press OK for sound" hint stays on the box until a remote button unmutes the video.
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
 <!-- Full-screen looping video so the Fire Stick treats this page as playback and stays awake. It starts muted so autoplay works, then a remote button unmutes a very quiet audio track. Do not use display:none on #keepawake; that can stop playback. -->
 <video id="keepawake" src="keepawake.mp4" width="640" height="360" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:1;"></video>
 
-<!-- Corner advert. Plays one clip for a whole hour, then the next (advert.mp4, advert2.mp4, advert3.mp4, advert4.mp4). advert4 uses a larger about-half-screen box (body.advertbig); the others stay at 32%. tv.js picks the clip from the local hours-since-epoch, replays it when ended fires, and checks once a minute so it changes close to the hour. A duration timer, error, and stalled fallback retry the current clip and only skip if it keeps failing. Starts muted; a remote button unmutes it. The "Press OK for sound" hint hides after that first press. Do not use display:none on #advertbox. The loop attribute is a no-JavaScript fallback for the first clip only; tv.js turns it off so rotation can run. -->
+<!-- Corner advert. Plays one clip for a whole hour, then the next (promo01.mp4 to promo10.mp4, the Birkhill Deals Snow Slideshows). A clip marked big uses a larger about-half-screen box (body.advertbig); the slideshows stay at 32%. tv.js picks the clip from the local hours-since-epoch, replays it when ended fires, and checks once a minute so it changes close to the hour. A duration timer, error, and stalled fallback retry the current clip and only skip if it keeps failing. Starts muted; a remote button unmutes it. The "Press OK for sound" hint hides after that first press. Do not use display:none on #advertbox. The loop attribute is a no-JavaScript fallback for the first clip only; tv.js turns it off so rotation can run. -->
 <div id="advertbox">
 <div id="soundhint">Press OK for sound</div>
-<video id="advert" src="advert.mp4" width="960" height="540" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
+<video id="advert" src="promo01.mp4?v=20261221snow" width="720" height="900" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
 </div>
 
 <div id="tvcontent">
@@ -85,7 +85,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js"></script>
+<script src="tv.js?v=20261221snow"></script>
 </body>
 </html>
 """
