@@ -8,7 +8,7 @@
     base: "",
     logo: "logo.png",
     address: "Birkhill Stores, 4-8 Fir Road, Eckington, Sheffield S21 4BY",
-    hours: "Open 07:00-21:00. 25 Dec 09:00-17:00. 1 Jan 09:00-21:00"
+    hours: "Open 07:00-21:00\n25 Dec 09:00-17:00\n1 Jan 09:00-21:00"
   };
   /* Two till offers share the generated headline "Smirnoff 70CL". Keep both records and show the product groups. */
   var DISPLAY_HEADLINE = {

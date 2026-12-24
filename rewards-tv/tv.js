@@ -715,16 +715,16 @@ var BirkhillTv = (function () {
 
   var ADVERT_VOL = 0.5;
   var ADVERT_CLIPS = [
-    { src: "promo01.mp4?v=20261221snow", big: false },
-    { src: "promo02.mp4?v=20261221snow", big: false },
-    { src: "promo03.mp4?v=20261221snow", big: false },
-    { src: "promo04.mp4?v=20261221snow", big: false },
-    { src: "promo05.mp4?v=20261221snow", big: false },
-    { src: "promo06.mp4?v=20261221snow", big: false },
-    { src: "promo07.mp4?v=20261221snow", big: false },
-    { src: "promo08.mp4?v=20261221snow", big: false },
-    { src: "promo09.mp4?v=20261221snow", big: false },
-    { src: "promo10.mp4?v=20261221snow", big: false }
+    { src: "promo01.mp4?v=20261224addr", big: false },
+    { src: "promo02.mp4?v=20261224addr", big: false },
+    { src: "promo03.mp4?v=20261224addr", big: false },
+    { src: "promo04.mp4?v=20261224addr", big: false },
+    { src: "promo05.mp4?v=20261224addr", big: false },
+    { src: "promo06.mp4?v=20261224addr", big: false },
+    { src: "promo07.mp4?v=20261224addr", big: false },
+    { src: "promo08.mp4?v=20261224addr", big: false },
+    { src: "promo09.mp4?v=20261224addr", big: false },
+    { src: "promo10.mp4?v=20261224addr", big: false }
   ];
   var advertIndex = 0;
   var advertEndedHooked = false;

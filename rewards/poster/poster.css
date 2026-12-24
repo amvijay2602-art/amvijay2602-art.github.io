@@ -68,7 +68,7 @@
 .bhp .bhp-chip.bhp-ends { background: #f07f12; }
 .bhp .bhp-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 156px; background: #0f4a2e; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 40px; }
 .bhp .bhp-foot .bhp-addr { font-size: 27px; font-weight: 600; line-height: 1.25; max-width: 500px; }
-.bhp .bhp-foot .bhp-open { display: flex; align-items: center; gap: 12px; background: #ffd21f; color: #0f4a2e; border-radius: 28px; padding: 12px 22px 12px 16px; font-weight: 800; font-size: 22px; line-height: 1.25; white-space: normal; max-width: 500px; }
+.bhp .bhp-foot .bhp-open { display: flex; align-items: center; gap: 12px; background: #ffd21f; color: #0f4a2e; border-radius: 28px; padding: 12px 22px 12px 16px; font-weight: 800; font-size: 22px; line-height: 1.25; white-space: pre-line; max-width: 500px; }
 .bhp .bhp-foot .bhp-open svg { width: 40px; height: 40px; flex: 0 0 auto; }
 .bhp .bhp-ref { position: absolute; right: 18px; bottom: 160px; font-size: 16px; color: #7b8a7f; font-weight: 500; z-index: 3; }
 
@@ -82,7 +82,7 @@
 .bhp-view .bhp-bar button { min-height: 46px; border: 0; border-radius: 12px; padding: 10px 16px; font-size: 16px; font-weight: 700; cursor: pointer; background: #fff; color: #0f4a2e; }
 .bhp-view .bhp-bar button.bhp-go { background: #f07f12; color: #fff; }
 .bhp-view .bhp-bar .bhp-grp { display: flex; gap: 8px; }
-.bhp-view .bhp-wrap { max-width: 760px; border-radius: 6px; }
+.bhp-view .bhp-wrap { width: min(100%, 760px); max-width: 760px; flex: 0 0 auto; border-radius: 6px; }
 .bhp-view .bhp-msg { color: #fff; font-size: 14px; margin-top: 8px; min-height: 18px; text-align: center; }
 .bhp-stage { position: fixed; left: -12000px; top: 0; width: 1080px; height: 1528px; overflow: hidden; pointer-events: none; }
 
