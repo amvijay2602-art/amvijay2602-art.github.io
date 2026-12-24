@@ -61,7 +61,7 @@
 <!-- Corner advert. Plays one clip for a whole hour, then the next (promo01.mp4 to promo10.mp4, the Birkhill Deals Snow Slideshows). A clip marked big uses a larger about-half-screen box (body.advertbig); the slideshows stay at 32%. tv.js picks the clip from the local hours-since-epoch, replays it when ended fires, and checks once a minute so it changes close to the hour. A duration timer, error, and stalled fallback retry the current clip and only skip if it keeps failing. Starts muted; a remote button unmutes it. The "Press OK for sound" hint hides after that first press. Do not use display:none on #advertbox. The loop attribute is a no-JavaScript fallback for the first clip only; tv.js turns it off so rotation can run. -->
 <div id="advertbox">
 <div id="soundhint">Press OK for sound</div>
-<video id="advert" src="promo01.mp4?v=20261224addr" width="720" height="900" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
+<video id="advert" src="promo01.mp4?v=20261224addr2" width="720" height="900" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
 </div>
 
 <div id="tvcontent">
