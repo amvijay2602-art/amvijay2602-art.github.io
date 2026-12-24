@@ -90,7 +90,7 @@ PAGE = """<!DOCTYPE html>
     <td bgcolor="#0f4a2e" style="padding:14px 28px 12px 28px;">
       <img src="/rewards/logo.png" width="180" alt="Birkhill Stores" border="0">
       <div style="font-size:48px;line-height:1.05;font-weight:bold;color:#ffffff;margin-top:4px;">Rewards Club</div>
-      <div style="font-size:26px;line-height:1.25;color:#d7f3e3;margin-top:4px;">6-8 Fir Road, Eckington. Open 7am to 9pm every day.</div>
+      <div style="font-size:26px;line-height:1.25;color:#d7f3e3;margin-top:4px;">4-8 Fir Road, Eckington, Sheffield S21 4BY.<br>Open 07:00-21:00. 25 Dec 09:00-17:00. 1 Jan 09:00-21:00.</div>
       <div style="font-size:22px;line-height:1.3;color:#ffe7a3;margin-top:6px;">Don't have a card yet? Ask at the till. Show your card when you pay.</div>
       <div style="font-size:22px;line-height:1.3;color:#ffffff;margin-top:2px;">Alcohol promotions are for people aged 18 or over.</div>
     </td>
@@ -109,7 +109,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js?v=20261221xmas"></script>
+<script src="tv.js?v=20261224hours"></script>
 </body>
 </html>
 """

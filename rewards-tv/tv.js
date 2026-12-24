@@ -78,9 +78,15 @@ var BirkhillTv = (function () {
     return DEPTS.length;
   }
 
+  function displayHead(p) {
+    if (p && p.id === "till-15247") return "Smirnoff flavours 70CL";
+    if (p && p.id === "till-15246") return "Smirnoff Red and Vodka 70CL";
+    return (p && (p.headline || p.title)) || "Offer";
+  }
+
   function offerHtml(p) {
     var deal = esc(p.deal || "");
-    var name = esc(p.headline || p.title || "Offer");
+    var name = esc(displayHead(p));
     var usual = trim(p.normal || "");
     var note = trim(p.note || "");
     var end = trim(p.end || "");
@@ -173,8 +179,8 @@ var BirkhillTv = (function () {
       if (ia !== ib) return ia - ib;
       if (da < db) return -1;
       if (da > db) return 1;
-      ha = String(a.headline || a.title || "").toLowerCase();
-      hb = String(b.headline || b.title || "").toLowerCase();
+      ha = String(displayHead(a) || "").toLowerCase();
+      hb = String(displayHead(b) || "").toLowerCase();
       if (ha < hb) return -1;
       if (ha > hb) return 1;
       if (String(a.id || "") < String(b.id || "")) return -1;
@@ -301,7 +307,7 @@ var BirkhillTv = (function () {
     html += '<span style="background:#ffffff;color:#0f4a2e;font-weight:bold;padding:3px 10px;">' + ends + "</span>";
     html += "</div>\n</td></tr>\n";
     html += '<tr><td align="center" bgcolor="#0f4a2e" style="padding:10px 14px;font-size:18px;line-height:1.35;color:#ffffff;">';
-    html += "4-8 Fir Road, Eckington, Sheffield, S21 4BY<br>Open 7 AM to 9 PM, 7 days a week";
+    html += "4-8 Fir Road, Eckington, Sheffield, S21 4BY<br>Open 07:00-21:00. 25 Dec 09:00-17:00. 1 Jan 09:00-21:00";
     html += "</td></tr>\n</table>\n</td></tr></table>\n</div>\n";
     return html;
   }

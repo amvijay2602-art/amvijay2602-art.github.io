@@ -59,7 +59,7 @@ test("a highlights poster card has the price, saving, end date and shop footer",
   assert.match(html, /Normal price £12\.50/);
   assert.match(html, /Ends 6 December 2026/);
   assert.match(html, /4-8 Fir Road, Eckington, Sheffield, S21 4BY/);
-  assert.match(html, /Open 7 AM to 9 PM, 7 days a week/);
+  assert.match(html, /Open 07:00-21:00\. 25 Dec 09:00-17:00\. 1 Jan 09:00-21:00/);
   assert.match(html, /\/rewards\/logo\.png/);
   assert.match(html, /display:block/);
   assert.equal(tv.safeImg("javascript:alert(1)"), "");
@@ -75,4 +75,20 @@ test("posters keep Highlights order and only the first is visible", () => {
   assert.match(second, /display:none/);
   const joined = first + second;
   assert.ok(joined.indexOf("First") < joined.indexOf("Second"));
+});
+
+test("the two Smirnoff 70CL offers keep separate display names", () => {
+  const built = render({
+    updated: "24 December 2026, 9:14am",
+    updated_iso: "2026-12-24T09:14:00+00:00",
+    promotions: [
+      { id: "till-15247", title: "Smirnoff R/b Crush 18.99 and 4 more", headline: "Smirnoff 70CL", deal: "Now £16.99", department: "Alcohol", start_iso: "2026-01-01T00:00:00+00:00", end_iso: "2027-01-03T23:59:59+00:00" },
+      { id: "till-15246", title: "Smirnoff Red PM1759 and 1 more", headline: "Smirnoff 70CL", deal: "Now £14.99", department: "Alcohol", start_iso: "2026-01-01T00:00:00+00:00", end_iso: "2027-01-03T23:59:59+00:00" },
+    ],
+  });
+  assert.match(built.html, /Smirnoff flavours 70CL/);
+  assert.match(built.html, /Smirnoff Red and Vodka 70CL/);
+  assert.match(built.html, /Now £16\.99/);
+  assert.match(built.html, /Now £14\.99/);
+  assert.doesNotMatch(built.html, />Smirnoff 70CL</);
 });
