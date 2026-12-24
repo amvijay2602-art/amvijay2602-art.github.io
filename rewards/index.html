@@ -205,7 +205,7 @@
   <header>
     <img class="logo" src="logo.png" alt="Birkhill Stores">
     <h1>Rewards Club</h1>
-    <p class="sub">4-8 Fir Road, Eckington, Sheffield S21 4BY.<br>Open 07:00-21:00.<br>25 Dec 09:00-17:00.<br>1 Jan 09:00-21:00.</p>
+    <p class="sub">6-8 Fir Road, Eckington. Open 7am to 9pm every day.</p>
   </header>
 
   <section id="enterView" class="enter hidden">
@@ -490,7 +490,7 @@
         var shown = list.filter(function (p) {
           if (deptFilter !== "all" && p.department !== deptFilter) return false;
           if (!q) return true;
-          var hay = [p.title, p.headline, p.id === "till-15247" ? "Smirnoff flavours 70CL" : "", p.id === "till-15246" ? "Smirnoff Red and Vodka 70CL" : "", p.deal, p.department, p.note, p.barcode].concat((p.lines || []).map(function (l) { return l.name + " " + l.barcode; })).concat(p.items || []).concat(p.barcodes || []).join(" ").toLowerCase();
+          var hay = [p.title, p.headline, p.deal, p.department, p.note, p.barcode].concat((p.lines || []).map(function (l) { return l.name + " " + l.barcode; })).concat(p.items || []).concat(p.barcodes || []).join(" ").toLowerCase();
           return hay.indexOf(q) >= 0;
         });
         var box = $("promoList");
