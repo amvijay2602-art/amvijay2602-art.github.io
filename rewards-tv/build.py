@@ -81,7 +81,7 @@ PAGE = """<!DOCTYPE html>
 <!-- Corner advert. Plays one clip for a whole hour, then the next (promo01.mp4 to promo10.mp4, the Birkhill Deals Snow Slideshows). A clip marked big uses a larger about-half-screen box (body.advertbig); the slideshows stay at 32%. tv.js picks the clip from the local hours-since-epoch, replays it when ended fires, and checks once a minute so it changes close to the hour. A duration timer, error, and stalled fallback retry the current clip and only skip if it keeps failing. Starts muted; a remote button unmutes it. The "Press OK for sound" hint hides after that first press. Do not use display:none on #advertbox. The loop attribute is a no-JavaScript fallback for the first clip only; tv.js turns it off so rotation can run. -->
 <div id="advertbox">
 <div id="soundhint">Press OK for sound</div>
-<video id="advert" src="promo01.mp4?v=20261221snow" width="720" height="900" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
+<video id="advert" src="promo01.mp4?v=20261224addr2" width="720" height="900" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="width:100%;height:auto;display:block;border:0;background:#000000;"></video>
 </div>
 
 <div id="tvcontent">
@@ -90,7 +90,7 @@ PAGE = """<!DOCTYPE html>
     <td bgcolor="#0f4a2e" style="padding:14px 28px 12px 28px;">
       <img src="/rewards/logo.png" width="180" alt="Birkhill Stores" border="0">
       <div style="font-size:48px;line-height:1.05;font-weight:bold;color:#ffffff;margin-top:4px;">Rewards Club</div>
-      <div style="font-size:26px;line-height:1.25;color:#d7f3e3;margin-top:4px;">6-8 Fir Road, Eckington. Open 7am to 9pm every day.</div>
+      <div style="font-size:26px;line-height:1.25;color:#d7f3e3;margin-top:4px;">4-8 Fir Road, Eckington, Sheffield S21 4BY.<br>Open 07:00-21:00. 25 Dec 09:00-17:00. 1 Jan 09:00-21:00.</div>
       <div style="font-size:22px;line-height:1.3;color:#ffe7a3;margin-top:6px;">Don't have a card yet? Ask at the till. Show your card when you pay.</div>
       <div style="font-size:22px;line-height:1.3;color:#ffffff;margin-top:2px;">Alcohol promotions are for people aged 18 or over.</div>
     </td>
@@ -109,7 +109,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js?v=20261221xmas"></script>
+<script src="tv.js?v=20261224hours"></script>
 </body>
 </html>
 """

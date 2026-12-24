@@ -7,9 +7,18 @@
   var CFG = {
     base: "",
     logo: "logo.png",
-    address: "Birkhill Stores, 6-8 Fir Road, Eckington, Sheffield S21 4BY",
-    hours: "Open 7:00 AM - 9:00 PM, 7 days a week"
+    address: "Birkhill Stores, 4-8 Fir Road, Eckington, Sheffield S21 4BY",
+    hours: "Open 07:00-21:00\n25 Dec 09:00-17:00\n1 Jan 09:00-21:00"
   };
+  /* Two till offers share the generated headline "Smirnoff 70CL". Keep both records and show the product groups. */
+  var DISPLAY_HEADLINE = {
+    "till-15247": "Smirnoff flavours 70CL",
+    "till-15246": "Smirnoff Red and Vodka 70CL"
+  };
+  function displayHead(p) {
+    if (p && DISPLAY_HEADLINE[p.id]) return DISPLAY_HEADLINE[p.id];
+    return (p && (p.headline || p.title)) || "Promotion";
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -102,7 +111,7 @@
     else if (kind === "meal") w.ribbon = "Meal Deal - " + n + " Products";
     else w.ribbon = n > 1 ? "Choose from " + n + " Products" : (p.pack && p.pack !== "1" ? p.pack + " pack" : "");
     w.normal = p.normal ? "Normal " + p.normal : "";
-    w.head = p.headline || p.title || "Promotion";
+    w.head = displayHead(p);
     w.ends = p.end ? "Offer ends " + p.end : "Ongoing offer";
     var notes = String(p.note || "").split(/;\s*/).filter(function (s) { return s && !/^mix and match/i.test(s); });
     if (p.dept_key === "alcohol") notes.push("Over 18s only. Challenge 25.");
@@ -254,10 +263,10 @@
       var card = document.createElement("button");
       card.type = "button";
       card.className = "bhp-card";
-      card.setAttribute("aria-label", "Open poster: " + (p.headline || p.title || "") + ", " + (p.deal || ""));
+      card.setAttribute("aria-label", "Open poster: " + displayHead(p) + ", " + (p.deal || ""));
       card.__promo = p;
       card.innerHTML = '<div class="bhp-wrap"></div>' + (opts.caption === false ? "" :
-        '<div class="bhp-cap"><b>' + esc(p.deal || "") + "</b>" + esc(p.headline || p.title || "") + "</div>");
+        '<div class="bhp-cap"><b>' + esc(p.deal || "") + "</b>" + esc(displayHead(p)) + "</div>");
       card.addEventListener("click", function () { open(p); });
       container.appendChild(card);
       if (io) io.observe(card); else fill(card);
@@ -287,7 +296,7 @@
       return blob;
     }, function (err) { stage.remove(); throw err; });
   }
-  function fileName(p) { return "birkhill-offer-" + slug(p.headline || p.title) + ".png"; }
+  function fileName(p) { return "birkhill-offer-" + slug(displayHead(p)) + ".png"; }
   function download(blob, name) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -334,7 +343,7 @@
         var file = null;
         try { file = new File([blob], name, { type: "image/png" }); } catch (err) { file = null; }
         if (a === "share" && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          return navigator.share({ files: [file], title: p.headline || p.title || "Birkhill Stores offer", text: (p.deal || "") + " at Birkhill Stores" })
+          return navigator.share({ files: [file], title: displayHead(p) || "Birkhill Stores offer", text: (p.deal || "") + " at Birkhill Stores" })
             .then(function () { msg.textContent = ""; }, function (err) { msg.textContent = err && err.name === "AbortError" ? "" : "Could not share. Use Download PNG instead."; });
         }
         download(blob, name);
