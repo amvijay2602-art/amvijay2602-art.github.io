@@ -23,7 +23,30 @@
   #soundhint { background:#ffd21f; color:#0b1c14; font-size:28px; font-weight:bold; text-align:center; padding:10px 8px; line-height:1.2; margin:0 0 4px 0; border-radius:6px; -webkit-border-radius:6px; }
   body.advertbig #tvcontent { padding-right:52%; }
   body.advertbig #advertbox { width:48%; }
-  #slides { overflow:hidden; }
+  #slides { overflow:hidden; padding-bottom:12px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+  /* Highlights poster: keep the whole card on screen. Tall product photos must shrink. */
+  #slides > div, .tvposter-slide { height:100%; }
+  .tvposter-img { max-width:100%; max-height:400px; width:auto; height:auto; object-fit:contain; display:block; margin-left:auto; margin-right:auto; }
+  .tvposter-logo { width:150px; height:85px; }
+  @media screen and (max-height: 900px) {
+    .tvposter-img { max-height:320px; }
+    .tvposter-logo { width:120px; height:68px; }
+    .tvposter-head { padding:8px 10px 6px 10px !important; }
+    .tvposter-photo { padding:6px !important; }
+    .tvposter-stage-cell { padding:8px 10px 12px 10px !important; }
+    .tvposter-price { padding:10px 14px 12px 14px !important; }
+    .tvposter-price div:first-child { font-size:22px !important; }
+    .tvposter-price div:nth-child(2) { font-size:44px !important; }
+    .tvposter-foot { padding:8px 12px !important; font-size:16px !important; }
+  }
+  @media screen and (max-height: 780px) {
+    .tvposter-img { max-height:280px; }
+    .tvposter-logo { width:108px; height:61px; }
+  }
+  @media screen and (max-height: 740px) {
+    .tvposter-img { max-height:260px; }
+    .tvposter-nopic { padding:24px !important; }
+  }
   /* TV Full Screen: large remote/touch target. Hidden with the cursor after idle in fullscreen. */
   #fsbtn { display:block; position:absolute; right:18px; top:42px; z-index:40; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 22px; border:3px solid #ffffff; border-radius:10px; -webkit-border-radius:10px; cursor:pointer; }
   body.tv-fs-idle, body.tv-fs-idle * { cursor:none !important; }
@@ -32,7 +55,7 @@
   #voicepill { display:none; position:absolute; left:18px; bottom:18px; z-index:30; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 26px; border:3px solid #ffffff; border-radius:30px; -webkit-border-radius:30px; }
   /* Christmas theme: switched on by tv.js adding class christmas-mode to the body (CHRISTMAS_THEME = true in tv.js). */
   body.christmas-mode { background:#3a0608; background:-webkit-linear-gradient(top left, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); background:linear-gradient(135deg, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); }
-  body.christmas-mode #slides { background:transparent !important; padding-top:62px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+  body.christmas-mode #slides { background:transparent !important; padding-top:62px; padding-bottom:12px; -webkit-box-sizing:border-box; box-sizing:border-box; }
   /* Gold frame belongs on the poster card, not the full-size layout table (that drew a line on the TV edges). */
   body.christmas-mode #slides > div > table { border:0; }
   body.christmas-mode .tvposter-card { border:5px solid #f2c14e; border-radius:16px; -webkit-border-radius:16px; -webkit-box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); }
@@ -91,9 +114,9 @@
 </table>
 
 <div style="padding:12px 28px 0 28px;font-size:36px;line-height:1.1;font-weight:bold;color:#ffffff;">Current promotions</div>
-<div id="status" style="padding:4px 28px 8px 28px;font-size:22px;line-height:1.3;color:#d7f3e3;">Updated 24 December 2026, 9:14am, from the till. 263 offers.</div>
+<div id="status" style="padding:4px 28px 8px 28px;font-size:22px;line-height:1.3;color:#d7f3e3;">Updated 26 December 2026, 2:13pm, from the till. 263 offers.</div>
 
-<div id="offers" data-updated="2026-12-24T09:14:34+00:00" data-ids="till-15000,till-15350,till-15258,till-15396,till-15257,till-15344,till-15342,till-15128,till-15343,till-6789,till-14362,till-15256,till-5457,till-15004,till-15338,till-15335,till-15336,till-15173,till-15340,till-15351,till-15376,till-15346,till-15349,till-15367,till-15264,till-15332,till-15089,till-15143,till-15347,till-15334,till-15352,till-15339,till-15333,till-14564,till-8333,till-14568,till-15254,till-15354,till-15368,till-15369,till-15357,till-15353,till-15355,till-15356,till-15358,till-15341,till-15345,till-15375,till-15361,till-15363,till-15362,till-14464,till-5643,till-15040,till-14465,till-15359,till-15168,till-15360,till-15324,till-15327,till-15323,till-15393,till-14423,till-15330,till-15321,till-15348,till-15185,till-15313,till-15184,till-8390,till-15319,till-15312,till-15322,till-14459,till-15320,till-15395,till-15314,till-15366,till-14588,till-5670,till-15325,till-15318,till-15141,till-15331,till-15317,till-15392,till-15326,till-14547,till-15316,till-15315,till-15328,till-15329,till-14461,till-13016,till-15310,till-15311,till-15389,till-9732,till-15158,till-15034,till-15292,till-6580,till-15300,till-15299,till-15298,till-15301,till-15297,till-15296,till-15302,till-15164,till-15387,till-15391,till-15183,till-15308,till-6478,till-14627,till-15307,till-15172,till-15171,till-15390,till-14397,till-15293,till-15295,till-14626,till-15294,till-14610,till-14613,till-14628,till-14403,till-15041,till-15042,till-15305,till-15306,till-15304,till-14455,till-15043,till-5705,till-9613,till-15285,till-15283,till-15290,till-15286,till-15287,till-15289,till-15284,till-15288,till-15303,till-15174,till-15039,till-9608,till-15045,till-14463,till-15381,till-15377,till-15116,till-15386,till-4681,till-6581,till-5751,till-5725,till-15379,till-15385,till-5741,till-4855,till-4841,till-14591,till-15378,till-15388,till-15382,till-15383,till-15384,till-15267,till-15188,till-15206,till-15248,till-14452,till-15260,till-15240,till-15234,till-15270,till-15272,till-15224,till-15177,till-15176,till-15175,till-15273,till-15242,till-15228,till-15217,till-15191,till-15204,till-15160,till-15263,till-15278,till-15238,till-15193,till-15190,till-15394,till-15274,till-15187,till-15201,till-15203,till-15236,till-15397,till-15139,till-15265,till-15275,till-15251,till-15186,till-15200,till-15235,till-15192,till-15229,till-15243,till-15244,till-15222,till-15221,till-15220,till-15282,till-15266,till-15161,till-15237,till-14450,till-15218,till-15279,till-14451,till-15249,till-15231,till-15230,till-15250,till-15233,till-14454,till-14500,till-15216,till-15210,till-15239,till-15178,till-15179,till-14453,till-15208,till-15241,till-15202,till-15268,till-15269,till-15207,till-15199,till-15196,till-15195,till-15276,till-4120,till-15247,till-15246,till-15252,till-15181,till-15182,till-15198,till-15194,till-15214,till-15209,till-15245,till-15232,till-15253,till-15226">
+<div id="offers" data-updated="2026-12-26T14:13:27+00:00" data-ids="till-15000,till-15350,till-15258,till-15396,till-15257,till-15344,till-15342,till-15128,till-15343,till-6789,till-14362,till-15256,till-5457,till-15004,till-15338,till-15335,till-15336,till-15173,till-15340,till-15351,till-15376,till-15346,till-15349,till-15367,till-15264,till-15332,till-15089,till-15143,till-15347,till-15334,till-15352,till-15339,till-15333,till-14564,till-8333,till-14568,till-15254,till-15354,till-15368,till-15369,till-15357,till-15353,till-15355,till-15356,till-15358,till-15341,till-15345,till-15375,till-15361,till-15363,till-15362,till-14464,till-5643,till-15040,till-14465,till-15359,till-15168,till-15360,till-15324,till-15327,till-15323,till-15393,till-14423,till-15330,till-15321,till-15348,till-15185,till-15313,till-15184,till-8390,till-15319,till-15312,till-15322,till-14459,till-15320,till-15395,till-15314,till-15366,till-14588,till-5670,till-15325,till-15318,till-15141,till-15331,till-15317,till-15392,till-15326,till-14547,till-15316,till-15315,till-15328,till-15329,till-14461,till-13016,till-15310,till-15311,till-15389,till-9732,till-15158,till-15034,till-15292,till-6580,till-15300,till-15299,till-15298,till-15301,till-15297,till-15296,till-15302,till-15164,till-15387,till-15391,till-15183,till-15308,till-6478,till-14627,till-15307,till-15172,till-15171,till-15390,till-14397,till-15293,till-15295,till-14626,till-15294,till-14610,till-14613,till-14628,till-14403,till-15041,till-15042,till-15305,till-15306,till-15304,till-14455,till-15043,till-5705,till-9613,till-15285,till-15283,till-15290,till-15286,till-15287,till-15289,till-15284,till-15288,till-15303,till-15174,till-15039,till-9608,till-15045,till-14463,till-15381,till-15377,till-15116,till-15386,till-4681,till-6581,till-5751,till-5725,till-15379,till-15385,till-5741,till-4855,till-4841,till-14591,till-15378,till-15388,till-15382,till-15383,till-15384,till-15267,till-15188,till-15206,till-15248,till-14452,till-15260,till-15240,till-15234,till-15270,till-15272,till-15224,till-15177,till-15176,till-15175,till-15273,till-15242,till-15228,till-15217,till-15191,till-15204,till-15160,till-15263,till-15278,till-15238,till-15193,till-15190,till-15394,till-15274,till-15187,till-15201,till-15203,till-15236,till-15397,till-15139,till-15265,till-15275,till-15251,till-15186,till-15200,till-15235,till-15192,till-15229,till-15243,till-15244,till-15222,till-15221,till-15220,till-15282,till-15266,till-15161,till-15237,till-14450,till-15218,till-15279,till-14451,till-15249,till-15231,till-15230,till-15250,till-15233,till-14454,till-14500,till-15216,till-15210,till-15239,till-15178,till-15179,till-14453,till-15208,till-15241,till-15202,till-15268,till-15269,till-15207,till-15199,till-15196,till-15195,till-15276,till-4120,till-15247,till-15246,till-15252,till-15181,till-15182,till-15198,till-15194,till-15214,till-15209,till-15245,till-15232,till-15253,till-15226">
 <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td bgcolor="#ffd21f" height="10" style="font-size:1px;line-height:10px;">&nbsp;</td>
 </tr></table>
@@ -4896,6 +4919,6 @@
 </div>
 </div>
 
-<script src="tv.js?v=20261226fs"></script>
+<script src="tv.js?v=20261226fit"></script>
 </body>
 </html>

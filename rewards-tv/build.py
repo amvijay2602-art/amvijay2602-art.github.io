@@ -43,7 +43,30 @@ PAGE = """<!DOCTYPE html>
   #soundhint { background:#ffd21f; color:#0b1c14; font-size:28px; font-weight:bold; text-align:center; padding:10px 8px; line-height:1.2; margin:0 0 4px 0; border-radius:6px; -webkit-border-radius:6px; }
   body.advertbig #tvcontent { padding-right:52%; }
   body.advertbig #advertbox { width:48%; }
-  #slides { overflow:hidden; }
+  #slides { overflow:hidden; padding-bottom:12px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+  /* Highlights poster: keep the whole card on screen. Tall product photos must shrink. */
+  #slides > div, .tvposter-slide { height:100%; }
+  .tvposter-img { max-width:100%; max-height:400px; width:auto; height:auto; object-fit:contain; display:block; margin-left:auto; margin-right:auto; }
+  .tvposter-logo { width:150px; height:85px; }
+  @media screen and (max-height: 900px) {
+    .tvposter-img { max-height:320px; }
+    .tvposter-logo { width:120px; height:68px; }
+    .tvposter-head { padding:8px 10px 6px 10px !important; }
+    .tvposter-photo { padding:6px !important; }
+    .tvposter-stage-cell { padding:8px 10px 12px 10px !important; }
+    .tvposter-price { padding:10px 14px 12px 14px !important; }
+    .tvposter-price div:first-child { font-size:22px !important; }
+    .tvposter-price div:nth-child(2) { font-size:44px !important; }
+    .tvposter-foot { padding:8px 12px !important; font-size:16px !important; }
+  }
+  @media screen and (max-height: 780px) {
+    .tvposter-img { max-height:280px; }
+    .tvposter-logo { width:108px; height:61px; }
+  }
+  @media screen and (max-height: 740px) {
+    .tvposter-img { max-height:260px; }
+    .tvposter-nopic { padding:24px !important; }
+  }
   /* TV Full Screen: large remote/touch target. Hidden with the cursor after idle in fullscreen. */
   #fsbtn { display:block; position:absolute; right:18px; top:42px; z-index:40; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 22px; border:3px solid #ffffff; border-radius:10px; -webkit-border-radius:10px; cursor:pointer; }
   body.tv-fs-idle, body.tv-fs-idle * { cursor:none !important; }
@@ -52,7 +75,7 @@ PAGE = """<!DOCTYPE html>
   #voicepill { display:none; position:absolute; left:18px; bottom:18px; z-index:30; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 26px; border:3px solid #ffffff; border-radius:30px; -webkit-border-radius:30px; }
   /* Christmas theme: switched on by tv.js adding class christmas-mode to the body (CHRISTMAS_THEME = true in tv.js). */
   body.christmas-mode { background:#3a0608; background:-webkit-linear-gradient(top left, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); background:linear-gradient(135deg, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); }
-  body.christmas-mode #slides { background:transparent !important; padding-top:62px; -webkit-box-sizing:border-box; box-sizing:border-box; }
+  body.christmas-mode #slides { background:transparent !important; padding-top:62px; padding-bottom:12px; -webkit-box-sizing:border-box; box-sizing:border-box; }
   /* Gold frame belongs on the poster card, not the full-size layout table (that drew a line on the TV edges). */
   body.christmas-mode #slides > div > table { border:0; }
   body.christmas-mode .tvposter-card { border:5px solid #f2c14e; border-radius:16px; -webkit-border-radius:16px; -webkit-box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); }
@@ -122,7 +145,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js?v=20261226fs"></script>
+<script src="tv.js?v=20261226fit"></script>
 </body>
 </html>
 """

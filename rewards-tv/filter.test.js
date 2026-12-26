@@ -62,6 +62,12 @@ test("a highlights poster card has the price, saving, end date and shop footer",
   assert.match(html, /Open 07:00-21:00\. 25 Dec 09:00-17:00\. 1 Jan 09:00-21:00/);
   assert.match(html, /\/rewards\/logo\.png/);
   assert.match(html, /class="tvposter-card"/);
+  assert.match(html, /class="tvposter-img"/);
+  assert.match(html, /max-height:400px/);
+  assert.match(html, /max-width:100%/);
+  assert.match(html, /object-fit:contain/);
+  assert.doesNotMatch(html, /height="400"/);
+  assert.doesNotMatch(html, /height="430"/);
   assert.match(html, /display:block/);
   assert.equal(tv.safeImg("javascript:alert(1)"), "");
 });

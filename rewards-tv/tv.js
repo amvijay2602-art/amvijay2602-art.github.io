@@ -275,18 +275,18 @@ var BirkhillTv = (function () {
     var img = safeImg(p.image);
     var upload = p.kind === "upload";
     var html = "";
-    html += '<div id="tvposter' + index + '" style="display:' + (visible ? "block" : "none") + ';">\n';
-    html += '<table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
-    html += '<td align="center" valign="middle" bgcolor="#0b1c14" style="padding:18px 12px;">\n';
+    html += '<div id="tvposter' + index + '" class="tvposter-slide" style="display:' + (visible ? "block" : "none") + ';height:100%;">\n';
+    html += '<table class="tvposter-stage" width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
+    html += '<td class="tvposter-stage-cell" align="center" valign="middle" bgcolor="#0b1c14" style="padding:12px 12px 16px 12px;">\n';
     html += '<table class="tvposter-card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;">\n';
     if (!upload) {
-      html += '<tr><td align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
-      html += '<img src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
+      html += '<tr><td class="tvposter-head" align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
+      html += '<img class="tvposter-logo" src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
       html += "</td></tr>\n";
     }
-    html += '<tr><td align="center" valign="middle" bgcolor="#ffffff" height="430" style="position:relative;padding:10px;">\n';
-    if (img) html += '<img src="' + esc(img) + '" height="400" alt="" border="0" style="max-width:100%;height:auto;">\n';
-    else html += '<div style="font-size:28px;color:#5c564c;padding:48px;">No picture</div>\n';
+    html += '<tr><td class="tvposter-photo" align="center" valign="middle" bgcolor="#ffffff" style="position:relative;padding:10px;">\n';
+    if (img) html += '<img class="tvposter-img" src="' + esc(img) + '" alt="" border="0" style="max-width:100%;max-height:400px;width:auto;height:auto;object-fit:contain;display:block;margin-left:auto;margin-right:auto;">\n';
+    else html += '<div class="tvposter-nopic" style="font-size:28px;color:#5c564c;padding:48px;">No picture</div>\n';
     if (upload && p.addLogo) {
       html += '<div style="position:absolute;left:16px;top:16px;background:#ffffff;padding:4px;">\n';
       html += '<img src="/rewards/logo.png" width="110" height="63" alt="Birkhill Stores" border="0"></div>\n';
@@ -297,7 +297,7 @@ var BirkhillTv = (function () {
       html += "</div>\n";
     }
     html += "</td></tr>\n";
-    html += '<tr><td align="center" bgcolor="#d7261e" style="padding:14px 18px 16px 18px;">\n';
+    html += '<tr><td class="tvposter-price" align="center" bgcolor="#d7261e" style="padding:14px 18px 16px 18px;">\n';
     html += '<div style="font-size:26px;line-height:1.2;font-weight:bold;color:#ffffff;">' + title;
     if (sub) html += ' <span style="font-weight:normal;">· ' + esc(sub) + "</span>";
     html += "</div>\n";
@@ -306,10 +306,139 @@ var BirkhillTv = (function () {
     if (normal) html += '<span style="text-decoration:line-through;">' + esc(normal) + "</span> ";
     html += '<span style="background:#ffffff;color:#0f4a2e;font-weight:bold;padding:3px 10px;">' + ends + "</span>";
     html += "</div>\n</td></tr>\n";
-    html += '<tr><td align="center" bgcolor="#0f4a2e" style="padding:10px 14px;font-size:18px;line-height:1.35;color:#ffffff;">';
+    html += '<tr><td class="tvposter-foot" align="center" bgcolor="#0f4a2e" style="padding:10px 14px;font-size:18px;line-height:1.35;color:#ffffff;">';
     html += "4-8 Fir Road, Eckington, Sheffield, S21 4BY<br>Open 07:00-21:00. 25 Dec 09:00-17:00. 1 Jan 09:00-21:00";
     html += "</td></tr>\n</table>\n</td></tr></table>\n</div>\n";
     return html;
+  }
+
+  /* Keep the whole Highlights card, including the green shop footer, inside the TV.
+     Tall product photos used to ignore height="400" because height:auto won, so the
+     price band and footer dropped below #slides. ES5 only. */
+  var posterFitHooked = false;
+  var posterFitTimer = null;
+
+  function viewportHeight() {
+    var h = 0;
+    try {
+      h = window.innerHeight || 0;
+    } catch (e0) {
+      h = 0;
+    }
+    if (!h) {
+      try { h = document.documentElement && document.documentElement.clientHeight; } catch (e1) { h = 0; }
+    }
+    if (!h) {
+      try { h = document.body && document.body.clientHeight; } catch (e2) { h = 0; }
+    }
+    return h || 0;
+  }
+
+  function posterImageCap(vh) {
+    /* Start from the designed 400px photo, then shrink only if the card would clip. */
+    if (!vh) return 400;
+    return 400;
+  }
+
+  function applyPosterImageSize(img, maxH) {
+    if (!img || !img.style) return;
+    img.style.maxWidth = "100%";
+    img.style.width = "auto";
+    img.style.height = "auto";
+    img.style.maxHeight = Math.floor(maxH) + "px";
+  }
+
+  function fitPoster() {
+    var slide;
+    var card;
+    var img;
+    var vh;
+    var cap;
+    var room;
+    var minTop;
+    var rect;
+    var imgH;
+    var overflow;
+    var nextH;
+    var guard;
+    var pill;
+    var pillTop;
+    if (typeof document === "undefined" || !slidesOn) return;
+    slide = document.getElementById("tvposter" + slideIndex);
+    if (!slide) return;
+    card = null;
+    img = null;
+    try { card = slide.getElementsByClassName("tvposter-card")[0]; } catch (e0) { card = null; }
+    try { img = slide.getElementsByClassName("tvposter-img")[0]; } catch (e1) { img = null; }
+    if (!card) return;
+    vh = viewportHeight();
+    if (!vh) return;
+    cap = posterImageCap(vh);
+    room = 22;
+    minTop = 8;
+    try {
+      pill = document.getElementById("voicepill");
+      if (pill && pill.offsetHeight && pill.style && pill.style.display !== "none") {
+        pillTop = pill.getBoundingClientRect().top;
+        if (pillTop && pillTop < vh) room = Math.max(room, vh - pillTop + 10);
+      }
+    } catch (ePill) {}
+    try {
+      if (document.body && (" " + (document.body.className || "") + " ").indexOf(" christmas-mode ") >= 0) minTop = 62;
+    } catch (e2) {}
+    if (img) applyPosterImageSize(img, cap);
+    guard = 0;
+    while (guard < 6) {
+      guard++;
+      try { rect = card.getBoundingClientRect(); } catch (e3) { return; }
+      overflow = 0;
+      if (rect.bottom > vh - room) overflow = rect.bottom - (vh - room);
+      if (rect.top < minTop) overflow += minTop - rect.top;
+      if (overflow <= 1) break;
+      if (!img) break;
+      try { imgH = img.getBoundingClientRect().height; } catch (e4) { imgH = 0; }
+      nextH = imgH - overflow - 2;
+      if (nextH > cap) nextH = cap;
+      if (nextH < 72) nextH = 72;
+      applyPosterImageSize(img, nextH);
+      if (nextH <= 72) break;
+    }
+  }
+
+  function schedulePosterFit() {
+    if (posterFitTimer) clearTimeout(posterFitTimer);
+    posterFitTimer = setTimeout(function () {
+      posterFitTimer = null;
+      fitPoster();
+    }, 40);
+  }
+
+  function hookPosterFit() {
+    var slide;
+    var imgs;
+    var i;
+    var img;
+    if (typeof document === "undefined") return;
+    slide = document.getElementById("tvposter" + slideIndex);
+    if (slide) {
+      try { imgs = slide.getElementsByTagName("img"); } catch (e0) { imgs = []; }
+      for (i = 0; i < imgs.length; i++) {
+        img = imgs[i];
+        if (!img) continue;
+        img.onload = function () { fitPoster(); };
+        try {
+          if (img.complete) fitPoster();
+        } catch (e1) {}
+      }
+    }
+    if (posterFitHooked) return;
+    if (typeof window === "undefined" || !window.addEventListener) {
+      posterFitHooked = true;
+      return;
+    }
+    posterFitHooked = true;
+    window.addEventListener("resize", schedulePosterFit, false);
+    window.addEventListener("orientationchange", schedulePosterFit, false);
   }
 
   function posterKey(posters) {
@@ -338,6 +467,8 @@ var BirkhillTv = (function () {
     /* Chime only when the visible poster actually changes, not on first paint. */
     if (chime && next !== prev) playChime();
     if (VOICE_READINGS) speakPoster(!!(chime && next !== prev));
+    fitPoster();
+    hookPosterFit();
   }
 
   function armSlides() {
@@ -408,6 +539,8 @@ var BirkhillTv = (function () {
     showPoster(0);
     armSlides();
     applyAdvertSize(advertIndex);
+    fitPoster();
+    hookPosterFit();
   }
 
   function acceptHighlights(data) {
@@ -519,6 +652,7 @@ var BirkhillTv = (function () {
     try {
       el = document.getElementById("voicepill");
       if (el && el.style) el.style.display = show ? "block" : "none";
+      schedulePosterFit();
     } catch (e) {}
   }
 
@@ -1309,6 +1443,7 @@ var BirkhillTv = (function () {
       fsIdleTimer = null;
       fsShowChrome();
     }
+    schedulePosterFit();
   }
 
   function fsOnActivity() {
@@ -1373,6 +1508,7 @@ var BirkhillTv = (function () {
     boot: boot,
     acceptHighlights: acceptHighlights,
     posterCard: posterCard,
+    fitPoster: fitPoster,
     safeImg: safeImg,
     esc: esc
   };
