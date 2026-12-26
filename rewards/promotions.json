@@ -1,54 +1,8 @@
 {
- "updated": "26 December 2026, 5:15pm",
- "updated_iso": "2026-12-26T17:15:17+00:00",
+ "updated": "26 December 2026, 6:14pm",
+ "updated_iso": "2026-12-26T18:14:46+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15399",
-   "source": "till",
-   "title": "Heineken 4PK 0.0",
-   "deal": "Now \u00a34.00",
-   "normal": "\u00a34.50 each",
-   "end": "26 December 2026",
-   "end_iso": "2026-12-26T23:59:59+00:00",
-   "start_iso": "2026-12-26T00:00:00+00:00",
-   "department": "Alcohol",
-   "dept_key": "alcohol",
-   "picture": "pimg/8712000050115.jpg",
-   "note": "",
-   "pack": "330ML",
-   "barcode": "8712000050115",
-   "barcodes": [
-    "8712000050115"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Heineken 4PK 0.0 330ML",
-   "promo_name": "Now \u00a34.00",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "4.00",
-   "normal_price": "4.50",
-   "save": "0.50",
-   "lines": [
-    {
-     "name": "Heineken 4PK 0.0",
-     "barcode": "8712000050115",
-     "price": "4.50",
-     "size": "330ML",
-     "picture": "img/8712000050115.jpg",
-     "photo": "pimg/8712000050115.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/8712000050115.jpg"
-   ],
-   "picture_ratios": [
-    0.571
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-15398",
    "source": "till",
@@ -5679,7 +5633,7 @@
   {
    "id": "till-15265",
    "source": "till",
-   "title": "Desperados Daquiri Can and 3 more",
+   "title": "Desperados Daquiri Can and 2 more",
    "deal": "2 for \u00a34.00",
    "normal": "\u00a32.45 each",
    "end": "3 January 2027",
@@ -5688,28 +5642,25 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/5410263931525.jpg",
-   "note": "Mix and match, 4 products",
+   "note": "Mix and match, 3 products",
    "pack": "330ML",
    "barcode": "5410263931525",
    "barcodes": [
     "5410263931525",
     "5410263931495",
-    "5410263931471",
-    "5014201655414"
+    "5410263931471"
    ],
    "items": [
     "Desperados Daquiri Can",
     "Desperados Mojito Can",
-    "Desperados Red Caipi Can",
-    "Henry Weston Vintage Cider"
+    "Desperados Red Caipi Can"
    ],
    "item_barcodes": [
     "5410263931525",
     "5410263931495",
-    "5410263931471",
-    "5014201655414"
+    "5410263931471"
    ],
-   "headline": "Desperados Range",
+   "headline": "Desperados 330ML",
    "promo_name": "Any 2 For \u00a34.00",
    "kind": "multi",
    "qty": 2,
@@ -5741,14 +5692,6 @@
      "size": "330ML",
      "picture": "",
      "photo": "pimg/5410263931471.jpg"
-    },
-    {
-     "name": "Henry Weston Vintage Cider",
-     "barcode": "5014201655414",
-     "price": "3.29",
-     "size": "500ML",
-     "picture": "img/5014201655414.jpg",
-     "photo": "pimg/5014201655414.jpg"
     }
    ],
    "pictures": [
@@ -16168,6 +16111,52 @@
    ],
    "picture_ratios": [
     0.788
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15399",
+   "source": "till",
+   "title": "Heineken 4PK 0.0",
+   "deal": "Now \u00a34.00",
+   "normal": "\u00a34.50 each",
+   "end": "2 February 2027",
+   "end_iso": "2027-02-02T23:59:59+00:00",
+   "start_iso": "2026-12-26T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/8712000050115.jpg",
+   "note": "",
+   "pack": "330ML",
+   "barcode": "8712000050115",
+   "barcodes": [
+    "8712000050115"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Heineken 4PK 0.0 330ML",
+   "promo_name": "Now \u00a34.00",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.00",
+   "normal_price": "4.50",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Heineken 4PK 0.0",
+     "barcode": "8712000050115",
+     "price": "4.50",
+     "size": "330ML",
+     "picture": "img/8712000050115.jpg",
+     "photo": "pimg/8712000050115.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/8712000050115.jpg"
+   ],
+   "picture_ratios": [
+    0.571
    ],
    "photo_source": "Parfetts"
   },
