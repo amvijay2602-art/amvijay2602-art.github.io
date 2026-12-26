@@ -278,7 +278,7 @@ var BirkhillTv = (function () {
     html += '<div id="tvposter' + index + '" style="display:' + (visible ? "block" : "none") + ';">\n';
     html += '<table width="100%" height="100%" cellpadding="0" cellspacing="0" border="0"><tr>\n';
     html += '<td align="center" valign="middle" bgcolor="#0b1c14" style="padding:18px 12px;">\n';
-    html += '<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;">\n';
+    html += '<table class="tvposter-card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="max-width:640px;">\n';
     if (!upload) {
       html += '<tr><td align="center" bgcolor="#ffffff" style="padding:12px 12px 10px 12px;border-bottom:4px solid #f07f12;">\n';
       html += '<img src="/rewards/logo.png" width="150" height="85" alt="Birkhill Stores" border="0">\n';
@@ -350,7 +350,7 @@ var BirkhillTv = (function () {
 
   function isTvExtra(node) {
     var id = node && node.id;
-    return id === "promovoice" || id === "voicepill" || id === "xmaslights" || id === "xmasbanner" || id === "xmassnow";
+    return id === "promovoice" || id === "voicepill" || id === "xmaslights" || id === "xmasbanner" || id === "xmassnow" || id === "fsbtn";
   }
 
   function hideSlides() {
@@ -359,6 +359,7 @@ var BirkhillTv = (function () {
     var i;
     var node;
     slidesOn = false;
+    setBodyClass("tv-posters", false);
     if (VOICE_READINGS) stopVoice();
     if (slideTimer) { clearInterval(slideTimer); clearTimeout(slideTimer); }
     slideTimer = null;
@@ -403,6 +404,7 @@ var BirkhillTv = (function () {
     slideKey = key;
     slideIndex = 0;
     slidesOn = true;
+    setBodyClass("tv-posters", true);
     showPoster(0);
     armSlides();
     applyAdvertSize(advertIndex);
@@ -1189,11 +1191,167 @@ var BirkhillTv = (function () {
     }, false);
   }
 
+  /* TV Full Screen. True fullscreen needs a remote/click gesture.
+     Silk, Chrome, Edge and Safari each expose a prefixed API, so every call is feature-detected.
+     After idle, the button and mouse cursor hide so the shop TV stays clean. */
+  var FS_IDLE_MS = 3000;
+  var fsIdleTimer = null;
+  var fsHooked = false;
+
+  function fsCurrent() {
+    try {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.mozFullScreenElement || document.msFullscreenElement || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function fsIsOn() {
+    if (fsCurrent()) return true;
+    try {
+      if (document.webkitIsFullScreen) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function fsRequest(el) {
+    var req;
+    if (!el) return false;
+    req = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (typeof req !== "function") return false;
+    try {
+      req.call(el);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function fsExit() {
+    var ex;
+    try {
+      ex = document.exitFullscreen || document.webkitExitFullscreen || document.webkitCancelFullScreen || document.mozCancelFullScreen || document.msExitFullscreen;
+    } catch (e0) {
+      ex = null;
+    }
+    if (typeof ex !== "function") return;
+    try { ex.call(document); } catch (e1) {}
+  }
+
+  function fsButton() {
+    if (typeof document === "undefined" || !document.getElementById) return null;
+    return document.getElementById("fsbtn");
+  }
+
+  function fsSetLabel() {
+    var btn = fsButton();
+    if (!btn) return;
+    btn.innerHTML = fsIsOn() ? "Exit Full Screen" : "Full Screen";
+  }
+
+  function fsShowChrome() {
+    var btn;
+    setBodyClass("tv-fs-idle", false);
+    btn = fsButton();
+    if (btn && btn.style) btn.style.display = "block";
+    fsSetLabel();
+  }
+
+  function fsHideChrome() {
+    var btn;
+    if (!fsIsOn()) return;
+    setBodyClass("tv-fs-idle", true);
+    btn = fsButton();
+    if (btn && btn.style) btn.style.display = "none";
+  }
+
+  function fsArmIdle() {
+    if (fsIdleTimer) clearTimeout(fsIdleTimer);
+    fsIdleTimer = null;
+    if (!fsIsOn()) {
+      fsShowChrome();
+      return;
+    }
+    fsIdleTimer = setTimeout(function () {
+      fsIdleTimer = null;
+      fsHideChrome();
+    }, FS_IDLE_MS);
+  }
+
+  function fsReveal() {
+    fsShowChrome();
+    fsArmIdle();
+  }
+
+  function fsEnter() {
+    var root;
+    var body;
+    if (typeof document === "undefined") return;
+    root = document.documentElement;
+    body = document.body;
+    if (fsRequest(root)) return;
+    fsRequest(body);
+  }
+
+  function fsToggle() {
+    if (fsIsOn()) fsExit();
+    else fsEnter();
+  }
+
+  function fsOnChange() {
+    if (fsIsOn()) {
+      setBodyClass("tv-fs", true);
+      fsReveal();
+    } else {
+      setBodyClass("tv-fs", false);
+      setBodyClass("tv-fs-idle", false);
+      if (fsIdleTimer) clearTimeout(fsIdleTimer);
+      fsIdleTimer = null;
+      fsShowChrome();
+    }
+  }
+
+  function fsOnActivity() {
+    if (fsIsOn()) fsReveal();
+  }
+
+  function setupFullscreen() {
+    var btn;
+    if (typeof document === "undefined" || !document.body) return;
+    btn = fsButton();
+    if (btn) {
+      btn.onclick = function () {
+        unlockMedia();
+        fsToggle();
+      };
+      btn.onkeydown = function (ev) {
+        var k = ev && (ev.keyCode || ev.which);
+        if (k === 13 || k === 32) {
+          if (ev.preventDefault) ev.preventDefault();
+          unlockMedia();
+          fsToggle();
+        }
+      };
+    }
+    fsSetLabel();
+    if (fsHooked || !document.addEventListener) return;
+    fsHooked = true;
+    document.addEventListener("fullscreenchange", fsOnChange, false);
+    document.addEventListener("webkitfullscreenchange", fsOnChange, false);
+    document.addEventListener("mozfullscreenchange", fsOnChange, false);
+    document.addEventListener("MSFullscreenChange", fsOnChange, false);
+    document.addEventListener("mousemove", fsOnActivity, false);
+    document.addEventListener("mousedown", fsOnActivity, false);
+    document.addEventListener("touchstart", fsOnActivity, false);
+    document.addEventListener("keydown", fsOnActivity, false);
+  }
+
   function boot() {
     keepAwake();
     watchVisibility();
     ensureChime();
     watchUnlock();
+    setupFullscreen();
     setupChristmas();
     if (VOICE_READINGS) { ensureVoice(); ensureVoicePill(); hideSoundHint(); keepAdvertMuted(); }
     loadFeed();

@@ -28,9 +28,15 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width">
 <title>Birkhill Rewards Club</title>
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
-  img { border: 0; }
-  #keepawake { position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; opacity:1; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0b1c14; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+  html { overflow: hidden; }
+  body { overflow: auto; }
+  body.tv-posters, body.tv-fs { overflow: hidden; }
+  html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0; height: 0; display: none; }
+  img, video { border: 0; outline: 0; }
+  *:focus { outline: 0; }
+  #keepawake { position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; opacity:1; object-fit:cover; background:#0b1c14; }
   #tvcontent { position:relative; z-index:1; padding-right:34%; }
   #advertbox { position:absolute; right:16px; bottom:16px; width:32%; z-index:3; background:#0f4a2e; border:4px solid #ffd21f; padding:4px; border-radius:10px; -webkit-border-radius:10px; }
   #advert { width:100%; height:auto; display:block; border:0; background:#000000; }
@@ -38,15 +44,21 @@ PAGE = """<!DOCTYPE html>
   body.advertbig #tvcontent { padding-right:52%; }
   body.advertbig #advertbox { width:48%; }
   #slides { overflow:hidden; }
+  /* TV Full Screen: large remote/touch target. Hidden with the cursor after idle in fullscreen. */
+  #fsbtn { display:block; position:absolute; right:18px; top:42px; z-index:40; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 22px; border:3px solid #ffffff; border-radius:10px; -webkit-border-radius:10px; cursor:pointer; }
+  body.tv-fs-idle, body.tv-fs-idle * { cursor:none !important; }
+  body.tv-fs-idle #fsbtn { display:none; }
   /* Promotion voice readings: "Tap / Press OK for Sound" pill, shown only while the TV blocks sound. */
   #voicepill { display:none; position:absolute; left:18px; bottom:18px; z-index:30; background:#ffd21f; color:#0b1c14; font-size:26px; font-weight:bold; padding:12px 26px; border:3px solid #ffffff; border-radius:30px; -webkit-border-radius:30px; }
   /* Christmas theme: switched on by tv.js adding class christmas-mode to the body (CHRISTMAS_THEME = true in tv.js). */
   body.christmas-mode { background:#3a0608; background:-webkit-linear-gradient(top left, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); background:linear-gradient(135deg, #5a0a0f 0%, #0b3d24 55%, #3a0608 100%); }
   body.christmas-mode #slides { background:transparent !important; padding-top:62px; -webkit-box-sizing:border-box; box-sizing:border-box; }
-  body.christmas-mode #slides > div > table { border:5px solid #f2c14e; border-radius:16px; -webkit-border-radius:16px; -webkit-box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); }
+  /* Gold frame belongs on the poster card, not the full-size layout table (that drew a line on the TV edges). */
+  body.christmas-mode #slides > div > table { border:0; }
+  body.christmas-mode .tvposter-card { border:5px solid #f2c14e; border-radius:16px; -webkit-border-radius:16px; -webkit-box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); box-shadow:0 0 22px 6px rgba(242,193,78,0.75), 0 0 44px 12px rgba(215,38,30,0.45); }
   body.christmas-mode #advertbox { border:5px solid #f2c14e; -webkit-box-shadow:0 0 20px 5px rgba(242,193,78,0.8), 0 0 40px 10px rgba(15,122,58,0.6); box-shadow:0 0 20px 5px rgba(242,193,78,0.8), 0 0 40px 10px rgba(15,122,58,0.6); }
   body.christmas-mode #tvcontent { padding-top:62px; }
-  #xmaslights { position:absolute; left:0; top:0; width:100%; height:30px; z-index:20; pointer-events:none; text-align:center; overflow:hidden; background:#1d0506; border-bottom:3px solid #0f7a3a; white-space:nowrap; }
+  #xmaslights { position:absolute; left:0; top:0; width:100%; height:30px; z-index:20; pointer-events:none; text-align:center; overflow:hidden; background:#1d0506; border:0; white-space:nowrap; }
   #xmaslights .xl { display:inline-block; width:15px; height:21px; margin:5px 1.4% 0 1.4%; border-radius:50% 50% 45% 45%; -webkit-border-radius:50% 50% 45% 45%; -webkit-animation:xltwinkle 1.6s ease-in-out infinite alternate; animation:xltwinkle 1.6s ease-in-out infinite alternate; }
   #xmaslights .xl-d1 { -webkit-animation-delay:0.5s; animation-delay:0.5s; }
   #xmaslights .xl-d2 { -webkit-animation-delay:1s; animation-delay:1s; }
@@ -65,6 +77,7 @@ PAGE = """<!DOCTYPE html>
 </style>
 </head>
 <body bgcolor="#0b1c14" text="#ffffff" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<div id="fsbtn" tabindex="0" role="button">Full Screen</div>
 <!--
   Shop TV page for the old Samsung browser in the store (about 2012-2015).
   Do not add CSS variables, flex, grid, calc, max, min, env, or ES6.
@@ -76,7 +89,7 @@ PAGE = """<!DOCTYPE html>
   Rebuild this static copy with: python3 rewards-tv/build.py
 -->
 <!-- Full-screen looping video so the Fire Stick treats this page as playback and stays awake. It starts muted so autoplay works, then a remote button unmutes a very quiet audio track. Do not use display:none on #keepawake; that can stop playback. -->
-<video id="keepawake" src="keepawake.mp4" width="640" height="360" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:1;"></video>
+<video id="keepawake" src="keepawake.mp4" width="640" height="360" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" webkit-playsinline="true" preload="auto" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;opacity:1;object-fit:cover;border:0;outline:0;"></video>
 
 <!-- Corner advert. Plays one clip for a whole hour, then the next (promo01.mp4 to promo10.mp4, the Birkhill Deals Snow Slideshows). A clip marked big uses a larger about-half-screen box (body.advertbig); the slideshows stay at 32%. tv.js picks the clip from the local hours-since-epoch, replays it when ended fires, and checks once a minute so it changes close to the hour. A duration timer, error, and stalled fallback retry the current clip and only skip if it keeps failing. Starts muted; a remote button unmutes it. The "Press OK for sound" hint hides after that first press. Do not use display:none on #advertbox. The loop attribute is a no-JavaScript fallback for the first clip only; tv.js turns it off so rotation can run. -->
 <div id="advertbox">
@@ -109,7 +122,7 @@ ___OFFERS___
 </div>
 </div>
 
-<script src="tv.js?v=20261224hours"></script>
+<script src="tv.js?v=20261226fs"></script>
 </body>
 </html>
 """

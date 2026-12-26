@@ -61,6 +61,7 @@ test("a highlights poster card has the price, saving, end date and shop footer",
   assert.match(html, /4-8 Fir Road, Eckington, Sheffield, S21 4BY/);
   assert.match(html, /Open 07:00-21:00\. 25 Dec 09:00-17:00\. 1 Jan 09:00-21:00/);
   assert.match(html, /\/rewards\/logo\.png/);
+  assert.match(html, /class="tvposter-card"/);
   assert.match(html, /display:block/);
   assert.equal(tv.safeImg("javascript:alert(1)"), "");
 });
