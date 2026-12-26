@@ -1,8 +1,54 @@
 {
- "updated": "26 December 2026, 4:09pm",
- "updated_iso": "2026-12-26T16:09:36+00:00",
+ "updated": "26 December 2026, 5:15pm",
+ "updated_iso": "2026-12-26T17:15:17+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
+  {
+   "id": "till-15399",
+   "source": "till",
+   "title": "Heineken 4PK 0.0",
+   "deal": "Now \u00a34.00",
+   "normal": "\u00a34.50 each",
+   "end": "26 December 2026",
+   "end_iso": "2026-12-26T23:59:59+00:00",
+   "start_iso": "2026-12-26T00:00:00+00:00",
+   "department": "Alcohol",
+   "dept_key": "alcohol",
+   "picture": "pimg/8712000050115.jpg",
+   "note": "",
+   "pack": "330ML",
+   "barcode": "8712000050115",
+   "barcodes": [
+    "8712000050115"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Heineken 4PK 0.0 330ML",
+   "promo_name": "Now \u00a34.00",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "4.00",
+   "normal_price": "4.50",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "Heineken 4PK 0.0",
+     "barcode": "8712000050115",
+     "price": "4.50",
+     "size": "330ML",
+     "picture": "img/8712000050115.jpg",
+     "photo": "pimg/8712000050115.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/8712000050115.jpg"
+   ],
+   "picture_ratios": [
+    0.571
+   ],
+   "photo_source": "Parfetts"
+  },
   {
    "id": "till-15398",
    "source": "till",
@@ -3343,7 +3389,7 @@
   {
    "id": "till-15160",
    "source": "till",
-   "title": "Buzz Ballz Berry Cherry and 11 more",
+   "title": "Buzz Ballz Berry Cherry and 10 more",
    "deal": "Now \u00a33.99",
    "normal": "\u00a34.49 each",
    "end": "3 January 2027",
@@ -3352,7 +3398,7 @@
    "department": "Alcohol",
    "dept_key": "alcohol",
    "picture": "pimg/1210000107602.jpg",
-   "note": "Mix and match, 12 products",
+   "note": "Mix and match, 11 products",
    "pack": "",
    "barcode": "1210000107602",
    "barcodes": [
@@ -3366,8 +3412,7 @@
     "850035474037",
     "850035474051",
     "850035474068",
-    "850035474464",
-    "8712000050115"
+    "850035474464"
    ],
    "items": [
     "Buzz Ballz Berry Cherry",
@@ -3380,8 +3425,7 @@
     "Buzzballz Choc Tease",
     "Buzzballz Lotta Colada",
     "Buzzball Espress Martini",
-    "Buzzball Passionfruit Martini",
-    "Heineken 4PK 0.0"
+    "Buzzball Passionfruit Martini"
    ],
    "item_barcodes": [
     "1210000107602",
@@ -3394,8 +3438,7 @@
     "850035474037",
     "850035474051",
     "850035474068",
-    "850035474464",
-    "8712000050115"
+    "850035474464"
    ],
    "headline": "Buzz, Buzzballz And More",
    "promo_name": "Only 3.99 For Rewards Cou",
@@ -3493,14 +3536,6 @@
      "size": "",
      "picture": "img/850035474464.jpg",
      "photo": "pimg/850035474464.jpg"
-    },
-    {
-     "name": "Heineken 4PK 0.0",
-     "barcode": "8712000050115",
-     "price": "4.50",
-     "size": "330ML",
-     "picture": "img/8712000050115.jpg",
-     "photo": "pimg/8712000050115.jpg"
     }
    ],
    "pictures": [
@@ -15635,6 +15670,52 @@
    "photo_source": ""
   },
   {
+   "id": "till-15401",
+   "source": "till",
+   "title": "Cheetos Twstd Chse PM135 90G",
+   "deal": "Now \u00a31.00",
+   "normal": "\u00a31.35 each",
+   "end": "29 January 2027",
+   "end_iso": "2027-01-29T23:59:59+00:00",
+   "start_iso": "2026-12-26T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000328080109.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "5000328080109",
+   "barcodes": [
+    "5000328080109"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Cheetos Twstd Chse 90G",
+   "promo_name": "O/d Now \u00a31.00!",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.35",
+   "save": "0.35",
+   "lines": [
+    {
+     "name": "Cheetos Twstd Chse PM135 90G",
+     "barcode": "5000328080109",
+     "price": "1.35",
+     "size": "",
+     "picture": "img/5000328080109.jpg",
+     "photo": "pimg/5000328080109.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000328080109.jpg"
+   ],
+   "picture_ratios": [
+    0.673
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-15164",
    "source": "till",
    "title": "Es Energy PM149",
@@ -16087,6 +16168,52 @@
    ],
    "picture_ratios": [
     0.788
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15400",
+   "source": "till",
+   "title": "H/h Flavar Beefy \u00a31.75",
+   "deal": "2 for \u00a33.00",
+   "normal": "\u00a31.75 each",
+   "end": "6 February 2027",
+   "end_iso": "2027-02-06T23:59:59+00:00",
+   "start_iso": "2026-12-26T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000237207475.jpg",
+   "note": "",
+   "pack": "90G",
+   "barcode": "5000237207475",
+   "barcodes": [
+    "5000237207475"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "H/h Flavar Beefy 90G",
+   "promo_name": "Now 2 For \u00a33.00!",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "3.00",
+   "normal_price": "1.75",
+   "save": "0.50",
+   "lines": [
+    {
+     "name": "H/h Flavar Beefy \u00a31.75",
+     "barcode": "5000237207475",
+     "price": "1.75",
+     "size": "90G",
+     "picture": "img/5000237207475.jpg",
+     "photo": "pimg/5000237207475.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000237207475.jpg"
+   ],
+   "picture_ratios": [
+    0.694
    ],
    "photo_source": "Parfetts"
   },
