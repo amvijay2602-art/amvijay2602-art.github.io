@@ -1,54 +1,8 @@
 {
- "updated": "26 December 2026, 9:08pm",
- "updated_iso": "2026-12-26T21:08:27+00:00",
+ "updated": "27 December 2026, 8:14am",
+ "updated_iso": "2026-12-27T08:14:00+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15398",
-   "source": "till",
-   "title": "PG Tips PM175",
-   "deal": "Now \u00a31.00",
-   "normal": "\u00a31.75 each",
-   "end": "26 December 2026",
-   "end_iso": "2026-12-26T23:59:59+00:00",
-   "start_iso": "2026-12-26T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/8720608036691.jpg",
-   "note": "",
-   "pack": "",
-   "barcode": "8720608036691",
-   "barcodes": [
-    "8720608036691"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "PG Tips",
-   "promo_name": "Now \u00a31.00 O/d PG Tips",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "1.75",
-   "save": "0.75",
-   "lines": [
-    {
-     "name": "PG Tips PM175",
-     "barcode": "8720608036691",
-     "price": "1.75",
-     "size": "",
-     "picture": "img/8720608036691.jpg",
-     "photo": "pimg/8720608036691.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/8720608036691.jpg"
-   ],
-   "picture_ratios": [
-    2.066
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-15143",
    "source": "till",
