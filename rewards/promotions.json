@@ -1,6 +1,6 @@
 {
- "updated": "27 December 2026, 11:12am",
- "updated_iso": "2026-12-27T11:12:46+00:00",
+ "updated": "27 December 2026, 12:20pm",
+ "updated_iso": "2026-12-27T12:20:15+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15659,6 +15659,69 @@
    "photo_source": "Appy Shop"
   },
   {
+   "id": "till-15159",
+   "source": "till",
+   "title": "Jacob M/c Chpl&lime 1.25 and 1 more",
+   "deal": "2 for \u00a31.00",
+   "normal": "\u00a31.25 each",
+   "end": "30 January 2027",
+   "end_iso": "2027-01-30T23:59:59+00:00",
+   "start_iso": "2026-11-25T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5000168012773.jpg",
+   "note": "Mix and match, 2 products",
+   "pack": "90G",
+   "barcode": "5000168012773",
+   "barcodes": [
+    "5000168012773",
+    "5018297013462"
+   ],
+   "items": [
+    "Jacob M/c Chpl&lime 1.25",
+    "Takis Smokin BBQ PM125"
+   ],
+   "item_barcodes": [
+    "5000168012773",
+    "5018297013462"
+   ],
+   "headline": "Jacob And Takis 90G",
+   "promo_name": "Only 2 For \u00a31 O/d",
+   "kind": "multi",
+   "qty": 2,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.25",
+   "save": "1.50",
+   "lines": [
+    {
+     "name": "Jacob M/c Chpl&lime 1.25",
+     "barcode": "5000168012773",
+     "price": "1.25",
+     "size": "90G",
+     "picture": "img/5000168012773.jpg",
+     "photo": "pimg/5000168012773.jpg"
+    },
+    {
+     "name": "Takis Smokin BBQ PM125",
+     "barcode": "5018297013462",
+     "price": "1.25",
+     "size": "",
+     "picture": "img/5018297013462.jpg",
+     "photo": "pimg/5018297013462.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5000168012773.jpg",
+    "pimg/5018297013462.jpg"
+   ],
+   "picture_ratios": [
+    0.747,
+    0.98
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
    "id": "till-15389",
    "source": "till",
    "title": "Walkers L&p Worcester PM149",
@@ -16205,6 +16268,128 @@
     1.378
    ],
    "photo_source": "Appy Shop"
+  },
+  {
+   "id": "till-15398",
+   "source": "till",
+   "title": "PG Tips PM175",
+   "deal": "Now \u00a31.00",
+   "normal": "\u00a31.75 each",
+   "end": "27 February 2027",
+   "end_iso": "2027-02-27T23:59:59+00:00",
+   "start_iso": "2026-12-26T00:00:00+00:00",
+   "department": "Grocery",
+   "dept_key": "grocery",
+   "picture": "pimg/8720608036691.jpg",
+   "note": "",
+   "pack": "",
+   "barcode": "8720608036691",
+   "barcodes": [
+    "8720608036691"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "PG Tips",
+   "promo_name": "Now \u00a31.00 O/d PG Tips",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "1.00",
+   "normal_price": "1.75",
+   "save": "0.75",
+   "lines": [
+    {
+     "name": "PG Tips PM175",
+     "barcode": "8720608036691",
+     "price": "1.75",
+     "size": "",
+     "picture": "img/8720608036691.jpg",
+     "photo": "pimg/8720608036691.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/8720608036691.jpg"
+   ],
+   "picture_ratios": [
+    2.066
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15402",
+   "source": "till",
+   "title": "Kit Kat Chunky Funky 89P and 2 more",
+   "deal": "Now \u00a30.60",
+   "normal": "\u00a30.89 each",
+   "end": "26 March 2027",
+   "end_iso": "2027-03-26T23:59:59+00:00",
+   "start_iso": "2026-12-27T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/3800020401477.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "40G",
+   "barcode": "3800020401477",
+   "barcodes": [
+    "3800020401477",
+    "3800020401965",
+    "8445291877627"
+   ],
+   "items": [
+    "Kit Kat Chunky Funky 89P",
+    "Kit Kat Chunky F1 Marbled Caramel",
+    "Kit Kat Chunky Milk 89P"
+   ],
+   "item_barcodes": [
+    "3800020401477",
+    "3800020401965",
+    "8445291877627"
+   ],
+   "headline": "Kit Kat Chunky 40G",
+   "promo_name": "O/d Now 60p!",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.60",
+   "normal_price": "0.89",
+   "save": "0.29",
+   "lines": [
+    {
+     "name": "Kit Kat Chunky Funky 89P",
+     "barcode": "3800020401477",
+     "price": "0.89",
+     "size": "40G",
+     "picture": "img/3800020401477.jpg",
+     "photo": "pimg/3800020401477.jpg"
+    },
+    {
+     "name": "Kit Kat Chunky F1 Marbled Caramel",
+     "barcode": "3800020401965",
+     "price": "0.99",
+     "size": "40G",
+     "picture": "img/3800020401965.jpg",
+     "photo": "pimg/3800020401965.jpg"
+    },
+    {
+     "name": "Kit Kat Chunky Milk 89P",
+     "barcode": "8445291877627",
+     "price": "0.89",
+     "size": "40G",
+     "picture": "img/8445291877627.jpg",
+     "photo": "pimg/8445291877627.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/3800020401477.jpg",
+    "pimg/3800020401965.jpg",
+    "pimg/8445291877627.jpg"
+   ],
+   "picture_ratios": [
+    1.262,
+    1.251,
+    2.184
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-14459",
