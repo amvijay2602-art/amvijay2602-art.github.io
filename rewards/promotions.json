@@ -1,6 +1,6 @@
 {
- "updated": "28 December 2026, 3:16pm",
- "updated_iso": "2026-12-28T15:16:36+00:00",
+ "updated": "28 December 2026, 4:19pm",
+ "updated_iso": "2026-12-28T16:19:37+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -1646,7 +1646,7 @@
     {
      "name": "Au Vodka X Tango Apple",
      "barcode": "5060926503240",
-     "price": "2.50",
+     "price": "2.89",
      "size": "330ML",
      "picture": "img/5060926503240.jpg",
      "photo": "pimg/5060926503240.jpg"
@@ -13121,7 +13121,7 @@
     {
      "name": "Seabrook Variety 6K",
      "barcode": "5016451062196",
-     "price": "1.75",
+     "price": "1.89",
      "size": "6x25G",
      "picture": "img/5016451062196.jpg",
      "photo": "pimg/5016451062196.jpg"
@@ -16661,7 +16661,7 @@
     {
      "name": "Au Vodka X Tango Apple",
      "barcode": "5060926503240",
-     "price": "2.50",
+     "price": "2.89",
      "size": "330ML",
      "picture": "img/5060926503240.jpg",
      "photo": "pimg/5060926503240.jpg"
