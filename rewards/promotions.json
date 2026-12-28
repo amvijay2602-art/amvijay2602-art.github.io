@@ -1,6 +1,6 @@
 {
- "updated": "28 December 2026, 11:12am",
- "updated_iso": "2026-12-28T11:12:24+00:00",
+ "updated": "28 December 2026, 12:07pm",
+ "updated_iso": "2026-12-28T12:07:59+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -13221,7 +13221,7 @@
    "start_iso": "2026-12-07T00:00:00+00:00",
    "department": "Alcohol",
    "dept_key": "alcohol",
-   "picture": "pimg/5410316961424.jpg",
+   "picture": "pimg/5410316972123.jpg",
    "note": "Mix and match, 5 products",
    "pack": "70CL",
    "barcode": "5410316972123",
@@ -13261,7 +13261,7 @@
      "price": "18.99",
      "size": "70CL",
      "picture": "",
-     "photo": ""
+     "photo": "pimg/5410316972123.jpg"
     },
     {
      "name": "Smirnoff Man&pass \u00a318.99",
@@ -13297,14 +13297,14 @@
     }
    ],
    "pictures": [
+    "pimg/5410316972123.jpg",
     "pimg/5410316961424.jpg",
-    "pimg/5410316961738.jpg",
-    "pimg/5410316991476.jpg"
+    "pimg/5410316961738.jpg"
    ],
    "picture_ratios": [
-    0.293,
     0.286,
-    0.316
+    0.293,
+    0.286
    ],
    "photo_source": "Parfetts, Appy Shop"
   },
