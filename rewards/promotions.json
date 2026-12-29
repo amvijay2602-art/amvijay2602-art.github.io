@@ -1,6 +1,6 @@
 {
- "updated": "29 December 2026, 5:14pm",
- "updated_iso": "2026-12-29T17:14:17+00:00",
+ "updated": "29 December 2026, 6:14pm",
+ "updated_iso": "2026-12-29T18:14:56+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -15502,6 +15502,52 @@
    "pictures": [],
    "picture_ratios": [],
    "photo_source": ""
+  },
+  {
+   "id": "till-15407",
+   "source": "till",
+   "title": "S/strong Spreada",
+   "deal": "Now \u00a32.00",
+   "normal": "\u00a32.55 each",
+   "end": "28 January 2027",
+   "end_iso": "2027-01-28T23:59:59+00:00",
+   "start_iso": "2026-12-29T00:00:00+00:00",
+   "department": "Chilled and frozen",
+   "dept_key": "chilled",
+   "picture": "pimg/5017838811314.jpg",
+   "note": "",
+   "pack": "125G",
+   "barcode": "5017838811314",
+   "barcodes": [
+    "5017838811314"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "S/strong Spreada 125G",
+   "promo_name": "Now Only \u00a32",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "2.00",
+   "normal_price": "2.55",
+   "save": "0.55",
+   "lines": [
+    {
+     "name": "S/strong Spreada",
+     "barcode": "5017838811314",
+     "price": "2.55",
+     "size": "125G",
+     "picture": "img/5017838811314.jpg",
+     "photo": "pimg/5017838811314.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5017838811314.jpg"
+   ],
+   "picture_ratios": [
+    1.002
+   ],
+   "photo_source": "Parfetts"
   },
   {
    "id": "till-15401",
