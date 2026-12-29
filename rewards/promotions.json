@@ -1,71 +1,8 @@
 {
- "updated": "28 December 2026, 8:15pm",
- "updated_iso": "2026-12-28T20:15:44+00:00",
+ "updated": "29 December 2026, 7:11am",
+ "updated_iso": "2026-12-29T07:11:00+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15143",
-   "source": "till",
-   "title": "P/noodle B/bad Boy 1.49 and 1 more",
-   "deal": "2 for \u00a32.00",
-   "normal": "\u00a31.49 each",
-   "end": "28 December 2026",
-   "end_iso": "2026-12-28T23:59:59+00:00",
-   "start_iso": "2026-11-18T00:00:00+00:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/8720182699633.jpg",
-   "note": "Mix and match, 2 products",
-   "pack": "90G",
-   "barcode": "8720182699633",
-   "barcodes": [
-    "8720182699633",
-    "8721317741593"
-   ],
-   "items": [
-    "P/noodle B/bad Boy 1.49",
-    "Pot Noodle Curry \u00a31.29"
-   ],
-   "item_barcodes": [
-    "8720182699633",
-    "8721317741593"
-   ],
-   "headline": "P/noodle And Pot 90G",
-   "promo_name": "2 For \u00a32 O/d",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "2.00",
-   "normal_price": "1.49",
-   "save": "0.98",
-   "lines": [
-    {
-     "name": "P/noodle B/bad Boy 1.49",
-     "barcode": "8720182699633",
-     "price": "1.49",
-     "size": "90G",
-     "picture": "img/8720182699633.jpg",
-     "photo": "pimg/8720182699633.jpg"
-    },
-    {
-     "name": "Pot Noodle Curry \u00a31.29",
-     "barcode": "8721317741593",
-     "price": "1.29",
-     "size": "90G",
-     "picture": "img/8721317741593.jpg",
-     "photo": "pimg/8721317741593.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/8720182699633.jpg",
-    "pimg/8721317741593.jpg"
-   ],
-   "picture_ratios": [
-    0.854,
-    1.277
-   ],
-   "photo_source": "Appy Shop, Parfetts"
-  },
   {
    "id": "till-15158",
    "source": "till",
