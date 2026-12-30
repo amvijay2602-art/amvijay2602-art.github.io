@@ -1,0 +1,9 @@
+{
+  "name": "birkhill-staff",
+  "private": true,
+  "description": "Birkhill Stores staff apps for Grok Build. GitHub Pages still serves the same static files from the repo root.",
+  "scripts": {
+    "build": "node scripts/prepare-grok-assets.js",
+    "start": "node server.js"
+  }
+}

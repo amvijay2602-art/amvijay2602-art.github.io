@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/shop-apps/:path*",
+      "destination": "https://rewards-club-staging-production.up.railway.app/api/shop-apps/:path*"
+    },
+    {
+      "source": "/count/img/:file",
+      "destination": "/__cursor/assets/count/img/:file"
+    }
+  ]
+}

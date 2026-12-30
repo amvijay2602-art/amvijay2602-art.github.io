@@ -13,11 +13,18 @@
   var TRIES_KEY = "birkhill-login-tries-v1";
   var CHECKED_KEYS = ["birkhill-paper-stockin-checked-by", "birkhill-pp-waste-checked-by", "birkhill-chiller-stockin-checked-by", "birkhill-chiller-wastage-checked-by"];
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
-  var AUTH_BASE = "https://rewards-club-staging-production.up.railway.app";
+  var AUTH_BASE = /(^|\.)github\.io$/i.test(location.hostname)
+    ? "https://rewards-club-staging-production.up.railway.app"
+    : "";
   var TTL = 12 * 3600 * 1000;
   var rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem, rawGet = Storage.prototype.getItem;
   var script = document.currentScript, BASE = script && script.src ? script.src.replace(/[^\/]*$/, "") : location.href.replace(/[^\/]*$/, "");
-  var nogate = !!window.BIRKHILL_NO_GATE;
+  var nogate = !!window.BIRKHILL_NO_GATE || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]preview=1/.test(location.search));
+  (function () {
+    var s = document.createElement("script");
+    s.src = BASE + "grok-img.js";
+    (document.head || document.documentElement).appendChild(s);
+  })();
   var current = "";   // signed-in name, once signed in
 
   function get(k) { try { return rawGet.call(localStorage, k); } catch (e) { return null; } }
