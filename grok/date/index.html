@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17643F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Birkhill Camera">
+  <title>Birkhill Date Check</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <style>
+    :root {
+      --green: #17643F;
+      --green-dark: #0f4a2e;
+      --bg: #f4f7f4;
+      --text: #18342A;
+      --muted: #5f6b5f;
+      --card: #ffffff;
+      --danger: #c62828;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100%;
+    }
+    body {
+      padding: 20px 16px 32px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(32px, env(safe-area-inset-bottom));
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin: 0 0 20px;
+      text-align: center;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .take-photo {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 22px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .take-photo:active { background: var(--green-dark); }
+    .take-photo input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #previewWrap {
+      display: none;
+      margin: 16px 0 0;
+      text-align: center;
+    }
+    #preview {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #eee;
+    }
+    label.field {
+      display: block;
+      margin-top: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    input[type="text"], input[type="date"], input[type="number"] {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px 12px;
+      font-size: 1.05rem;
+      border: 1px solid #c3d6ca;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .lines-label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .line {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: stretch;
+    }
+    .line input[type="date"] {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      margin-top: 0;
+      padding: 16px 12px;
+      font-size: 1.15rem;
+    }
+    .line input[type="number"] {
+      flex: 0 0 7.2rem;
+      width: 7.2rem;
+      margin-top: 0;
+      padding: 16px 8px;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+    #save {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 18px 16px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    #save:active { background: var(--green-dark); }
+    #save:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    #status {
+      margin-top: 14px;
+      text-align: center;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    #status.error { color: var(--danger); }
+    #status.ok { color: var(--green-dark); }
+    .hint {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+    .find-block { margin-bottom: 16px; }
+    .find-label {
+      display: block;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+    }
+    .scan-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .scan-btn, .photo-barcode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 58px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 14px 10px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .scan-btn:active, .photo-barcode:active { background: var(--green-dark); }
+    .scan-btn.secondary {
+      background: #fff;
+      color: var(--green-dark);
+      border: 2px solid var(--green);
+    }
+    .photo-barcode input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .code-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: stretch;
+    }
+    .code-row input { margin-top: 0; flex: 1 1 auto; min-width: 0; font-size: 1.15rem !important; }
+    .code-row button {
+      flex: 0 0 auto;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .barcode-readout {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .barcode-readout button {
+      margin-left: 8px;
+      background: none;
+      border: 0;
+      color: var(--danger);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .scan-wrap {
+      position: relative;
+      margin-top: 12px;
+      background: #18342A;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 180px;
+    }
+    #scanVideo {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      background: #18342A;
+    }
+    .scan-wrap .scan-frame {
+      pointer-events: none;
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 30%;
+      bottom: 30%;
+      border: 3px solid #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 0 999px rgba(0,0,0,0.25);
+    }
+    .dates-photo-label { margin-top: 18px; font-size: 1.15rem; padding: 16px; }
+
+    .stock-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .till-box { padding: 8px 4px 0; }
+    .till-stock {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .till-stock.negative { color: var(--danger); }
+    .till-stock.muted { color: var(--muted); font-size: 1.2rem; }
+    .till-when {
+      margin-top: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .stock-compare .dc-qty-wrap { margin-top: 0; }
+
+    .nf-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10060;
+      background: rgba(24,52,42,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .nf-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .nf-box p {
+      margin: 0 0 16px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--danger);
+    }
+    .nf-box button {
+      width: 100%;
+      min-height: 56px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--green);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    /* Job History (23 Nov 2026) */
+    .dc-row3 { grid-template-columns: 1fr 1fr 1fr !important; }
+    .dc-btn.cancel { border-color: #7a3b3b; color: #7a3b3b; }
+    .jh-bar { margin-top: 14px; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid #d5e3da; }
+    .jh-last { margin: 0 0 10px; font-size: 0.95rem; font-weight: 600; color: #18342A; }
+    .jh-bar .jh-open { width: 100%; }
+    .dc-ready { margin: 12px 0; padding: 12px; border-radius: 12px; background: #e8f6ec; border: 1px solid #b7e0c2; font-weight: 700; color: #17643F; }
+    .dc-ready button { display: block; width: 100%; margin-top: 10px; min-height: 48px; border: 0; border-radius: 12px; background: #17643F; color: #fff; font-weight: 800; font-size: 1.05rem; }
+    .hidden { display: none !important; }
+  </style>
+
+  <style id="birkhill-theme">
+    /* Birkhill Stores shared look (restyle only) */
+    :root { --bk-g:#17643F; --bk-gd:#0f4a2e; --bk-o:#E86B2A; --bk-bg:#F4F7F4; --bk-ink:#18342A; --bk-line:#d5e3da; }
+    html, body { background: var(--bk-bg); color: var(--bk-ink); }
+    body { font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    input, select, textarea { font-size: 16px !important; }
+    button, .btn, a.btn, input[type="text"], input[type="number"], input[type="date"], input[type="search"], select { min-height: 48px; }
+    .card { border-radius: 18px !important; box-shadow: 0 1px 4px rgba(24,52,42,.10) !important; }
+    .bk-logo { display:block; margin: 0 auto 6px; height: 44px; width: auto; }
+    body.bk-has-nav { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+    .bk-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: grid; grid-template-columns: repeat(5, 1fr);
+              background: #fff; border-top: 1px solid var(--bk-line); box-shadow: 0 -2px 8px rgba(24,52,42,.08); padding-bottom: env(safe-area-inset-bottom); }
+    .bk-nav a { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; color: var(--bk-ink); text-decoration:none;
+                font: 700 12px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; gap: 3px; }
+    .bk-nav a .i { font-size: 20px; line-height: 1; }
+    .bk-nav a.on { color: var(--bk-g); box-shadow: inset 0 3px 0 var(--bk-g); }
+  </style>
+  <link rel="stylesheet" href="../scanned-list.css">
+</head>
+<body>
+  <h1>Birkhill Date Check</h1>
+  <div class="card">
+    <div id="dcReady" class="dc-ready hidden"><span id="dcReadyText">Check finished. The screen is clear and ready for the next check.</span><button type="button" id="dcStartNew">Start new check</button></div>
+    <div class="find-block">
+      <span class="find-label">Find the product</span>
+      <div class="scan-actions">
+        <button id="scanBtn" class="scan-btn" type="button">Scan barcode</button>
+        <label class="photo-barcode">
+          Take photo
+          <input id="barcodePhotoInput" type="file" accept="image/*" capture="environment">
+        </label>
+      </div>
+      <div id="scanWrap" class="scan-wrap hidden">
+        <video id="scanVideo" playsinline muted autoplay></video>
+        <div class="scan-frame" aria-hidden="true"></div>
+      </div>
+      <label class="field" for="code">Or type the barcode
+        <div class="code-row">
+          <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="Barcode on the pack">
+          <button id="lookupBtn" type="button">Look up</button>
+        </div>
+      </label>
+      <p id="barcodeReadout" class="barcode-readout hidden"></p>
+    </div>
+    <label class="take-photo dates-photo-label">
+      Photo of dates
+      <input id="photoInput" type="file" accept="image/*" capture="environment">
+    </label>
+    <div id="previewWrap">
+      <img id="preview" alt="Photo preview">
+    </div>
+    <label class="field">
+      Product name
+      <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Walkers Cheese and Onion">
+    </label>
+    <div class="lines-label">Best before dates</div>
+    <div class="line">
+      <input class="line-date" type="date" aria-label="Best before date 1">
+      <input class="line-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="Qty" aria-label="Quantity 1">
+    </div>
+    <div class="line">
+      <input class="line-date" type="date" aria-label="Best before date 2">
+      <input class="line-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="Qty" aria-label="Quantity 2">
+    </div>
+    <div class="line">
+      <input class="line-date" type="date" aria-label="Best before date 3">
+      <input class="line-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="Qty" aria-label="Quantity 3">
+    </div>
+    <div class="stock-compare">
+      <div class="till-box">
+        <div id="tillStock" class="till-stock muted"></div>
+        <div id="tillWhen" class="till-when"></div>
+      </div>
+      <div class="dc-qty-wrap"><span class="dc-qty-label">On shelf now (count all)</span><div class="dc-qty">
+        <button type="button" class="dc-minus" aria-label="One less">&minus;</button>
+        <input id="shelfQty" class="dc-shelf" type="number" inputmode="numeric" min="0" step="1" placeholder="How many?" aria-label="Quantity on shelf">
+        <button type="button" class="dc-plus" aria-label="One more">+</button>
+      </div></div>
+    </div>
+    <button id="save" type="button">Save</button>
+    <div class="dc-row2 dc-row3">
+      <button id="dcSkip" class="dc-btn" type="button">Skip</button>
+      <button id="dcCancel" class="dc-btn cancel" type="button">Cancel</button>
+      <button id="dcFinish" class="dc-btn finish" type="button">Finish</button>
+    </div>
+    <p id="dcProgress" class="hint">Skip moves on to the next item. Finish ends this check at any time.</p>
+    <div id="status"></div>
+    <div id="jobBar" class="jh-bar">
+      <p id="jobLast" class="jh-last">Done, Skipped and Cancelled items go straight to Job History. The screen stays clear for the next item.</p>
+    </div>
+    <div id="scannedBox" class="bk-scanned hidden">
+      <h2>Scanned items</h2>
+      <p id="scannedTotals" class="bk-scan-totals hidden"></p>
+      <ul id="scannedList" class="bk-scan-list"></ul>
+      <p id="scannedEmpty" class="hint">No items yet. Save a product and it will appear here.</p>
+    </div>
+  </div>
+  <p class="hint">Add this page to your home screen for one-tap access.</p>
+  <div id="notFound" class="nf-modal hidden" role="dialog" aria-label="Not found">
+    <div class="nf-box">
+      <p>Not found</p>
+      <button id="notFoundCancel" type="button">Cancel</button>
+    </div>
+  </div>
+  <script src="../sentry-init.js"></script>
+  <script src="../error-report.js"></script>
+  <script src="../secure-data.js"></script>
+  <script src="../login.js"></script>
+  <script src="../scanned-list.js"></script>
+  <script src="../datecount.js?v=20261123sk"></script>
+  <script src="../barcode-scan.js"></script>
+  <script>
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
+    const photoInput = document.getElementById("photoInput");
+    const preview = document.getElementById("preview");
+    const previewWrap = document.getElementById("previewWrap");
+    const nameInput = document.getElementById("name");
+    const saveBtn = document.getElementById("save");
+    const statusEl = document.getElementById("status");
+    const SCANNED_KEY = "birkhill-date-check-scanned-v1";
+    const ZXING_SRC = "zxing.min.js";
+    let photoDataUrl = "";
+    let scannedItems = [];
+    let products = {};
+    let by13 = {};
+    let currentBarcode = "";
+    let stockMap = null;
+    let stockTaken = "";
+    let tillOffline = false;   // true ONLY when the till snapshot itself says the till is offline
+    let stockOld = false;      // stock came from an older fallback (last stock count), not the till snapshot
+    function lineCls(t) {
+      if (/Till offline/.test(t || "")) return " is-offline";
+      if (/^Old stock/.test(t || "")) return " is-stale";
+      return "";
+    }
+    const tillStockEl = document.getElementById("tillStock");
+    const tillWhenEl = document.getElementById("tillWhen");
+
+    function indexStockcount(data) {
+      const map = {};
+      (data && data.departments || []).forEach(function (dept) {
+        const recount = /recount/i.test((dept && (dept.name || dept.key)) || "");
+        (dept.items || []).forEach(function (it) {
+          const q = (it && it.q != null && !isNaN(Number(it.q))) ? Number(it.q) : null;
+          (it && it.b || []).forEach(function (b) {
+            const code = String(b || "");
+            if (!code) return;
+            if (Object.prototype.hasOwnProperty.call(map, code) && recount) return;
+            map[code] = q;
+          });
+        });
+      });
+      return map;
+    }
+
+    function tillQty(raw) {
+      if (window.BirkhillJobSync && BirkhillJobSync.stock && typeof BirkhillJobSync.qty === "function") {
+        const live = BirkhillJobSync.qty(raw);
+        if (live !== null && live !== undefined) return live;
+      }
+      if (!stockMap) return null;
+      const code = digits(raw);
+      if (!code) return null;
+      if (Object.prototype.hasOwnProperty.call(stockMap, code)) return stockMap[code];
+      if (code.length > 13) {
+        const base = code.slice(0, 13);
+        if (Object.prototype.hasOwnProperty.call(stockMap, base)) return stockMap[base];
+      }
+      if (code.length === 12 && Object.prototype.hasOwnProperty.call(stockMap, "0" + code)) return stockMap["0" + code];
+      if (code.length === 13 && code.charAt(0) === "0" && Object.prototype.hasOwnProperty.call(stockMap, code.slice(1))) {
+        return stockMap[code.slice(1)];
+      }
+      return null;
+    }
+
+    function showTillStock(barcode) {
+      if (!tillStockEl) return;
+      if (!barcode) {
+        tillStockEl.textContent = "";
+        tillStockEl.className = "till-stock muted";
+        if (tillWhenEl) tillWhenEl.textContent = "";
+        return;
+      }
+      const q = tillQty(barcode);
+      tillStockEl.textContent = "Till stock: " + (q === null ? "-" : String(q));
+      tillStockEl.className = "till-stock" + (q !== null && q < 0 ? " negative" : "");
+      if (tillWhenEl) {
+        var whenTxt = (window.BirkhillJobSync && typeof BirkhillJobSync.lineWhen === "function" && (BirkhillJobSync.pressed || BirkhillJobSync.takenDisplay))
+          ? BirkhillJobSync.lineWhen()
+          : (tillOffline && stockTaken ? ("Till offline, stock from " + stockTaken)
+            : (stockOld && stockTaken ? ("Old stock: as at " + stockTaken + " (last stock count)")
+            : (stockTaken ? ("As at " + stockTaken + " (Europe/London)")
+              : (stockMap === null ? "Till stock snapshot could not be loaded." : ""))));
+        tillWhenEl.textContent = whenTxt;
+        tillWhenEl.className = "till-when" + lineCls(whenTxt);
+      }
+    }
+    let scanSession = null;
+    let lastScanCode = "";
+    let lastScanAt = 0;
+    const codeInput = document.getElementById("code");
+    const scanBtn = document.getElementById("scanBtn");
+    const barcodePhotoInput = document.getElementById("barcodePhotoInput");
+    const scanWrap = document.getElementById("scanWrap");
+    const scanVideo = document.getElementById("scanVideo");
+    const barcodeReadout = document.getElementById("barcodeReadout");
+    const notFoundEl = document.getElementById("notFound");
+
+    function digits(raw) { return String(raw || "").replace(/\D/g, ""); }
+
+    function buildIndexes() {
+      by13 = {};
+      Object.keys(products).forEach(function (code) {
+        const rec = { code: code, name: products[code] };
+        if (code.length >= 13) {
+          const p13 = code.slice(0, 13);
+          if (!by13[p13] || (code.length === 13 && by13[p13].code.length !== 13)) by13[p13] = rec;
+        } else if (code.length === 12) {
+          const p13 = "0" + code;
+          if (!by13[p13]) by13[p13] = rec;
+        }
+      });
+    }
+
+    function lookup(raw) {
+      const code = digits(raw);
+      if (!code) return null;
+      if (products[code]) return { barcode: code, name: products[code], match: "exact" };
+      if (code.length > 13) {
+        const base = code.slice(0, 13);
+        if (products[base]) return { barcode: base, name: products[base], match: "base13" };
+        if (by13[base]) return { barcode: by13[base].code, name: by13[base].name, match: "base13" };
+      }
+      if (by13[code]) return { barcode: by13[code].code, name: by13[code].name, match: "base13" };
+      if (code.length === 12 && products["0" + code]) return { barcode: "0" + code, name: products["0" + code], match: "upc" };
+      if (code.length === 13 && code.charAt(0) === "0" && products[code.slice(1)]) {
+        return { barcode: code.slice(1), name: products[code.slice(1)], match: "upc" };
+      }
+      return { barcode: code, name: "", match: "none" };
+    }
+
+    function hideNotFound() { notFoundEl.classList.add("hidden"); }
+
+    function showNotFound() { notFoundEl.classList.remove("hidden"); }
+
+    function updateReadout() {
+      if (!currentBarcode) {
+        barcodeReadout.textContent = "";
+        barcodeReadout.classList.add("hidden");
+        return;
+      }
+      barcodeReadout.textContent = "";
+      barcodeReadout.appendChild(document.createTextNode("Barcode " + currentBarcode + " "));
+      const clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.textContent = "Clear";
+      clearBtn.addEventListener("click", function () {
+        currentBarcode = "";
+        updateReadout();
+      });
+      barcodeReadout.appendChild(clearBtn);
+      barcodeReadout.classList.remove("hidden");
+    }
+
+    function goToEntry() {
+      const dateEl = document.querySelector(".line-date");
+      try { document.querySelector(".lines-label").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      if (dateEl) dateEl.focus();
+    }
+
+    function stopScan() {
+      if (scanSession && scanSession.stop) scanSession.stop();
+      scanSession = null;
+      scanBtn.textContent = "Scan barcode";
+      scanBtn.classList.remove("secondary");
+    }
+
+    function applyCode(raw, opts) {
+      opts = opts || {};
+      const rec = lookup(raw);
+      if (!rec) return false;
+      if (!opts.fromType) {
+        const now = Date.now();
+        if (rec.barcode === lastScanCode && now - lastScanAt < 1500) return false;
+        lastScanCode = rec.barcode;
+        lastScanAt = now;
+      }
+      stopScan();
+      if (rec.match === "none") {
+        currentBarcode = "";
+        updateReadout();
+        showTillStock("");
+        showNotFound();
+        setStatus("Not found", "error");
+        return false;
+      }
+      hideNotFound();
+      currentBarcode = rec.barcode;
+      codeInput.value = rec.barcode;
+      nameInput.value = rec.name;
+      updateReadout();
+      showTillStock(rec.barcode);
+      setStatus("Found " + rec.name, "ok");
+      goToEntry();
+      return true;
+    }
+
+    function lookupTyped() {
+      const raw = codeInput.value.trim();
+      if (!raw) { setStatus("Type a barcode, or use Scan or Take photo.", "error"); codeInput.focus(); return; }
+      applyCode(raw, { fromType: true });
+    }
+
+    document.getElementById("lookupBtn").addEventListener("click", lookupTyped);
+    codeInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); lookupTyped(); }
+    });
+    document.getElementById("notFoundCancel").addEventListener("click", function () {
+      hideNotFound();
+      currentBarcode = "";
+      updateReadout();
+      setStatus("", "");
+    });
+
+    scanBtn.addEventListener("click", function () {
+      if (scanSession) { stopScan(); return; }
+      if (!window.BirkhillBarcode) { setStatus("Barcode scanner is not available. Type the barcode instead.", "error"); return; }
+      scanBtn.disabled = true;
+      setStatus("", "");
+      BirkhillBarcode.startLive({
+        video: scanVideo,
+        wrap: scanWrap,
+        zxingSrc: ZXING_SRC,
+        onCode: function (raw) { applyCode(raw); }
+      }).then(function (session) {
+        scanSession = session;
+        scanBtn.textContent = "Stop scan";
+        scanBtn.classList.add("secondary");
+      }).catch(function () {
+        stopScan();
+        setStatus("Could not open the camera. Take a photo of the barcode, or type the number.", "error");
+      }).then(function () { scanBtn.disabled = false; });
+    });
+
+    barcodePhotoInput.addEventListener("change", function () {
+      const file = barcodePhotoInput.files && barcodePhotoInput.files[0];
+      barcodePhotoInput.value = "";
+      if (!file) return;
+      if (!window.BirkhillBarcode) { setStatus("Barcode reader is not available. Type the barcode instead.", "error"); return; }
+      setStatus("Reading barcode...", "");
+      BirkhillBarcode.decodeFromFile(file, ZXING_SRC).then(function (raw) {
+        if (!raw) { setStatus("Could not read a barcode in that photo. Try again or type the number.", "error"); return; }
+        applyCode(raw, { fromType: true });
+      }).catch(function () {
+        setStatus("Could not read a barcode in that photo. Try again or type the number.", "error");
+      });
+    });
+
+    fetch("../chiller/products.json").then(function (res) {
+      if (!res.ok) throw new Error("products");
+      return res.json();
+    }).then(function (data) {
+      products = data || {};
+      buildIndexes();
+    }).catch(function () {
+      products = {};
+    });
+
+    function applyDateTillStock(stock, taken, offline) {
+      if (stock) stockMap = stock;
+      if (taken) stockTaken = taken;
+      tillOffline = !!offline;
+      if (stock) stockOld = false;
+      if (typeof currentBarcode !== "undefined" && currentBarcode) showTillStock(currentBarcode);
+    }
+    function preloadTillStock() {
+      return fetch("../till_stock.json?t=" + Date.now()).then(function (res) {
+        if (!res.ok) throw new Error("till_stock");
+        return res.json();
+      }).then(function (data) {
+        if (data && data.stock) {
+          applyDateTillStock(data.stock, data.taken_display || data.last_ok_display || "", !data.till_ok || !!data.till_offline);
+        }
+      }).catch(function () {
+        return fetch("../count/stockcount.json").then(function (res) {
+          if (!res.ok) throw new Error("stockcount");
+          return res.json();
+        }).then(function (data) {
+          stockMap = indexStockcount(data);
+          stockTaken = (data && (data.taken_display || data.taken_at)) ? (data.taken_display || data.taken_at) : "";
+          tillOffline = false;   // a failed download is not a till fault: show it as old stock instead
+          stockOld = true;
+          if (currentBarcode) showTillStock(currentBarcode);
+        });
+      }).catch(function () {
+        if (currentBarcode) showTillStock(currentBarcode);
+      });
+    }
+    preloadTillStock();
+    document.addEventListener("birkhill-job-sync", function (ev) {
+      var d = ev.detail || {};
+      applyDateTillStock(d.stock, d.takenDisplay, d.offline);
+      fetch("date_fifo.json?t=" + Date.now()).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
+        if (d && d.by_barcode) window.DATE_FIFO = d.by_barcode;
+        if (currentBarcode) showTillStock(currentBarcode);
+      }).catch(function () {});
+    });
+
+    function todayLondon() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/London",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    }
+
+    function lineQty(item) {
+      if (Array.isArray(item.lines)) {
+        return item.lines.reduce(function (a, l) { return a + (Number(l.qty) || 0); }, 0);
+      }
+      return Number(item.qty) || 0;
+    }
+
+    function setLineQty(item, q) {
+      q = Math.max(0, Number(q) || 0);
+      if (Array.isArray(item.lines) && item.lines.length) {
+        const rest = item.lines.slice(1).reduce(function (a, l) { return a + (Number(l.qty) || 0); }, 0);
+        item.lines[0].qty = String(Math.max(0, q - rest));
+      } else {
+        item.qty = q;
+      }
+    }
+
+    function persistScanned() {
+      try {
+        localStorage.setItem(SCANNED_KEY, JSON.stringify({ date: todayLondon(), items: scannedItems }));
+      } catch (e) {}
+    }
+
+    function restoreScanned() {
+      try {
+        const raw = localStorage.getItem(SCANNED_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.date === todayLondon() && Array.isArray(data.items)) scannedItems = data.items;
+      } catch (e) {}
+    }
+
+    function renderScanned() {
+      if (!window.BirkhillScannedList) return;
+      BirkhillScannedList.render({
+        root: document.getElementById("scannedBox"),
+        listEl: document.getElementById("scannedList"),
+        totalsEl: document.getElementById("scannedTotals"),
+        emptyEl: document.getElementById("scannedEmpty"),
+        items: scannedItems.filter(function (it) { return !it.moved; }),
+        alreadyNewest: true,
+        name: function (item) { return item.name || "Unknown"; },
+        barcode: function (item) { return item.barcode || ""; },
+        price: function (item) { return item.price; },
+        qty: function (item) { return lineQty(item); },
+        extra: function (item) {
+          if (!Array.isArray(item.lines)) return "";
+          return item.lines.map(function (line) {
+            var d = line.date || "";
+            if (/^\d{4}-\d{2}-\d{2}$/.test(d)) d = d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4);
+            return d + (line.qty ? "  x  " + line.qty : "");
+          }).join("  ·  ");
+        },
+        onMinus: function (item, index) {
+          const q = lineQty(item);
+          if (q <= 0) return;
+          setLineQty(item, q - 1);
+          persistScanned();
+          renderScanned();
+        },
+        onPlus: function (item, index) {
+          setLineQty(item, lineQty(item) + 1);
+          persistScanned();
+          renderScanned();
+        },
+        onRemove: function (item, index) {
+          scannedItems.splice(index, 1);
+          persistScanned();
+          renderScanned();
+        }
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+
+    function setStatus(msg, kind) {
+      statusEl.textContent = msg;
+      statusEl.className = kind || "";
+    }
+
+    function collectLines() {
+      const dates = document.querySelectorAll(".line-date");
+      const qtys = document.querySelectorAll(".line-qty");
+      const lines = [];
+      for (let i = 0; i < dates.length; i++) {
+        const date = dates[i].value.trim();
+        if (!date) continue;
+        lines.push({ date: date, qty: qtys[i].value.trim() });
+      }
+      return lines;
+    }
+
+    function downscale(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = function () { reject(new Error("Could not read the photo")); };
+        reader.onload = function () {
+          const img = new Image();
+          img.onerror = function () { reject(new Error("Could not load the photo")); };
+          img.onload = function () {
+            let w = img.width;
+            let h = img.height;
+            const max = 1280;
+            if (w > max || h > max) {
+              if (w > h) {
+                h = Math.round(h * max / w);
+                w = max;
+              } else {
+                w = Math.round(w * max / h);
+                h = max;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    photoInput.addEventListener("change", function () {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      setStatus("Preparing photo...", "");
+      downscale(file).then(function (dataUrl) {
+        photoDataUrl = dataUrl;
+        preview.src = dataUrl;
+        previewWrap.style.display = "block";
+        setStatus("", "");
+      }).catch(function () {
+        photoDataUrl = "";
+        setStatus("Could not use that photo. Please try again.", "error");
+      });
+    });
+
+    function clearForm() {
+      photoDataUrl = "";
+      photoInput.value = "";
+      preview.src = "";
+      previewWrap.style.display = "none";
+      nameInput.value = "";
+      codeInput.value = "";
+      currentBarcode = "";
+      updateReadout();
+      showTillStock("");
+      hideNotFound();
+      stopScan();
+      document.querySelectorAll(".line-date, .line-qty, #shelfQty").forEach(function (el) {
+        el.value = "";
+      });
+    }
+
+    saveBtn.addEventListener("click", function () {
+      const name = nameInput.value.trim();
+      const lines = collectLines();
+      if (!name || lines.length === 0) {
+        setStatus("Please enter the product name and at least one date.", "error");
+        return;
+      }
+      const shelfRaw = shelfInput.value.trim();
+      if (shelfRaw === "" || isNaN(Number(shelfRaw)) || Number(shelfRaw) < 0) {
+        setStatus("Please enter how many are on the shelf (0 if none), or tap Skip.", "error");
+        shelfInput.focus();
+        return;
+      }
+      saveBtn.disabled = true;
+      setStatus("Saving...", "");
+      fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ name: name, photo: photoDataUrl || "", lines: lines })
+      }).then(function () {
+        // Kept on the phone as before (never deleted), but marked moved: it is in Job History, not on the screen.
+        scannedItems.unshift({
+          name: name,
+          barcode: currentBarcode || "",
+          lines: lines,
+          at: Date.now(),
+          moved: true
+        });
+        persistScanned();
+        renderScanned();
+        if (dc) {
+          const first = lines.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
+          const it = dcItem(name); it.lines = lines;
+          dc.count(it, Number(shelfRaw), first.date, "OK", first.qty === "" ? null : Number(first.qty));
+          dcUpdate();
+        }
+        jobSaved(name, "Done");
+        setStatus("Saved ✓ " + name + " is Done and in Job History. Next item.", "ok");
+        clearForm();
+      }).catch(function () {
+        setStatus("Could not save. Check your connection and try again.", "error");
+      }).then(function () {
+        saveBtn.disabled = false;
+      });
+    });
+
+    /* Shelf stock count with the date check (20 Nov 2026): COUNT rows like the Stock Count app. Never writes to the till. */
+    const shelfInput = document.getElementById("shelfQty");
+    const dc = window.BirkhillDateCount ? BirkhillDateCount.create({ app: "date", key: "DATECHECK", dept: "Date check", total: function () { return 0; } }) : null;
+    function dcItem(name) {
+      const bc = currentBarcode || "";
+      const slug = name.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+      const key = bc ? "B:" + bc : "N:" + slug;
+      const tq = bc ? tillQty(bc) : null;
+      return { key: key, id: key, barcode: bc, name: name, size: "", till: (tq == null ? 0 : tq), scan: bc ? "ok" : "manual:name only" };
+    }
+    function dcUpdate() {
+      const el = document.getElementById("dcProgress");
+      if (!dc || !el) return;
+      const sm = dc.summary();
+      el.textContent = sm.session ? ("This check: " + sm.checked + " checked, " + sm.skipped + " skipped. Tap Finish when you stop.") : "Skip moves on to the next item. Finish ends this check at any time.";
+    }
+    document.getElementById("dcSkip").addEventListener("click", function () {
+      const name = nameInput.value.trim();
+      if (!name) { setStatus("Type the product name first, then tap Skip.", "error"); nameInput.focus(); return; }
+      if (!dc) return;
+      dc.skip(dcItem(name));
+      clearForm();
+      dcUpdate();
+      jobSaved(name, "Skipped");
+      setStatus("Skipped " + name + ". Saved in Job History. Next item.", "ok");
+    });
+    // Cancel (23 Nov 2026): stop this item. Saved in Job History as Cancelled, form cleared. Nothing sent, till not changed.
+    document.getElementById("dcCancel").addEventListener("click", function () {
+      const name = nameInput.value.trim() || (currentBarcode ? "Barcode " + currentBarcode : "");
+      if (!name) { clearForm(); setStatus("Nothing to cancel. Ready for the next item.", "ok"); return; }
+      if (dc) dc.cancel(dcItem(name));
+      clearForm();
+      dcUpdate();
+      jobSaved(name, "Cancelled");
+      setStatus("Cancelled " + name + ". Saved in Job History. Next item.", "ok");
+    });
+    function jobSaved(name, status) {
+      const el = document.getElementById("jobLast");
+      if (el) el.textContent = "Last job: " + name + " - " + status + " at " + new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()).replace(" ", "").toLowerCase() + ". Saved in Job History.";
+    }
+    // Finish (23 Nov 2026): save, then clear the screen and reset to a clean start for the next check.
+    function dcResetAfterFinish(sm) {
+      clearForm();
+      dcUpdate();
+      const el = document.getElementById("jobLast");
+      if (el) el.textContent = "Done, Skipped and Cancelled items go straight to Job History. The screen stays clear for the next item.";
+      const rb = document.getElementById("dcReady"), rt = document.getElementById("dcReadyText");
+      if (rt) rt.textContent = sm && sm.session ? ("Check finished: " + sm.checked + " checked, " + sm.skipped + " skipped, " + (sm.cancelled || 0) + " cancelled. Saved in Job History. The screen is clear and ready for the next check.")
+        : "The screen is clear and ready for the next check.";
+      if (rb) rb.classList.remove("hidden");
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+      setStatus("Ready for the next check.", "ok");
+    }
+    document.getElementById("dcFinish").addEventListener("click", function () {
+      if (!dc) return;
+      dc.finish({ onClose: dcResetAfterFinish });
+      dcUpdate();
+      setStatus("Date check finished. Tap OK to clear the screen.", "ok");
+    });
+    document.getElementById("dcStartNew").addEventListener("click", function () {
+      const rb = document.getElementById("dcReady"); if (rb) rb.classList.add("hidden");
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
+      setStatus("New check. Scan the first item.", "ok");
+    });
+    if (window.BirkhillDateCount && BirkhillDateCount.history) BirkhillDateCount.history.button("jobBar", { id: "jobHistoryBtn" });
+    dcUpdate();
+
+    window.__dateCheck = { lookup: lookup, applyCode: applyCode, goToEntry: goToEntry, tillQty: tillQty, showTillStock: showTillStock };
+    restoreScanned();
+    // Job History catch-up (23 Nov 2026): items saved before this update move to Job History (kept on the phone).
+    (function () {
+      const H = window.BirkhillDateCount && BirkhillDateCount.history; if (!H) return;
+      let changed = false;
+      scannedItems.forEach(function (it) {
+        if (it.moved) return;
+        const d = BirkhillDateCount.londonISO(new Date(it.at || Date.now()));
+        if (!H.hasSameDay(d, it.name, it.barcode)) H.add({ app: "date", dept: "Date check", status: "Done", name: it.name || "", barcode: it.barcode || "", lines: it.lines || null, at: it.at || Date.now(), result: "OK", count: "", migrated: true });
+        it.moved = true; changed = true;
+      });
+      if (changed) persistScanned();
+    })();
+    renderScanned();
+  </script>
+  <script src="../datestore.js?v=20261130e"></script>
+  <script src="../notfound.js?v=20261129nf"></script>
+  <script src="../datechecklist.js?v=20261129nf"></script>
+  <script src="../manualdate.js?v=20261129nf"></script>
+  <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
+  <script src="../add-to-home.js"></script>
+</body>
+</html>

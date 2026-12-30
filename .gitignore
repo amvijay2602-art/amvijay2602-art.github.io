@@ -1,9 +1,0 @@
-# Grok Build upload helpers. GitHub Pages still uses the tracked files in git.
-node_modules/
-
-# These folders stay in git so GitHub Pages keeps serving them.
-# They are left out of the Grok Build pack (50 MB limit). Product photos
-# stay available from GitHub Pages while that site remains live.
-count/img/
-rewards/
-rewards-tv/
