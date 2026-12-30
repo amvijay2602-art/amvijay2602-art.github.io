@@ -1,10 +1,9 @@
 # Grok Build upload helpers. GitHub Pages still uses the tracked files in git.
 node_modules/
-__cursor/assets/
 
 # These folders stay in git so GitHub Pages keeps serving them.
 # They are left out of the Grok Build pack (50 MB limit). Product photos
-# are copied into __cursor/assets when the Grok app is prepared.
+# stay available from GitHub Pages while that site remains live.
 count/img/
 rewards/
 rewards-tv/

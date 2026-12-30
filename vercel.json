@@ -6,7 +6,7 @@
     },
     {
       "source": "/count/img/:file",
-      "destination": "/__cursor/assets/count/img/:file"
+      "destination": "https://amvijay2602-art.github.io/count/img/:file"
     }
   ]
 }

@@ -6,8 +6,8 @@ const path = require("path");
 const { URL } = require("url");
 
 const ROOT = __dirname;
-const ASSETS = path.join(ROOT, "__cursor", "assets");
 const AUTH_UPSTREAM = "https://rewards-club-staging-production.up.railway.app";
+const PAGES_ORIGIN = "https://amvijay2602-art.github.io";
 const MAX_BODY = 1024 * 1024;
 
 const MIME = {
@@ -72,16 +72,13 @@ function resolveStatic(urlPath) {
     const asIndex = path.join(primary, "index.html");
     if (tryFile(asIndex)) return asIndex;
   }
-  if (rel.indexOf("/count/img/") === 0 || rel.indexOf("count/img/") === 0) {
-    const name = path.basename(rel);
-    const asset = safeJoin(ASSETS, path.join("count", "img", name));
-    if (asset && tryFile(asset)) return asset;
-  }
-  if (rel.indexOf("/__cursor/assets/") === 0) {
-    const asset = safeJoin(ASSETS, rel.slice("/__cursor/assets/".length));
-    if (asset && tryFile(asset)) return asset;
-  }
   return null;
+}
+
+function pagesPhotoRedirect(urlPath) {
+  const m = /^\/count\/img\/([^\/]+\.jpe?g)$/i.exec(urlPath);
+  if (!m) return null;
+  return PAGES_ORIGIN + "/count/img/" + m[1];
 }
 
 function readBody(req) {
@@ -148,6 +145,12 @@ const server = http.createServer(function (req, res) {
   }
   const filePath = resolveStatic(url.pathname);
   if (!filePath) {
+    const pagesPhoto = pagesPhotoRedirect(url.pathname);
+    if (pagesPhoto) {
+      res.writeHead(302, { Location: pagesPhoto, "Cache-Control": "no-cache" });
+      res.end();
+      return;
+    }
     send(res, 404, { "Content-Type": "text/plain; charset=utf-8" }, "Not found");
     return;
   }
