@@ -8,7 +8,6 @@
 <script src="sentry-init.js"></script>
 <script src="error-report.js"></script>
 <script src="secure-data.js"></script>
-<script>window.BIRKHILL_NO_GATE = true;</script>
 <script src="login.js"></script>
 <style>
   *{box-sizing:border-box}
@@ -43,6 +42,7 @@
     <h2>Owner PIN</h2>
     <div class="note">Type the 4-digit owner PIN to manage staff PINs. Only Vijay can set or reset a staff PIN.</div>
     <input id="ownerPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1">
+    <label class="note"><input id="seeOwnerPin" type="checkbox" data-bk-free="1"> See PIN</label>
     <button id="unlock" type="button">Open</button>
     <div id="lockMsg" class="msg"></div>
     <button id="forgotOwner" class="link" type="button">Forgot owner PIN?</button>
@@ -71,6 +71,7 @@
       <select id="pinStaff" class="txt" data-bk-free="1"></select>
       <input id="pinNew" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1" style="margin-top:8px">
       <input id="pinConfirm" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----" data-bk-free="1" style="margin-top:8px">
+      <label class="note"><input id="seeStaffPin" type="checkbox" data-bk-free="1"> See PIN</label>
       <button id="pinSave" type="button">Save PIN</button>
       <div id="pinMsg" class="msg"></div>
     </div>
@@ -171,6 +172,16 @@
       render(); renderRequests(); if (!requests.length) loadRequests();
     }, function () { say("listMsg", "The sign-in service is unavailable. Try again in a moment.", "err"); });
   }
+
+  function bindSee(boxId, inputIds) {
+    var box = $(boxId);
+    if (!box) return;
+    box.onchange = function () {
+      inputIds.forEach(function (id) { var el = $(id); if (el) el.type = box.checked ? "text" : "password"; });
+    };
+  }
+  bindSee("seeOwnerPin", ["ownerPin"]);
+  bindSee("seeStaffPin", ["pinNew", "pinConfirm"]);
 
   $("unlock").onclick = function () {
     var p = $("ownerPin").value.trim();

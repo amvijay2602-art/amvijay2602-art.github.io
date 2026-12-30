@@ -1,5 +1,5 @@
 /* Birkhill staff sign-in (central auth 29 Nov 2026). ONE shared login for every Birkhill staff app.
-   Staff pick their name and tap a 4-digit PIN. The phone remembers the sign-in until Sign out, 12 hours, or Vijay resets the PIN.
+   Staff type their username (their staff name) and PIN. The phone remembers the sign-in until Sign out, 12 hours, or Vijay resets the PIN.
    PINs are checked by the central shop-apps auth API (not in the browser). A reset logs the person out on every app at once.
    Only Vijay can set or reset a PIN. Staff cannot change their own.
    Needs secure-data.js loaded first (Messages still decrypts stafflogin.json for signed instructions). */
@@ -196,12 +196,16 @@
   var CSS = "#bk-login{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#0b3d1e,#145a32);color:#fff;font:16px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;overflow:auto;-webkit-tap-highlight-color:transparent}" +
     "#bk-login .in{width:100%;max-width:420px;padding:20px 18px 28px;box-sizing:border-box;text-align:center}" +
     "#bk-login img{height:64px;max-width:70%;object-fit:contain;background:#fff;border-radius:12px;padding:6px 10px;margin:8px 0 10px}" +
-    "#bk-login h1{font-size:26px;margin:6px 0 4px}#bk-login p{margin:4px 0 14px;opacity:.9;font-size:16px}" +
+    "#bk-login .title{font-size:26px;margin:6px 0 4px;font-weight:800}#bk-login p{margin:4px 0 14px;opacity:.9;font-size:16px}" +
     "#bk-login .names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}" +
     "#bk-login .nm{font-size:22px;font-weight:700;padding:22px 8px;border-radius:16px;border:0;background:#fff;color:#0b3d1e;min-height:74px;word-break:break-word}" +
     "#bk-login .nm:active{background:#c8e6c9}" +
     "#bk-login .lnk{background:none;border:0;color:#cfe8d5;font-size:16px;text-decoration:underline;padding:12px;margin-top:6px}" +
     "#bk-login input.typed{width:100%;box-sizing:border-box;font-size:22px;padding:14px;border-radius:12px;border:0;text-align:center;margin:6px 0 10px}" +
+    "#bk-login label.fld{display:block;text-align:left;font-weight:700;margin:10px 0 4px}" +
+    "#bk-login .see{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 12px;font-weight:700}" +
+    "#bk-login .see input{width:22px;height:22px}" +
+    "#bk-login button.go{width:100%;font-size:20px;font-weight:800;padding:16px;border:0;border-radius:16px;background:#fff;color:#0b3d1e;margin-top:4px}" +
     "#bk-login .dots{display:flex;gap:16px;justify-content:center;margin:12px 0 16px}" +
     "#bk-login .dot{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-sizing:border-box}#bk-login .dot.on{background:#fff}" +
     "#bk-login .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}" +
@@ -214,111 +218,81 @@
 
   function addCss() { if (document.getElementById("bk-login-css")) return; var st = document.createElement("style"); st.id = "bk-login-css"; st.textContent = CSS; (document.head || document.documentElement).appendChild(st); }
 
+  function pinOk(pin) { return /^[0-9]{4,10}$/.test(String(pin || "")); }
+
   function showLogin(onDone) {
     addCss();
     var root = document.createElement("div"); root.id = "bk-login"; document.documentElement.appendChild(root);
     var inner = document.createElement("div"); inner.className = "in"; root.appendChild(inner);
-    var who = "", pin = "", busy = false, list = null, typing = false;
+    var busy = false;
     function head(sub, title) {
       inner.innerHTML = "";
       var im = document.createElement("img"); im.src = BASE + "logo.png"; im.alt = "Birkhill Stores"; im.onerror = function () { im.style.display = "none"; }; inner.appendChild(im);
-      var h = document.createElement("h1"); h.textContent = title || "Sign in"; inner.appendChild(h);
+      var h = document.createElement("div"); h.className = "title"; h.textContent = title || "Sign in"; inner.appendChild(h);
       var p = document.createElement("p"); p.textContent = sub; inner.appendChild(p);
     }
-    function tries() { var t = jget(TRIES_KEY, { n: 0, until: 0 }); return t; }
-    function pickScreen(note) {
-      who = ""; pin = "";
-      head("Tap your name");
-      if (!list) { var m = document.createElement("div"); m.className = "msg"; m.textContent = "Loading names..."; inner.appendChild(m); return; }
-      var names = activeNames(list);
-      if (list && list.error) { var m3 = document.createElement("div"); m3.className = "msg"; m3.textContent = "Sign-in is unavailable right now. Check the shop connection and try again."; inner.appendChild(m3); var retry = document.createElement("button"); retry.className = "lnk"; retry.type = "button"; retry.textContent = "Try again"; retry.onclick = function () { loadNames().then(function (s) { list = s; pickScreen(); }, function () { list = { error: true, staff: [] }; pickScreen(); }); }; inner.appendChild(retry); return; }
-      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet. Ask Vijay to add you in Staff PIN Management."; inner.appendChild(m2); return; }
-      if (typing) {
-        var ti = document.createElement("input"); ti.className = "typed"; ti.placeholder = "Type your name"; ti.setAttribute("data-bk-free", "1"); ti.autocapitalize = "words"; ti.autocomplete = "off"; inner.appendChild(ti);
-        var go = document.createElement("button"); go.className = "nm"; go.style.width = "100%"; go.textContent = "Next"; inner.appendChild(go);
-        var msg = document.createElement("div"); msg.className = "msg"; inner.appendChild(msg);
-        var run = function () { var p = findPerson(list, ti.value); if (!p) { msg.textContent = "I can't find that name. Check the spelling or tap your name."; return; } who = p.name; pinScreen(); };
-        go.onclick = run; ti.onkeydown = function (e) { if (e.key === "Enter") run(); };
-        var back = document.createElement("button"); back.className = "lnk"; back.textContent = "Show the names instead"; back.onclick = function () { typing = false; pickScreen(); }; inner.appendChild(back);
-        setTimeout(function () { try { ti.focus(); } catch (e) {} }, 50);
-        return;
-      }
-      var grid = document.createElement("div"); grid.className = "names";
-      names.forEach(function (n) { var b = document.createElement("button"); b.className = "nm"; b.type = "button"; b.textContent = n; b.onclick = function () { who = n; pinScreen(); }; grid.appendChild(b); });
-      inner.appendChild(grid);
-      var t = document.createElement("button"); t.className = "lnk"; t.textContent = "Type my name"; t.onclick = function () { typing = true; pickScreen(); }; inner.appendChild(t);
-      var fg = document.createElement("button"); fg.className = "lnk"; fg.type = "button"; fg.textContent = "Forgot PIN?"; fg.onclick = function () { forgotStart(); }; inner.appendChild(fg);
-      if (note) { var nm = document.createElement("div"); nm.className = "msg"; nm.textContent = note; inner.appendChild(nm); }
-    }
-    function pinScreen(note) {
-      pin = ""; head("Hi " + who + ". Tap your 4-digit PIN");
-      var dots = document.createElement("div"); dots.className = "dots"; for (var i = 0; i < 4; i++) { var d = document.createElement("span"); d.className = "dot"; dots.appendChild(d); } inner.appendChild(dots);
+    function signScreen(note) {
+      head("Type your username and PIN");
+      var userLab = document.createElement("label"); userLab.className = "fld"; userLab.setAttribute("for", "bk-user"); userLab.textContent = "Username"; inner.appendChild(userLab);
+      var user = document.createElement("input"); user.id = "bk-user"; user.className = "typed"; user.placeholder = "Staff name"; user.autocomplete = "username"; user.autocapitalize = "words"; user.setAttribute("data-bk-free", "1"); inner.appendChild(user);
+      var pinLab = document.createElement("label"); pinLab.className = "fld"; pinLab.setAttribute("for", "bk-pin"); pinLab.textContent = "PIN"; inner.appendChild(pinLab);
+      var pin = document.createElement("input"); pin.id = "bk-pin"; pin.className = "typed"; pin.type = "password"; pin.inputMode = "numeric"; pin.placeholder = "4 to 10 numbers"; pin.autocomplete = "current-password"; pin.maxLength = 10; pin.setAttribute("data-bk-free", "1"); inner.appendChild(pin);
+      var seeWrap = document.createElement("label"); seeWrap.className = "see";
+      var see = document.createElement("input"); see.type = "checkbox"; see.id = "bk-see-pin";
+      see.onchange = function () { pin.type = see.checked ? "text" : "password"; };
+      seeWrap.appendChild(see); seeWrap.appendChild(document.createTextNode("See PIN")); inner.appendChild(seeWrap);
+      var go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = "Sign in"; inner.appendChild(go);
       var msg = document.createElement("div"); msg.className = "msg"; msg.textContent = note || ""; inner.appendChild(msg);
-      var pad = document.createElement("div"); pad.className = "pad";
-      function paint() { var ds = dots.children; for (var j = 0; j < 4; j++) ds[j].className = "dot" + (j < pin.length ? " on" : ""); }
-      function press(c) {
+      var fg = document.createElement("button"); fg.className = "lnk"; fg.type = "button"; fg.textContent = "Forgot PIN?"; fg.onclick = function () { forgotScreen(); }; inner.appendChild(fg);
+      function submit() {
         if (busy) return;
-        if (c === "<") { pin = pin.slice(0, -1); paint(); return; }
-        if (pin.length >= 4) return; pin += c; paint(); msg.textContent = "";
-        if (pin.length === 4) check();
-      }
-      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0", "<"].forEach(function (c) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "k";
-        if (c === "back") { b.className = "k ghost"; b.textContent = "Names"; b.onclick = function () { pickScreen(); }; }
-        else { b.textContent = c === "<" ? "\u232b" : c; b.setAttribute("aria-label", c === "<" ? "Delete" : c); b.onclick = function () { press(c); }; }
-        pad.appendChild(b);
-      });
-      inner.appendChild(pad);
-      var hint = document.createElement("button"); hint.type = "button"; hint.className = "lnk"; hint.textContent = "Forgot PIN?"; hint.onclick = function () { forgotStart(); }; inner.appendChild(hint);
-      window.__bkKey = function (e) { if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("<"); };
-      function check() {
-        busy = true;
-        api("/api/shop-apps/login", { method: "POST", body: { name: who, pin: pin } }).then(function (r) {
+        var name = norm(user.value);
+        var code = String(pin.value || "").trim();
+        if (!name) { msg.textContent = "Type your username."; return; }
+        if (!pinOk(code)) { msg.textContent = "PIN must be 4 to 10 numbers."; return; }
+        busy = true; msg.textContent = "Checking...";
+        api("/api/shop-apps/login", { method: "POST", body: { name: name, pin: code } }).then(function (r) {
           busy = false;
+          pin.value = "";
           if (r.ok && r.body && r.body.token) {
-            signIn(r.body.name || who, r.body.token, r.body.expiresAt);
-            root.remove(); window.__bkKey = null; onDone(); return;
+            signIn(r.body.name || name, r.body.token, r.body.expiresAt);
+            root.remove(); onDone(); return;
           }
-          pin = ""; paint();
-          msg.textContent = (r.body && r.body.error) ? r.body.error : (r.status === 0 ? "Sign-in is unavailable right now. Check the shop connection and try again." : "Wrong PIN. Try again.");
-          dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake");
+          msg.textContent = (r.body && r.body.error) ? r.body.error : "Wrong username or PIN. Try again.";
         }, function () {
           busy = false;
-          pin = ""; paint();
+          pin.value = "";
           msg.textContent = "Sign-in is unavailable right now. Check the shop connection and try again.";
         });
       }
+      go.onclick = submit;
+      pin.onkeydown = function (e) { if (e.key === "Enter") submit(); };
+      user.onkeydown = function (e) { if (e.key === "Enter") pin.focus(); };
+      setTimeout(function () { try { user.focus(); } catch (e) {} }, 50);
     }
     function waPinResetLink(name) {
       return "https://wa.me/?text=" + encodeURIComponent((name || "A staff member") + " needs a PIN reset");
-    }
-    function forgotStart() {
-      pin = "";
-      if (who) forgotHelp();
-      else forgotNameScreen();
-    }
-    function forgotNameScreen(note) {
-      pin = "";
-      head("Tap your name.", "Forgot PIN");
-      if (!list) { var m = document.createElement("div"); m.className = "msg"; m.textContent = "Loading names..."; inner.appendChild(m); return; }
-      var names = activeNames(list);
-      if (!names.length) { var m2 = document.createElement("div"); m2.className = "msg"; m2.textContent = "No staff names yet. Open the app once from the full link Vijay sent, or ask Vijay."; inner.appendChild(m2); return; }
-      var grid = document.createElement("div"); grid.className = "names";
-      names.forEach(function (n) { var b = document.createElement("button"); b.className = "nm"; b.type = "button"; b.textContent = n; b.onclick = function () { who = n; forgotHelp(); }; grid.appendChild(b); });
-      inner.appendChild(grid);
-      if (note) { var nm = document.createElement("div"); nm.className = "msg"; nm.textContent = note; inner.appendChild(nm); }
-      inner.appendChild(ownerLink());
-      var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { pickScreen(); }; inner.appendChild(back);
     }
     function ownerLink() {
       var box = document.createElement("div"); box.style.cssText = "margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3)";
       var t = document.createElement("p"); t.textContent = "Are you Vijay?"; box.appendChild(t);
       var o = document.createElement("a"); o.className = "wa"; o.id = "bkOwnerReset"; o.href = BASE + "staff.html"; o.style.background = "#ffe9a8"; o.textContent = "Vijay: reset a staff PIN"; box.appendChild(o);
-      var n = document.createElement("p"); n.style.fontSize = "14px"; n.textContent = "Opens Staff PIN Management. Type the owner PIN, pick the person (you too) and set a new 4-digit PIN."; box.appendChild(n);
+      var n = document.createElement("p"); n.style.fontSize = "14px"; n.textContent = "Sign in with your username and PIN first. Then open Staff PIN Management and type the owner PIN."; box.appendChild(n);
       return box;
     }
-    function forgotHelp() {
-      pin = "";
+    function forgotScreen() {
+      head("Type your username.", "Forgot PIN");
+      var user = document.createElement("input"); user.className = "typed"; user.placeholder = "Staff name"; user.autocomplete = "username"; user.autocapitalize = "words"; user.setAttribute("data-bk-free", "1"); inner.appendChild(user);
+      var go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = "Continue"; inner.appendChild(go);
+      var msg = document.createElement("div"); msg.className = "msg"; inner.appendChild(msg);
+      var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { signScreen(); }; inner.appendChild(back);
+      go.onclick = function () {
+        var name = norm(user.value);
+        if (!name) { msg.textContent = "Type your username."; return; }
+        forgotHelp(name);
+      };
+    }
+    function forgotHelp(who) {
       head("Only Vijay can set or reset your PIN.", "Forgot PIN");
       var a = document.createElement("a"); a.className = "wa"; a.href = waPinResetLink(who); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Message Vijay on WhatsApp"; inner.appendChild(a);
       var rq = document.createElement("button"); rq.type = "button"; rq.className = "lnk"; rq.id = "bkAskPin"; rq.textContent = "Put my name on Vijay's PIN list"; inner.appendChild(rq);
@@ -328,12 +302,9 @@
         rq.style.display = "none"; rm.className = "msg ok"; rm.textContent = "Done. " + who + " is on Vijay's list in Staff PIN Management.";
       };
       inner.appendChild(ownerLink());
-      var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { pickScreen(); }; inner.appendChild(back);
-      window.__bkKey = null;
+      var back = document.createElement("button"); back.type = "button"; back.className = "lnk"; back.textContent = "Back to sign in"; back.onclick = function () { signScreen(); }; inner.appendChild(back);
     }
-    document.addEventListener("keydown", function (e) { if (window.__bkKey) window.__bkKey(e); });
-    pickScreen();
-    loadNames().then(function (s) { list = s; if (!who) pickScreen(); }, function () { list = { error: true, staff: [] }; if (!who) pickScreen(); });
+    signScreen();
   }
 
   function showBar() {
