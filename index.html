@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" type="image/png" href="icon-192.png">
   <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]preview=1/.test(location.search))window.BIRKHILL_NO_GATE=true;</script>
+  <script>window.BIRKHILL_ALLOW_CUSTOMER=true;try{if(sessionStorage.getItem("birkhill-view")==="customer")document.documentElement.classList.add("bk-customer");}catch(e){}</script>
   <script src="sentry-init.js"></script>
   <script src="error-report.js"></script>
   <script src="secure-data.js"></script>
@@ -81,6 +82,36 @@
     .box .v { font-size:1.3rem; font-weight:800; }
     .note { background:#eef5f0; border-left:4px solid var(--blue2); padding:8px 10px; border-radius:8px; font-size:.82rem; color:var(--muted); margin:8px 0; }
     .empty { color:var(--muted); font-size:.9rem; padding:6px 0; }
+    .lbl { display:block; font-weight:700; margin:8px 0 4px; }
+    #customerOrderView input[type=text], #customerOrderView input[type=tel], #customerOrderView select, #customerOrderView textarea,
+    #orderReportView input[type=text], #orderReportView input[type=password] { width:100%; border:2px solid #9bb8a3; border-radius:12px; padding:10px; background:#fff; color:var(--ink); }
+    #coNote { min-height:88px; font:inherit; font-size:16px; }
+    #customerOrderView button.act, #orderReportView button.act { width:100%; background:var(--blue2); color:#fff; border:0; border-radius:12px; padding:12px 14px; font-weight:800; margin-top:8px; }
+    #customerOrderView button.sec, #orderReportView button.sec { width:auto; background:#eef5f0; color:var(--blue); border:1px solid #d5e3da; border-radius:12px; font-weight:800; }
+    #coStaffSignIn { width:100%; margin-top:8px; background:#fff; color:var(--blue); border:2px solid var(--blue2); border-radius:12px; font-weight:800; }
+    .co-item { display:flex; gap:8px; align-items:center; margin:6px 0; }
+    .co-item .co-name { flex:1; min-width:0; }
+    .co-item .co-qty { width:84px; flex:0 0 84px; text-align:center; }
+    .order-card { border:1px solid #d5e3da; border-radius:14px; padding:10px; margin:0 0 10px; background:#fff; }
+    .co-lines { font-weight:800; margin:6px 0; }
+    .co-check { display:flex; align-items:center; gap:8px; font-weight:800; margin:8px 0; }
+    .co-check input { width:22px; height:22px; accent-color:var(--blue); }
+    .decide { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    #orderReportView button.act.ok { background:var(--green); }
+    #orderReportView button.act.bad { background:var(--red); }
+    .role-switch { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:0 0 8px; }
+    .role-switch button { background:#fff; color:var(--blue); border:2px solid var(--blue2); border-radius:12px; font-weight:800; }
+    .role-switch button.on { background:var(--blue2); color:#fff; }
+    .co-msg { display:none; border-radius:12px; padding:10px; font-weight:700; margin:8px 0; }
+    .co-msg.show { display:block; background:var(--greenbg); color:var(--green); }
+    .co-msg.bad { display:block; background:var(--redbg); color:var(--red); }
+    .p-new { background:#eef5f0; color:#17643F; }
+    .p-reported { background:var(--amberbg); color:var(--amber); }
+    .p-accepted { background:var(--greenbg); color:var(--green); }
+    .p-rejected { background:var(--redbg); color:var(--red); }
+    html.bk-customer #homeView, html.bk-customer #repView, html.bk-customer #orderReportView,
+    html.bk-customer .bk-nav, html.bk-customer #homeHead, html.bk-customer #repHead, html.bk-customer #lock { display:none !important; }
+    html.bk-customer #customerOrderView, html.bk-customer #orderHead { display:block !important; }
   </style>
 
   <style id="birkhill-theme">
@@ -132,6 +163,11 @@
       <h1>Reports</h1>
       <div class="sub" id="repUpdated">Loading...</div>
     </div>
+    <div id="orderHead" class="hidden">
+      <button class="back" id="orderBack" type="button">&larr; Home</button>
+      <h1 id="orderTitle">Customer orders</h1>
+      <div class="sub" id="orderSub"></div>
+    </div>
   </header>
   <main>
     <div class="lock" id="lock">Product lists are locked on this phone. Open the app once from the full link Vijay sent (it ends in #k=...).</div>
@@ -161,6 +197,7 @@
         <a class="tile shelf" href="fill/" id="tileFill"><span class="ico">&#129530;</span><span><span class="t">Fill list</span><span class="d" style="display:block">Shelves to top up from the store room</span></span></a>
         <a class="tile deliv" href="stockin/" id="tileDeliveries"><span class="ico">&#128666;</span><span><span class="t">Deliveries</span><span class="d" style="display:block">Stock In drafts, milk and bread, approval, suppliers</span></span></a>
         <a class="tile orders" href="orders/" id="tileOrders"><span class="ico">&#128722;</span><span><span class="t">Orders</span><span class="d" style="display:block">Order list by department. Nothing is ordered here</span></span></a>
+        <button class="tile orders" type="button" id="tileCustomerOrders"><span class="ico">&#128230;</span><span><span class="t">Customer orders</span><span class="d" style="display:block">Check an order, send it to the owner, accept or reject</span></span></button>
         <a class="tile reports" href="master.html" id="tileMaster" style="background:linear-gradient(135deg,#0f4a2e,#E86B2A)"><span class="ico">&#9881;&#65039;</span><span><span class="t">Master</span><span class="d" style="display:block">Wholesale compare settings, app status</span></span></a>
         <button class="tile reports" type="button" id="tileReports"><span class="ico">&#128202;</span><span><span class="t">Reports</span><span class="d" style="display:block" id="tileRepSub">Chiller, papers, today's scans</span></span></button>
       </div>
@@ -200,6 +237,41 @@
         <button class="tab" data-tab="problems" type="button">Negative / zero</button>
       </div>
       <div id="repBody"></div>
+    </section>
+
+    <section id="customerOrderView" class="hidden">
+      <div id="coRole"></div>
+      <div class="card">
+        <h2>Place an order</h2>
+        <p class="hint">Tell the shop what you want. Add each item and how many. Staff check the order, then the owner accepts or rejects it.</p>
+        <label class="lbl" for="coName">Your name</label>
+        <input id="coName" type="text" maxlength="80" autocomplete="name" data-bk-free="1" placeholder="Name for the order">
+        <label class="lbl" for="coContact">Phone or email</label>
+        <input id="coContact" type="tel" maxlength="80" autocomplete="tel" data-bk-free="1" placeholder="Phone number">
+        <label class="lbl" for="coFulfil">Pickup or delivery</label>
+        <select id="coFulfil">
+          <option value="pickup">Pickup in the shop</option>
+          <option value="delivery">Delivery</option>
+        </select>
+        <label class="lbl" for="coNote">Pickup or delivery note</label>
+        <textarea id="coNote" maxlength="300" data-bk-free="1" placeholder="For example, collect after 5, or the delivery address"></textarea>
+        <label class="lbl">Items</label>
+        <div id="coItems"></div>
+        <button id="coAddItem" class="sec" type="button">Add another item</button>
+        <button id="coSubmit" class="act" type="button">Place order</button>
+        <div id="coMsg" class="co-msg"></div>
+      </div>
+      <div class="card">
+        <h2>Your orders</h2>
+        <p class="hint">Status on this phone: New, Reported by staff, Accepted or Rejected.</p>
+        <div id="coMine"></div>
+      </div>
+      <button id="coStaffSignIn" type="button">Staff sign in</button>
+    </section>
+
+    <section id="orderReportView" class="hidden">
+      <div id="orderFlash" class="co-msg"></div>
+      <div id="orderReportBody"></div>
     </section>
   </main>
   <script>
@@ -551,6 +623,8 @@
       setBadge("tileReports", R && R.generated_iso && R.generated_iso > seen ? 1 : 0, "New report to read");
       var unread = unreadMessages();
       setBadge("tileMessages", unread, unread === 1 ? "1 unread message" : unread + " unread messages");
+      var co = window.BirkhillOrderFlow ? BirkhillOrderFlow.pending() : null;
+      if (co) setBadge("tileCustomerOrders", co.n, co.label);
     }
     window.__bkBadges = badges;
     fetch("count/sessions.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { SYNC = d; badges(); }).catch(function () { badges(); });
@@ -565,5 +639,7 @@
   <nav class="bk-nav" aria-label="Birkhill apps"><a href="./" class="on"><span class="i">&#8962;</span><span>Home</span></a><a href="paper/"><span class="i">&#128240;</span><span>Papers</span></a><a href="chiller/"><span class="i">&#129482;</span><span>Chiller</span></a><a href="date/"><span class="i">&#128247;</span><span>Date</span></a><a href="count/"><span class="i">&#128203;</span><span>Count</span></a><a href="shelf/"><span class="i">&#127991;&#65039;</span><span>Shelf</span></a><a href="fill/"><span class="i">&#129530;</span><span>Fill</span></a><a href="stockin/"><span class="i">&#128666;</span><span>Deliveries</span></a></nav>
   <script src="job-sync.js"></script>
   <script src="add-to-home.js"></script>
+  <script src="customer-orders.js"></script>
+  <script src="customer-orders-ui.js"></script>
 </body>
 </html>
