@@ -1,54 +1,8 @@
 {
- "updated": "30 December 2026, 9:11pm",
- "updated_iso": "2026-12-30T21:11:16+00:00",
+ "updated": "31 December 2026, 7:10am",
+ "updated_iso": "2026-12-31T07:10:07+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-15158",
-   "source": "till",
-   "title": "Wotsits Crun Meaty \u00a31.35",
-   "deal": "2 for \u00a31.00",
-   "normal": "\u00a31.35 each",
-   "end": "30 December 2026",
-   "end_iso": "2026-12-30T23:59:59+00:00",
-   "start_iso": "2026-11-25T00:00:00+00:00",
-   "department": "Snacks",
-   "dept_key": "snacks",
-   "picture": "pimg/5000328043890.jpg",
-   "note": "",
-   "pack": "48G",
-   "barcode": "5000328043890",
-   "barcodes": [
-    "5000328043890"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Wotsits Crun Meaty 48G",
-   "promo_name": "2 For \u00a31",
-   "kind": "multi",
-   "qty": 2,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "1.35",
-   "save": "1.70",
-   "lines": [
-    {
-     "name": "Wotsits Crun Meaty \u00a31.35",
-     "barcode": "5000328043890",
-     "price": "1.35",
-     "size": "48G",
-     "picture": "img/5000328043890.jpg",
-     "photo": "pimg/5000328043890.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000328043890.jpg"
-   ],
-   "picture_ratios": [
-    0.741
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-14362",
    "source": "till",
