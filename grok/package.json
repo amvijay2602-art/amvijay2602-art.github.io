@@ -1,0 +1,9 @@
+{
+  "name": "birkhill-staff",
+  "private": true,
+  "description": "Birkhill Stores staff apps for Grok Build. GitHub Pages still serves the same static files from the repo root.",
+  "scripts": {
+    "build": "node -e \"console.log('Birkhill staff apps need no compile step.')\"",
+    "start": "node server.js"
+  }
+}

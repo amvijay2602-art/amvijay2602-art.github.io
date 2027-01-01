@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/shop-apps/:path*",
+      "destination": "https://rewards-club-staging-production.up.railway.app/api/shop-apps/:path*"
+    },
+    {
+      "source": "/count/img/:file",
+      "destination": "https://amvijay2602-art.github.io/count/img/:file"
+    }
+  ]
+}

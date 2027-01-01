@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock updates to approve - Birkhill Stores</title>
+<style>
+  :root { --g:#17643F; --gd:#0f4a2e; --o:#b8501a; --ob:#fff4ec; --r:#b42318; --ink:#18342A; --mut:#4d5f56; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:16px; color:var(--ink); background:#f4f7f5; }
+  header { background:var(--g); color:#fff; padding:14px 16px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; font-size:15px; opacity:.95; }
+  main { padding:12px; max-width:640px; margin:0 auto; }
+  .card { background:#fff; border:1px solid #d5e3da; border-radius:14px; padding:14px; margin:0 0 14px; }
+  .lock input { font-size:24px; letter-spacing:8px; width:140px; text-align:center; padding:10px; border:2px solid #c3d6ca; border-radius:10px; }
+  button { font-size:17px; font-weight:800; min-height:50px; border-radius:12px; border:2px solid var(--g); background:#fff; color:var(--g); padding:0 16px; cursor:pointer; }
+  button.solid { background:var(--g); color:#fff; } button.no { border-color:var(--r); color:var(--r); }
+  .row2 { display:flex; gap:10px; margin-top:12px; } .row2 button { flex:1; }
+  .msg { font-size:15px; margin:8px 0 0; } .err { color:var(--r); font-weight:700; } .ok { color:var(--g); font-weight:700; }
+  h2 { font-size:18px; margin:0 0 4px; } .sub { font-size:15px; color:var(--mut); margin:0 0 8px; }
+  .pills span { display:inline-block; font-size:14px; font-weight:700; padding:3px 9px; border-radius:999px; background:#eef5f0; margin:0 6px 6px 0; }
+  .pills .warn { background:var(--ob); color:var(--o); } .pills .bad { background:#fdecec; color:var(--r); }
+  .line { border-top:1px solid #e3ece6; padding:12px 0; display:grid; grid-template-columns:34px 1fr; gap:8px; }
+  .line input[type=checkbox] { width:28px; height:28px; accent-color:var(--g); margin:2px 0 0; }
+  .name { font-weight:800; font-size:16px; } .bc { font-size:14px; color:var(--mut); }
+  .nums { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; }
+  .nums div { background:#f3f7f4; border-radius:10px; padding:6px 4px; text-align:center; font-size:14px; }
+  .nums b { display:block; font-size:18px; } .nums .new { background:#e3f3e8; border:2px solid var(--g); }
+  .held { background:var(--ob); border-radius:10px; padding:8px 10px; margin-top:8px; font-size:15px; color:#7a3510; }
+  .held label { display:flex; gap:10px; align-items:center; margin-top:6px; font-weight:800; }
+  .note { font-size:14px; color:var(--mut); margin-top:6px; }
+  .empty { font-size:16px; color:var(--mut); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header><h1>Stock updates to approve</h1><p>From finished date checks and stock counts. The till changes only after you approve.</p></header>
+<main>
+  <div id="lock" class="card lock">
+    <h2>Owner only</h2>
+    <p class="sub">Type the owner PIN. Staff and agents cannot approve.</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="----">
+    <div class="row2"><button id="unlock" class="solid" type="button">Unlock</button></div>
+    <p id="lockMsg" class="msg"></p>
+  </div>
+  <div id="lists" class="hidden"></div>
+</main>
+<script src="../secure-data.js"></script>
+<script src="../login.js"></script>
+<script>
+(function () {
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
+  var QKEY = "birkhill-stockok-queue-v1";
+  var L = window.BirkhillLogin, staffState = null, ownerKey = null, data = null;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
+  function n(x) { return x == null ? "?" : (Math.round(Number(x) * 100) / 100).toString(); }
+  function uk(iso) { var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }
+  function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
+  function flush() {
+    var q = jget(QKEY, []); if (!q.length) return;
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(q[0]) })
+      .then(function () { var q2 = jget(QKEY, []); q2.shift(); localStorage.setItem(QKEY, JSON.stringify(q2)); flush(); }, function () { setTimeout(flush, 15000); });
+  }
+  function say(id, t, cls) { var el = $(id); el.textContent = t || ""; el.className = "msg " + (cls || ""); }
+
+  // Owner check: the PIN must match the owner hash on this phone AND the sign-in service. The hash signs the row.
+  $("unlock").onclick = function () {
+    var p = $("pin").value.trim();
+    if (!/^[0-9]{4}$/.test(p)) { say("lockMsg", "Type the 4-digit owner PIN.", "err"); return; }
+    if (!staffState || !staffState.owner) { say("lockMsg", "Owner details are not loaded yet. Try again in a moment.", "err"); return; }
+    L.pbkdf2(p, staffState.owner.salt, staffState.iter).then(function (h) {
+      if (h !== staffState.owner.hash) { say("lockMsg", "Wrong owner PIN.", "err"); return; }
+      return L.api("/api/shop-apps/owner/login", { method: "POST", body: { pin: p } }).then(function (r) {
+        if (!(r.ok && r.body && r.body.token)) { say("lockMsg", (r.body && r.body.error) || "Wrong owner PIN.", "err"); return; }
+        ownerKey = h; $("pin").value = ""; $("lock").classList.add("hidden"); $("lists").classList.remove("hidden"); render();
+      });
+    }).catch(function () { say("lockMsg", "The sign-in service is unavailable. Try again.", "err"); });
+  };
+
+  function lineHtml(Lst, l) {
+    var locked = Lst.status === "approved" || Lst.status === "posted";
+    var tick = locked && Lst.decision ? Lst.decision.lines.indexOf(l.pid) >= 0 : !l.held;
+    var hok = locked && Lst.decision ? Lst.decision.held_ok.indexOf(l.pid) >= 0 : false;
+    return '<div class="line" data-pid="' + l.pid + '"><input type="checkbox" class="t" aria-label="Update ' + esc(l.name) + '"' + (tick ? " checked" : "") + (locked ? " disabled" : "") + '>' +
+      '<div><div class="name">' + esc(l.name) + '</div><div class="bc">' + esc(l.barcode) + ' · counted ' + esc(uk(l.count_time)) + ' by ' + esc(l.staff) + '</div>' +
+      '<div class="nums"><div>Till at count<b>' + n(l.till_at_count) + '</b></div><div>Till now<b>' + n(l.till_now) + '</b></div><div>Counted<b>' + n(l.counted) + '</b></div>' +
+      '<div class="new">New till<b>' + n(l.proposed) + '</b></div></div>' +
+      '<div class="note">Difference ' + (l.diff > 0 ? "+" : "") + n(l.diff) + (l.waste ? " · Waste " + n(l.waste) + " written off first" : "") +
+      (l.sold_since ? " · Sold since " + n(l.sold_since) : "") + (l.delivered_since ? " · Delivered since " + n(l.delivered_since) : "") +
+      (l.notes.length ? " · " + esc(l.notes.join(" · ")) : "") + '</div>' +
+      (l.held ? '<div class="held">Held: ' + esc(l.hold_reasons.join(" ")) +
+        '<label><input type="checkbox" class="h"' + (hok ? " checked" : "") + (locked ? " disabled" : "") + '> OK, update this held line</label></div>' : "") +
+      '</div></div>';
+  }
+  function render() {
+    var box = $("lists");
+    var ls = (data && data.lists || []).filter(function (x) { return x.counted > 0 || x.status !== "waiting"; });
+    var hidden = (data && data.lists || []).length - ls.length;
+    if (!ls.length) { box.innerHTML = '<div class="card empty">No stock updates waiting.' + (hidden ? " " + hidden + " finished check(s) had no counted lines." : "") + '</div>'; return; }
+    box.innerHTML = ls.map(function (x) {
+      var st = { waiting: "Waiting for you", approved: "Approved, waiting to post", posted: "Posted to till", rejected: "Rejected", approval_out_of_date: "Counts changed, approve again" }[x.status] || x.status;
+      return '<div class="card" data-list="' + esc(x.id) + '"><h2>' + esc(x.dept) + '</h2><p class="sub">' + esc(x.kind) + ' ' + esc(x.id) + ' · finished ' + esc(uk(x.finished)) + ' · ' + esc(x.staff) + '</p>' +
+        '<div class="pills"><span>' + esc(st) + '</span><span>Counted ' + x.counted + ' of ' + x.total + '</span><span>Differ ' + x.differ + '</span>' +
+        (x.held ? '<span class="warn">Held ' + x.held + '</span>' : "") + (x.skipped ? '<span>Skipped ' + x.skipped + ' (not changed)</span>' : "") +
+        (x.stale ? '<span class="bad">Stale check</span>' : "") + '</div>' +
+        x.lines.map(function (l) { return lineHtml(x, l); }).join("") +
+        (x.status === "waiting" || x.status === "approval_out_of_date" || x.status === "rejected" ?
+          '<div class="row2"><button type="button" class="no" data-act="no">Reject</button><button type="button" class="solid" data-act="ok">Approve ticked lines</button></div>' : "") +
+        '<p class="msg" data-msg></p></div>';
+    }).join("") + (hidden ? '<p class="sub">' + hidden + " finished check(s) with no counted lines are not shown.</p>" : "");
+  }
+  $("lists").onclick = function (ev) {
+    var b = ev.target.closest("button[data-act]"); if (!b || !ownerKey) return;
+    var card = b.closest(".card"), id = card.getAttribute("data-list");
+    var Lst = data.lists.filter(function (x) { return x.id === id; })[0];
+    var ok = [], hok = [], missing = [];
+    card.querySelectorAll(".line").forEach(function (li) {
+      var pid = Number(li.getAttribute("data-pid")), t = li.querySelector(".t").checked, h = li.querySelector(".h");
+      if (!t) return;
+      if (h && !h.checked) { missing.push(pid); return; }
+      ok.push(pid); if (h) hok.push(pid);
+    });
+    var msg = card.querySelector("[data-msg]");
+    if (b.getAttribute("data-act") === "ok" && missing.length) { msg.className = "msg err"; msg.textContent = "Tick 'OK, update this held line' on each held line you want to change, or untick it."; return; }
+    if (b.getAttribute("data-act") === "ok" && !ok.length) { msg.className = "msg err"; msg.textContent = "Tick at least one line, or tap Reject."; return; }
+    var ev2 = { t: b.getAttribute("data-act") === "ok" ? "stock_ok" : "stock_no", id: "SO" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      list: id, hash: Lst.hash, lines: ok.sort(function (a, c) { return a - c; }).join(","), held_ok: hok.sort(function (a, c) { return a - c; }).join(","),
+      by: "OWNER", at: new Date().toISOString().replace(/\.\d+Z$/, "Z") };
+    if (ev2.t === "stock_no") { ev2.lines = ""; ev2.held_ok = ""; }
+    L.hmac(ownerKey, [ev2.id, ev2.t, ev2.list, ev2.hash, ev2.lines, ev2.held_ok, ev2.at].join("|")).then(function (proof) {
+      ev2.proof = proof;
+      var q = jget(QKEY, []); q.push({ name: "STOCKOK1: " + JSON.stringify(ev2), photo: "", lines: [{ date: ev2.at.slice(0, 10), qty: String(ok.length) }] });
+      localStorage.setItem(QKEY, JSON.stringify(q)); flush();
+      Lst.status = ev2.t === "stock_ok" ? "approved" : "rejected"; Lst.decision = { lines: ok, held_ok: hok, at: ev2.at };
+      render();
+      var m = document.querySelector('.card[data-list="' + id + '"] [data-msg]');
+      m.className = "msg ok"; m.textContent = ev2.t === "stock_ok" ? ("Approved " + ok.length + " line(s). The box posts them to the till and the list shows Posted after the next update.") : "Rejected. Nothing will change on the till.";
+    });
+  };
+  Promise.all([
+    (L && L.loadStaff ? L.loadStaff() : Promise.resolve(null)).then(function (s) { staffState = s; }),
+    fetch("stockupdate.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { data = d; })
+  ]).then(function () { if (ownerKey) render(); });
+  window.addEventListener("online", flush); setTimeout(flush, 1500);
+})();
+</script>
+</body>
+</html>

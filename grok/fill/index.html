@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17643F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Fill list">
+  <title>Birkhill Fill list</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+    <style id="birkhill-theme">
+    /* Birkhill Stores shared look */
+    :root { --bk-g:#17643F; --bk-gd:#0f4a2e; --bk-o:#E86B2A; --bk-bg:#F4F7F4; --bk-ink:#18342A; --bk-line:#d5e3da; }
+    html, body { background: var(--bk-bg); color: var(--bk-ink); }
+    body { font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    input, select, textarea { font-size: 16px !important; }
+    button, .btn, a.btn, input[type="text"], input[type="number"], input[type="date"], input[type="search"], select { min-height: 48px; }
+    .card { border-radius: 18px !important; box-shadow: 0 1px 4px rgba(24,52,42,.10) !important; }
+    .bk-logo { display:block; margin: 0 auto 6px; height: 44px; width: auto; }
+    body.bk-has-nav { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+    .bk-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: grid; grid-template-columns: repeat(6, 1fr);
+              background: #fff; border-top: 1px solid var(--bk-line); box-shadow: 0 -2px 8px rgba(24,52,42,.08); padding-bottom: env(safe-area-inset-bottom); }
+    .bk-nav a { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:58px; color: var(--bk-ink); text-decoration:none;
+                font: 700 12px/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; gap: 3px; }
+    .bk-nav a .i { font-size: 20px; line-height: 1; }
+    .bk-nav a.on { color: var(--bk-g); box-shadow: inset 0 3px 0 var(--bk-g); }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 12px 24px; }
+    main { max-width: 560px; margin: 0 auto; }
+    h1 { text-align: center; margin: 0 0 2px; font-size: 1.5rem; color: var(--bk-g); }
+    .sub { text-align: center; color: #5b6573; font-size: .88rem; margin-bottom: 12px; }
+    .card { background: #fff; padding: 14px; margin: 0 0 12px; }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .hidden { display: none !important; }
+    .msg { border-radius: 12px; padding: 10px 12px; margin-top: 10px; font-weight: 600; font-size: .95rem; }
+    .msg.err { background: #fdecec; color: #c62828; } .msg.warn { background: #fef3c7; color: #8a4b08; } .msg.ok { background: #e8f6ec; color: #1b7a3d; }
+    .count { float: right; background: var(--bk-o); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+    .pmeta { color: #5b6573; font-size: .86rem; margin-top: 3px; }
+    .empty { color: #5b6573; font-size: .92rem; }
+    details.area { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 12px; }
+    details.area > summary { list-style: none; padding: 14px; font-weight: 800; font-size: 1.08rem; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 52px; }
+    details.area > summary::-webkit-details-marker { display: none; }
+    details.area > summary .n { margin-left: auto; background: var(--bk-o); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+    details.area > summary .s { font-weight: 600; font-size: .8rem; color: #5b6573; }
+    ul.fl { list-style: none; margin: 0; padding: 0 10px 10px; }
+    ul.fl li { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin-bottom: 8px; display: flex; gap: 10px; align-items: center; }
+    .pic { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 12px; background: #eef5f0; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 1.6rem; }
+    .pic img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .rb { flex: 1 1 auto; min-width: 0; }
+    .rn { font-weight: 800; line-height: 1.2; }
+    .rf { font-weight: 800; color: var(--bk-g); font-size: 1.05rem; margin-top: 2px; }
+    .rm { font-size: .78rem; color: #5b6573; margin-top: 2px; }
+    button.tick { flex: 0 0 auto; min-width: 74px; min-height: 52px; border-radius: 12px; border: 0; background: var(--bk-g); color: #fff; font-weight: 800; font-size: .95rem; padding: 6px 10px; }
+    button.tick:active { background: var(--bk-gd); }
+    button.more { display: block; width: calc(100% - 20px); margin: 0 10px 10px; border: 1px solid var(--bk-line); background: #eef5f0; color: var(--bk-g); border-radius: 12px; font-weight: 800; padding: 10px; }
+    ul.dn li { opacity: .85; background: #f4f7f4; }
+    ul.dn { padding: 0; }
+    button.undo { min-height: 40px; border-radius: 10px; border: 1px solid var(--bk-line); background: #fff; color: #c62828; font-weight: 800; padding: 4px 10px; }
+    .pill { position: fixed; top: 8px; right: 8px; z-index: 9999; background: #fef3c7; color: #8a4b08; border-radius: 999px; padding: 4px 10px; font-size: .8rem; font-weight: 800; }
+    .how { font-size: .84rem; color: #3b4a43; line-height: 1.4; }
+    .how b { color: var(--bk-ink); }
+    .job-sync-bar { display: none !important; }
+    .tcard { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin: 0 10px 8px; background: #fff; }
+    .tcard .top { display: flex; gap: 10px; align-items: center; }
+    .tcard.need { background: #fffaf0; border-color: #e2b65a; }
+    .bar { height: 12px; background: #e6eee9; border-radius: 6px; overflow: hidden; margin: 8px 0 2px; position: relative; }
+    .bar i { display: block; height: 100%; background: var(--bk-g); } .bar i.low { background: var(--bk-o); }
+    .bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: #18342A; }
+    .facts3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .facts3 div { background: #f4f7f4; border-radius: 10px; padding: 5px 6px; text-align: center; }
+    .facts3 b { display: block; font-size: 1.05rem; } .facts3 span { font-size: .65rem; color: #5b6573; font-weight: 700; }
+    .tag { display: inline-block; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 2px 9px; background: #eef5f0; color: var(--bk-g); }
+    .tag.need { background: #fef3c7; color: #8a4b08; }
+    .tbtn { border: 0; border-radius: 12px; background: var(--bk-g); color: #fff; font-weight: 800; padding: 8px 12px; min-height: 44px; font-size: .9rem; }
+    .tbtn.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); }
+    .thead { display: flex; align-items: center; gap: 8px; padding: 12px 14px 8px; }
+    .thead h2 { margin: 0; font-size: 1.08rem; flex: 1; }
+    .tsec { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 12px; padding-bottom: 4px; }
+    .srow { border: 1px solid #e3ebe6; border-radius: 14px; padding: 10px; margin-bottom: 10px; background: #fff; }
+    .srow .in { display: flex; gap: 8px; margin-top: 8px; }
+    .srow .in label { flex: 1; font-size: .72rem; font-weight: 800; color: #5b6573; }
+    .srow .in input { width: 100%; min-height: 44px; border: 1px solid #c9d6ce; border-radius: 10px; padding: 6px; font-size: 16px; font-weight: 800; text-align: center; margin-top: 2px; background: #fffdf5; }
+    .srow .sv { width: 100%; margin-top: 8px; }
+    .srow .in.off { opacity: .45; }
+    .dpick { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); padding: 12px; margin: 0 0 12px; }
+    .dpick h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-bottom: 6px; }
+    .chip { flex: 0 0 auto; scroll-snap-align: start; border: 2px solid var(--bk-line); background: #eef5f0; color: var(--bk-ink); border-radius: 999px; padding: 8px 12px; min-height: 44px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .chip.on { background: var(--bk-g); border-color: var(--bk-g); color: #fff; }
+    .chip.done { background: #e8f6ec; border-color: #9bcfae; color: #1b7a3d; }
+    .chip.on.done { background: var(--bk-g); color: #fff; border-color: var(--bk-g); }
+    .chip .c { background: var(--bk-o); color: #fff; border-radius: 999px; padding: 0 8px; font-size: 13px; }
+    .chip.done .c { background: #1b7a3d; } .chip.on .c { background: #fff; color: var(--bk-g); }
+    .dcard { background: #fff; border-radius: 18px; box-shadow: 0 1px 4px rgba(24,52,42,.10); margin: 0 0 12px; padding-bottom: 4px; }
+    .dcard .dh { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; } .dcard .dh h2 { margin: 0; flex: 1; font-size: 1.12rem; }
+    .dbtn { width: calc(100% - 20px); margin: 4px 10px 10px; min-height: 56px; border: 0; border-radius: 14px; background: var(--bk-g); color: #fff; font-weight: 800; font-size: 1.05rem; }
+    .dbtn.sec { background: #eef5f0; color: var(--bk-g); border: 1px solid var(--bk-line); }
+    .rm, .pmeta, .how { font-size: 14px; }
+  </style>
+  <link rel="stylesheet" href="../scanned-list.css">
+</head>
+<body>
+<main>
+  <h1>Fill list</h1>
+  <div class="sub" id="sub">Shelves to top up from the store room, busiest first</div>
+  <div id="pill" class="pill hidden"></div>
+  <div id="notice"></div>
+  <div id="deptPick" class="dpick hidden"></div>
+  <div id="setupPanel" class="hidden"></div>
+  <div id="trial"></div>
+  <div id="areas"></div>
+  <div class="card hidden" id="doneCard">
+    <h2>Recently done <span class="count" id="doneCount">0</span></h2>
+    <ul class="fl dn" id="doneList"></ul>
+  </div>
+  <div class="card how">
+    <h2>How this list works</h2>
+    <p><b>Fill N from store</b> means: take that many from the store room and put them on the shelf. Tap <b>Done</b> when you have filled it. It leaves the list and only comes back when it has sold down again.</p>
+    <p>The till only knows total stock, not what is on the shelf. The list is an estimate from sales since the last delivery or your last Done tick. If a shelf is already full, or there is no case in the store room, just tap Done or ignore it.</p>
+    <p>Tobacco, vapes, lottery, newspapers and services are not on this list. Nothing here changes the till.</p>
+    <div class="pmeta" id="dataNote"></div>
+  </div>
+</main>
+<script src="../sentry-init.js"></script>
+  <script src="../error-report.js"></script>
+  <script src="../secure-data.js"></script>
+  <script src="../login.js"></script>
+  <script src="../scanned-list.js"></script>
+  <script>
+(function () {
+  "use strict";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbz7eKFQN2UbbSA8-4nLzB9crDkQUE5b7_CJ3wnVfqmxODFIfz8G3XNpQ1_igg9SCNJbKg/exec";
+  var K = { queue: "birkhill-fill-queue-v1", done: "birkhill-fill-done-v1", set: "birkhill-fill-set-v1", dept: "birkhill-fill-dept-v1", dsel: "birkhill-fill-dsel-v1" };
+  var SHOW = 12, shown = {};
+  function $(id) { return document.getElementById(id); }
+  function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function staff() { try { return localStorage.getItem("birkhill-staff-name") || ""; } catch (e) { return ""; } }
+  function clean(s) { return String(s == null ? "" : s).replace(/\|/g, "/").replace(/\s+/g, " ").trim(); }
+  function londonISO() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
+  function londonTime(d) { return new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "numeric", minute: "2-digit", hour12: true }).format(d || new Date()).replace(" ", "").toLowerCase(); }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+
+  // ---- offline-safe save queue (same Apps Script and Camera Entries tab as the other apps)
+  var sending = false;
+  function pill() { var q = jget(K.queue, []); $("pill").textContent = q.length + " waiting to send"; $("pill").classList.toggle("hidden", q.length === 0); }
+  function queue(o) { var q = jget(K.queue, []); q.push(o); jset(K.queue, q); pill(); flush(); }
+  function flush() {
+    if (sending) return; var q = jget(K.queue, []); pill(); if (!q.length) return;
+    sending = true;
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(q[0]) })
+      .then(function () { var q2 = jget(K.queue, []); q2.shift(); jset(K.queue, q2); sending = false; render(); flush(); })
+      .catch(function () { sending = false; pill(); setTimeout(flush, 15000); });
+  }
+  window.addEventListener("online", flush); setInterval(flush, 30000);
+  function row(name, qty) { queue({ name: name, photo: "", lines: [{ date: londonISO(), qty: String(qty == null || qty === "" ? 0 : qty) }] }); }
+
+  // ---- data
+  var FL = null;
+  function localDone() {
+    var d = jget(K.done, {}), cut = Date.now() - 3 * 86400000, out = {};
+    Object.keys(d).forEach(function (k) { if (Date.parse(d[k].t) > cut) out[k] = d[k]; });
+    return out;
+  }
+  function pendingPids() {
+    var s = {}; jget(K.queue, []).forEach(function (o) { var m = /\| pid (\d+) \|/.exec(o.name || ""); if (m) s[m[1]] = 1; });
+    return s;
+  }
+  // A local Done hides the item until the published data has caught up (it includes the saved row).
+  function hiddenLocally(pid) {
+    var d = localDone()[pid]; if (!d) return false;
+    if (pendingPids()[pid]) return true;
+    var basis = Date.parse(FL.camera_fetched_at || "") || Date.parse(FL.generated_iso || "") || 0;
+    return Date.parse(d.t) > basis;
+  }
+  function markDone(it) {
+    var by = clean(staff() || "staff");
+    row("FILLED: " + clean(it.name) + (it.bc ? " [" + it.bc + "]" : "") + " | pid " + it.pid + " | Fill list | " + by, it.fill);
+    var d = jget(K.done, {}); d[it.pid] = { t: new Date().toISOString(), by: by, name: it.name, qty: it.fill }; jset(K.done, d);
+    render();
+  }
+  function undo(pid, name, qty) {
+    if (!confirm("Put " + name + " back on the fill list?")) return;
+    var by = clean(staff() || "staff");
+    row("FILLEDUNDO: " + clean(name) + " | pid " + pid + " | Fill list | " + by, 0);
+    var d = jget(K.done, {}); delete d[pid]; jset(K.done, d);
+    var u = jget(K.done + "-undone", {}); u[pid] = new Date().toISOString(); jset(K.done + "-undone", u);
+    render();
+  }
+  function isUndone(pid, tIso) { var u = jget(K.done + "-undone", {})[pid]; return u && Date.parse(u) > Date.parse(tIso); }
+
+
+  // ---- shelf trial (5 lines): shelf capacity + back room set up on this page
+  var setupOpen = false, focusPid = null;
+  function basisMs() { return Date.parse(FL.camera_fetched_at || "") || Date.parse(FL.generated_iso || "") || 0; }
+  function localSets() { var d = jget(K.set, {}), cut = Date.now() - 3 * 86400000, out = {}; Object.keys(d).forEach(function (k) { if (Date.parse(d[k].t) > cut) out[k] = d[k]; }); return out; }
+  // Effective trial item: the published numbers, plus anything saved on this phone that the data has not caught up with yet.
+  function eff(it) {
+    var pid = String(it.pid), ls = localSets()[pid], ld = localDone()[pid], pend = pendingPids()[pid], b = basisMs();
+    var setNew = ls && (Date.parse(ls.t) > b || pend), doneNew = ld && (Date.parse(ld.t) > b || pend);
+    var o = Object.assign({}, it);
+    if (setNew && ls.noback) {
+      o.status = "noback"; o.noback_by = ls.by; o.noback_display = "just now"; o.stock_at_mark = ls.stock; o.fill = 0;
+    } else if (setNew && ls.clear) {
+      ["cap", "fillat", "shelf", "back", "fill", "since", "anchor", "setup_back"].forEach(function (k) { delete o[k]; }); o.status = "needs_setup";
+    } else if (setNew && (!doneNew || Date.parse(ls.t) >= Date.parse(ld.t))) {
+      o.cap = ls.cap; o.fillat = ls.fillat; o.shelf = ls.cap; o.setup_back = ls.back; o.back_basis = ls.back != null ? "counted" : "derived";
+      o.back = ls.back != null ? ls.back : Math.max(0, it.stock - ls.cap); o.fill = 0; o.status = "ok"; o.since = 0; o.local = "setup saved just now, shelf counted as full";
+    } else if (doneNew && it.cap) {
+      o.shelf = it.cap; o.back = it.back_basis === "counted" ? Math.max(0, it.back - (ld.qty || 0)) : Math.max(0, it.stock - it.cap);
+      o.fill = 0; o.status = "ok"; o.since = 0; o.local = "filled just now";
+    }
+    return o;
+  }
+  function trialCard(o) {
+    var pic = o.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(o.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
+    var head = "<div class='top'><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(o.name) + "</div>";
+    var facts = "Pack of " + (o.pack || "?") + " &middot; till stock " + o.stock + " &middot; sold " + o.sold7 + " in 7 days (today " + o.today + ")";
+    if (o.status === "needs_setup")
+      return "<div class='tcard need'>" + head + "<div class='rf' style='color:#8a4b08'>Needs setup</div><div class='rm'>" + facts + "</div></div><button class='tbtn' type='button' data-setup='" + o.pid + "'>Set up</button></div>" +
+        "<div class='rm'>Enter how many fit on the shelf. No numbers are guessed.</div></div>";
+    var pct = Math.max(0, Math.min(100, Math.round(100 * o.shelf / o.cap))), tp = Math.round(100 * o.fillat / o.cap);
+    var bar = "<div class='bar'><i class='" + (o.status !== "ok" ? "low" : "") + "' style='width:" + pct + "%'></i><b style='left:" + tp + "%'></b></div>";
+    var f3 = "<div class='facts3'><div><b>" + o.shelf + " / " + o.cap + "</b><span>on shelf now (est.)</span></div><div><b>" + o.back + "</b><span>back room " + (o.back_basis === "counted" ? "(counted)" : "(stock " + o.stock + " minus shelf)") + "</span></div><div><b>" + o.fillat + "</b><span>fill when down to</span></div></div>";
+    var since = o.local ? o.local : "sold " + o.since + " since " + (o.anchor_kind === "filled" ? "filled " : "set up ") + o.anchor_display;
+    var warn = o.missed ? " &middot; <b>sold more than the shelf holds, tap Done more often or check the setup</b>" : "";
+    if (o.status === "due") {
+      var capped = o.fill < (o.cap - o.shelf) ? " &middot; <b>back room only has " + o.back + "</b>" : "";
+      return "<div class='tcard'>" + head + "<div class='rf'>Fill " + o.fill + " from store</div></div><button class='tick' type='button' data-tdone='" + o.pid + "'>&#10003; Done</button></div>" + bar + f3 + "<div class='rm'>" + esc(since) + capped + warn + "</div></div>";
+    }
+    if (o.status === "due_no_back")
+      return "<div class='tcard need'>" + head + "<div class='rf' style='color:#8a4b08'>Shelf low, back room empty</div><div class='rm'>Check the store room, or order more.</div></div></div>" + bar + f3 + "<div class='rm'>" + esc(since) + warn + "</div></div>";
+    return "<div class='tcard'>" + head + "<div class='rm'>Shelf about " + o.shelf + " of " + o.cap + " (fill at " + o.fillat + "). Back room " + o.back + ". " + esc(since) + warn + "</div></div><span class='tag'>OK</span></div></div>";
+  }
+  function nobackCard(o) {
+    var hint = (o.stock_at_mark != null && o.stock > o.stock_at_mark) ? "<div class='msg warn' style='margin-top:6px'>Stock arrived? Till stock is now " + o.stock + " (was " + o.stock_at_mark + " when marked). Tap Set up to put it back on a shelf.</div>" : "";
+    return "<div class='tcard' style='margin:0 0 8px'><div class='top'><div class='rb'><div class='rn'>" + esc(o.name) + "</div><div class='rm'>Marked no back room stock by " + esc(o.noback_by || "staff") + " " + esc(o.noback_display || "") + " &middot; till stock " + o.stock + "</div></div>" +
+      "<button class='tbtn sec' type='button' data-nbundo='" + o.pid + "' data-n='" + esc(o.name) + "'>Undo</button><button class='tbtn' type='button' data-setup='" + o.pid + "'>Set up</button></div>" + hint + "</div>";
+  }
+  function clearNoback(pid) {
+    var all = (FL.trial.items || []).concat(FL.noback_other || []), it = all.filter(function (x) { return String(x.pid) === String(pid); })[0]; if (!it) return;
+    if (!confirm("Put " + it.name + " back to Needs setup?")) return;
+    var by = clean(staff() || "staff");
+    row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | clear | Fill list | " + by, 0);
+    var d = jget(K.set, {}); d[pid] = { t: new Date().toISOString(), clear: true, by: by, name: it.name }; jset(K.set, d);
+    render();
+  }
+  function trialDue(o) { return o.status === "due"; }
+  function renderTrial(fd) {
+    var T = FL.trial; var host = $("trial");
+    if (!T || !T.items || !T.items.length) { host.innerHTML = ""; return 0; }
+    if (fd && !T.items.some(function (o) { return dg(o) === fd; })) { host.innerHTML = ""; return 0; }
+    var items = T.items.map(eff);
+    if (fd) items = items.filter(function (o) { return dg(o) === fd; });
+    var due = items.filter(trialDue), noback = items.filter(function (o) { return o.status === "due_no_back"; }),
+        need = items.filter(function (o) { return o.status === "needs_setup"; }), ok = items.filter(function (o) { return o.status === "ok"; });
+    var nb = items.filter(function (o) { return o.status === "noback"; }).concat(fd ? [] : (FL.noback_other || []).filter(function (o) { return !(localSets()[String(o.pid)] && localSets()[String(o.pid)].clear && Date.parse(localSets()[String(o.pid)].t) > basisMs()); }));
+    var html = "<div class='tsec'><div class='thead'><h2>" + esc(T.title || "Shelf trial") + "</h2><span class='count' style='float:none'>" + due.length + "</span><button class='tbtn sec' type='button' id='openSetup'>Set up shelves</button></div>";
+    if (need.length) html += "<div class='pmeta' style='padding:0 14px 8px'>" + need.length + " of " + items.length + " lines need setup before they can ask for a fill.</div>";
+    var order = due.sort(function (a, b) { return b.sold7 - a.sold7; }).concat(noback, need, ok);
+    html += order.map(trialCard).join("");
+    if (nb.length) html += "<details class='nbk' style='margin:0 10px 8px'><summary style='font-weight:800;padding:10px 4px;min-height:44px;cursor:pointer'>No back room stock (" + nb.length + ")</summary>" + nb.map(nobackCard).join("") +
+      "<div class='pmeta'>These are left off the fill lists. Undo puts a line back to Needs setup. Or tick off No back room stock on Set up shelves and enter the shelf.</div></details>";
+    html += "</div>";
+    host.innerHTML = html;
+    Array.prototype.forEach.call(host.querySelectorAll("[data-nbundo]"), function (b) { b.onclick = function () { clearNoback(b.getAttribute("data-nbundo")); }; });
+    $("openSetup").onclick = function () { focusPid = null; showSetup(true); };
+    Array.prototype.forEach.call(host.querySelectorAll("[data-setup]"), function (b) { b.onclick = function () { focusPid = b.getAttribute("data-setup"); showSetup(true); }; });
+    Array.prototype.forEach.call(host.querySelectorAll("[data-tdone]"), function (b) {
+      b.onclick = function () { var o = items.filter(function (x) { return String(x.pid) === b.getAttribute("data-tdone"); })[0]; if (o) markDone(o); };
+    });
+    return due.length;
+  }
+  function showSetup(on) {
+    setupOpen = on; $("deptPick").classList.toggle("hidden", on); $("setupPanel").classList.toggle("hidden", !on); $("trial").classList.toggle("hidden", on); $("areas").classList.toggle("hidden", on);
+    if (on) { renderSetup(); window.scrollTo(0, 0); if (focusPid) { var el = document.querySelector("[data-srow='" + focusPid + "']"); if (el) el.scrollIntoView({ block: "center" }); } } else render();
+  }
+  function renderSetup() {
+    var T = FL.trial, ls = localSets(), host = $("setupPanel");
+    // Back room now (4 Dec 2026): till stock minus Shelf holds, never below 0; till stock when Shelf holds is blank.
+    // Shown greyed as the placeholder only: a typed number still overrides it, and a typed 0 still means no back room stock.
+    function backNow(stock, cap) { var st = Math.max(0, Number(stock) || 0), c = parseInt(cap, 10); return c >= 1 ? Math.max(0, st - c) : st; }
+    function backHint(stock, cap) { var c = parseInt(cap, 10), st = Number(stock) || 0;
+      return "Back room now: " + backNow(stock, cap) + (c >= 1 ? " (till " + st + " minus shelf " + c + ")" : " (till stock, no Shelf holds yet)"); }
+    var html = "<div class='card'><h2>Set up shelves</h2><div class='rm' style='font-size:.85rem'>One line per product. <b>Shelf holds</b> is how many fit on the shelf when it is full. <b>Fill when down to</b> is when to ask for a fill (blank = half the shelf). <b>Back room</b> is optional: the grey number is the till stock minus Shelf holds. Leave it blank to use that, or type your own count. Saving counts the shelf as full now.</div></div>";
+    (T.items || []).forEach(function (it) {
+      var cur = ls[String(it.pid)] || (it.cap ? { cap: it.cap, fillat: it.fillat, back: it.setup_back } : null);
+      var lsx = ls[String(it.pid)], isNb = lsx ? !!lsx.noback : it.status === "noback";
+      if (cur && (cur.noback || cur.clear)) cur = null;
+      var pic = it.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(it.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
+      html += "<div class='srow' data-srow='" + it.pid + "'><div class='top' style='display:flex;gap:10px;align-items:center'><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(it.name) + "</div><div class='rm'>" + esc(it.area) + " &middot; barcode " + esc(it.bc) + "<br>Pack of " + (it.pack || "?") + " &middot; till stock " + it.stock + " &middot; sold " + it.sold7 + " in 7 days</div></div></div>" +
+        "<label class='nbl' style='display:flex;gap:10px;align-items:center;margin-top:8px;min-height:44px;font-weight:800;font-size:.95rem'><input type='checkbox' data-f='noback' style='width:26px;height:26px;min-height:0'" + (isNb ? " checked" : "") + "> No back room stock</label>" +
+        "<div class='rm' style='margin-top:-2px'>Tick if nothing is kept in a store room. Shelf holds is not needed, and it is left off the fill lists until you untick it.</div>" +
+        "<div class='in" + (isNb ? " off" : "") + "'><label>Shelf holds<input type='number' inputmode='numeric' min='1' step='1' data-f='cap' value='" + (cur ? cur.cap : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
+        "<label>Fill when down to<input type='number' inputmode='numeric' min='0' step='1' data-f='fillat' placeholder='half' value='" + (cur ? cur.fillat : "") + "'" + (isNb ? " disabled" : "") + "></label>" +
+        "<label>Back room (optional)<input type='number' inputmode='numeric' min='0' step='1' data-f='back' placeholder='" + backNow(it.stock, cur ? cur.cap : "") + "' value='" + (cur && cur.back > 0 ? cur.back : "") + "'" + (isNb ? " disabled" : "") + "></label></div>" +
+        "<div class='rm bkhint' data-bkhint style='margin-top:4px;font-size:.95rem'>" + backHint(it.stock, cur ? cur.cap : "") + "</div>" +
+        "<button class='tbtn sv' type='button' data-save='" + it.pid + "'>Save setup</button><div class='srmsg'></div></div>";
+    });
+    html += "<button class='tbtn sec' type='button' id='closeSetup' style='width:100%;margin-bottom:12px'>Back to the fill list</button><div class='pmeta'>Saved as an append-only SHELFSET row in the shop sheet. The newest row for a product wins. Nothing is written to the till.</div>";
+    host.innerHTML = html;
+    $("closeSetup").onclick = function () { showSetup(false); };
+    Array.prototype.forEach.call(host.querySelectorAll("input[data-f=noback]"), function (cb) {
+      cb.onchange = function () {
+        var r = cb.closest("[data-srow]"); Array.prototype.forEach.call(r.querySelectorAll("input[type=number]"), function (i) { i.disabled = cb.checked; });
+        r.querySelector(".in").classList.toggle("off", cb.checked);
+      };
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("input[data-f=cap]"), function (inp) {
+      inp.oninput = function () {
+        var r = inp.closest("[data-srow]"), it = T.items.filter(function (x) { return String(x.pid) === r.getAttribute("data-srow"); })[0];
+        if (!it) return;
+        r.querySelector("[data-f=back]").placeholder = backNow(it.stock, inp.value);
+        r.querySelector("[data-bkhint]").textContent = backHint(it.stock, inp.value);
+      };
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("[data-save]"), function (b) {
+      b.onclick = function () {
+        var pid = b.getAttribute("data-save"), rowEl = host.querySelector("[data-srow='" + pid + "']"), msg = rowEl.querySelector(".srmsg");
+        var cap = parseInt(rowEl.querySelector("[data-f=cap]").value, 10), fa = rowEl.querySelector("[data-f=fillat]").value.trim(), bk = rowEl.querySelector("[data-f=back]").value.trim();
+        var it = T.items.filter(function (x) { return String(x.pid) === pid; })[0];
+        var nbox = rowEl.querySelector("[data-f=noback]").checked, backZero = bk !== "" && parseInt(bk, 10) === 0;
+        if (nbox || backZero) {   // no back room stock (a typed back room of 0 means the same)
+          var by0 = clean(staff() || "staff");
+          row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | noback | stock " + it.stock + " | Fill list | " + by0, 0);
+          var d0 = jget(K.set, {}); d0[pid] = { t: new Date().toISOString(), noback: true, stock: it.stock, by: by0, name: it.name }; jset(K.set, d0);
+          var ld0 = jget(K.done, {}); delete ld0[pid]; jset(K.done, ld0);
+          msg.innerHTML = "<div class='msg ok'>Saved \u2713 No back room stock. It is off the fill list until you set the shelf up again, or tap Undo on the main page.</div>";
+          rowEl.querySelector("[data-f=noback]").checked = true; return;
+        }
+        if (!(cap >= 1)) { msg.innerHTML = "<div class='msg err'>Enter how many fit on the shelf (1 or more).</div>"; return; }
+        var fillat = fa === "" ? Math.floor(cap / 2) : parseInt(fa, 10);
+        if (!(fillat >= 0) || fillat >= cap) { msg.innerHTML = "<div class='msg err'>Fill when down to must be less than the shelf holds.</div>"; return; }
+        var back = bk === "" ? null : parseInt(bk, 10);
+        if (back !== null && !(back >= 0)) { msg.innerHTML = "<div class='msg err'>Back room must be 0 or more, or leave it blank.</div>"; return; }
+        var by = clean(staff() || "staff");
+        row("SHELFSET: " + clean(it.name) + " [" + it.bc + "] | pid " + it.pid + " | shelf " + cap + " | fillat " + fillat + " | back " + (back === null ? "-" : back) + " | Fill list | " + by, 0);
+        var d = jget(K.set, {}); d[pid] = { t: new Date().toISOString(), cap: cap, fillat: fillat, back: back, by: by, name: it.name }; jset(K.set, d);
+        var ld = jget(K.done, {}); delete ld[pid]; jset(K.done, ld);
+        msg.innerHTML = "<div class='msg ok'>Saved \u2713 The shelf is counted as full now. It will ask for a fill once it has sold down to " + fillat + ".</div>";
+      };
+    });
+  }
+
+  function itemHtml(it) {
+    var pic = it.pic ? "<img loading='lazy' alt='' src='../count/img/" + esc(it.pic) + "' onerror=\"this.parentNode.innerHTML='&#128230;'\">" : "&#128230;";
+    var since = it.reset_kind === "filled" ? "sold " + it.since + " since filled " + it.reset : it.reset_kind === "delivery" ? "sold " + it.since + " since delivery " + it.reset : "sold " + it.since + " in the last 7 days";
+    var meta = ["Case of " + it.case, "~" + it.store_cases + " in store", since, "today " + it.today];
+    return "<li><div class='pic'>" + pic + "</div><div class='rb'><div class='rn'>" + esc(it.name) + "</div><div class='rf'>Fill " + it.fill + " from store</div>" +
+      "<div class='rm'>" + esc(meta.join("  \u00b7  ")) + "</div></div><button class='tick' type='button' data-pid='" + it.pid + "'>&#10003; Done</button></li>";
+  }
+
+  // ---- fill by department (merged till departments, one scrolling row of chips)
+  function dg(o) { return o.dgroup || o.dept || "Other"; }
+  function londonDay(ms) { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms)); }
+  function curDept() { var s = jget(K.dsel, null); return (s && s.date === londonISO() && s.name) ? s.name : "All"; }
+  function setDept(n) { jset(K.dsel, { date: londonISO(), name: n }); render(); }
+  function urgency(it) { return (it.since || 0) / Math.max(1, it.case || 1); }
+  // Department done today: the published FILLDEPT rows, plus anything saved on this phone that the data has not caught up with.
+  function deptPending(name) {
+    var p = false; jget(K.queue, []).forEach(function (o) { var n = o.name || ""; if (n.indexOf("FILLDEPT: " + name + " |") === 0 || n.indexOf("FILLDEPTUNDO: " + name + " |") === 0) p = true; });
+    return p;
+  }
+  function deptDone(name) {
+    var today = londonISO(), l = jget(K.dept, {})[name];
+    if (l && londonDay(Date.parse(l.t)) === today && (Date.parse(l.t) > basisMs() || deptPending(name))) return l.on ? { by: l.by, left: l.left, time: londonTime(new Date(l.t)), local: true } : null;
+    if (FL.today !== today) return null;   // the published list is from another day
+    var s = (FL.dept_done || {})[name]; return s ? { by: s.by, left: s.left, time: s.time } : null;
+  }
+  function markDept(name, left) {
+    if (left > 0 && !confirm(left + " line" + (left === 1 ? " is" : "s are") + " not ticked. They stay on the list. Mark " + name + " done for today anyway?")) return;
+    var by = clean(staff() || "staff");
+    row("FILLDEPT: " + clean(name) + " | Fill list | " + by, left);
+    var d = jget(K.dept, {}); d[name] = { t: new Date().toISOString(), on: true, by: by, left: left }; jset(K.dept, d); render();
+  }
+  function unmarkDept(name) {
+    var by = clean(staff() || "staff");
+    row("FILLDEPTUNDO: " + clean(name) + " | Fill list | " + by, 0);
+    var d = jget(K.dept, {}); d[name] = { t: new Date().toISOString(), on: false, by: by, left: 0 }; jset(K.dept, d); render();
+  }
+  function deptLines() {   // every line to fill right now, estimate list plus due trial lines, with its department
+    var est = [];
+    FL.areas.forEach(function (a) { a.items.forEach(function (it) { if (!hiddenLocally(String(it.pid))) est.push(it); }); });
+    var tdue = ((FL.trial && FL.trial.items) || []).map(eff).filter(trialDue);
+    return { est: est, tdue: tdue };
+  }
+  function renderPicker(L, sel) {
+    var counts = {}, order = [];
+    L.est.concat(L.tdue).forEach(function (o) { var k = dg(o); if (!(k in counts)) { counts[k] = 0; order.push(k); } counts[k]++; });
+    order.sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+    var total = L.est.length + L.tdue.length, host = $("deptPick");
+    if (!order.length || setupOpen) { host.classList.add("hidden"); return; }
+    host.classList.remove("hidden");
+    var html = "<h2>Fill by department</h2><div class='chips' id='chipRow'><button type='button' class='chip" + (sel === "All" ? " on" : "") + "' data-d='All'>All <span class='c'>" + total + "</span></button>";
+    order.forEach(function (k) {
+      var dn = deptDone(k);
+      html += "<button type='button' class='chip" + (sel === k ? " on" : "") + (dn ? " done" : "") + "' data-d='" + esc(k) + "'>" + (dn ? "&#10003; " : "") + esc(k) + " <span class='c'>" + counts[k] + "</span></button>";
+    });
+    host.innerHTML = html + "</div>";
+    var row0 = $("chipRow"); Array.prototype.forEach.call(row0.querySelectorAll(".chip"), function (b) { b.onclick = function () { setDept(b.getAttribute("data-d")); }; });
+    var on = row0.querySelector(".chip.on"); if (on && on.scrollIntoView) { try { row0.scrollLeft = Math.max(0, on.offsetLeft - 12); } catch (e) {} }
+  }
+  function deptView(L, sel, byPid) {
+    var lines = L.est.filter(function (it) { return dg(it) === sel; }).sort(function (a, b) { return urgency(b) - urgency(a); });
+    var tcount = L.tdue.filter(function (o) { return dg(o) === sel; }).length, left = lines.length + tcount, dn = deptDone(sel);
+    lines.forEach(function (it) { byPid[it.pid] = it; });
+    var html = "<div class='dcard'><div class='dh'><h2>" + esc(sel) + "</h2><span class='count' style='float:none'>" + left + " to fill</span></div>";
+    if (lines.length) html += "<div class='pmeta' style='padding:0 14px 8px'>Most urgent first: units sold since the last fill or delivery, compared with a case.</div><ul class='fl'>" + lines.map(itemHtml).join("") + "</ul>";
+    else if (!tcount) html += "<div class='empty' style='padding:4px 14px 12px'>Nothing left to fill in " + esc(sel) + ".</div>";
+    if (dn) html += "<div class='msg ok' style='margin:4px 10px 8px'>&#10003; " + esc(sel) + " marked done today by " + esc(dn.by || "staff") + " at " + esc(dn.time) + (dn.local ? " (sending)" : "") + (left ? ". " + left + " line" + (left === 1 ? " is" : "s are") + " still on the list." : "") + "</div><button class='dbtn sec' type='button' data-dundo='1'>Untick " + esc(sel) + "</button>";
+    else html += (left ? "<div class='msg warn' style='margin:4px 10px 8px'>" + left + " line" + (left === 1 ? "" : "s") + " not ticked. They stay on the list.</div>" : "") + "<button class='dbtn' type='button' data-ddone='1'>&#10003; Done with this department</button>";
+    return { html: html + "</div>", left: left };
+  }
+
+  function render() {
+    if (!FL) return;
+    var host = $("areas"), total = 0, html = "";
+    var L = deptLines(), sel = curDept();
+    var known = {}; L.est.concat(L.tdue).forEach(function (o) { known[dg(o)] = 1; });
+    var doneAny = ((FL.dept_done && Object.keys(FL.dept_done)) || []).concat(Object.keys(jget(K.dept, {})));
+    if (sel !== "All" && !known[sel] && doneAny.indexOf(sel) < 0) sel = "All";
+    renderPicker(L, sel);
+    var byPid = {};
+    if (sel !== "All") {
+      var tdueSel = renderTrial(sel);
+      var V = deptView(L, sel, byPid);
+      host.innerHTML = V.html; $("sub").textContent = V.left + " item" + (V.left === 1 ? "" : "s") + " to fill in " + sel + ", most urgent first";
+      Array.prototype.forEach.call(host.querySelectorAll("button.tick"), function (b) { b.onclick = function () { var it = byPid[b.getAttribute("data-pid")]; if (it) markDone(it); }; });
+      var bd = host.querySelector("[data-ddone]"); if (bd) bd.onclick = function () { markDept(sel, V.left); };
+      var bu = host.querySelector("[data-dundo]"); if (bu) bu.onclick = function () { unmarkDept(sel); };
+      renderDone(); return;
+    }
+    var tdue = renderTrial(); total += tdue;
+    FL.areas.forEach(function (a) {
+      var items = a.items.filter(function (it) { return !hiddenLocally(String(it.pid)); });
+      items.forEach(function (it) { byPid[it.pid] = it; });
+      total += items.length;
+      if (!items.length) return;
+      var n = shown[a.name] || SHOW, open = host.querySelector("details[data-a='" + a.name.replace(/'/g, "") + "']");
+      html += "<details class='area' data-a='" + esc(a.name.replace(/'/g, "")) + "'" + ((!open || open.open) ? " open" : "") + "><summary>" + esc(a.name) + "<span class='s'>" + a.sold7 + " sold in 7 days</span><span class='n'>" + items.length + "</span></summary><ul class='fl'>" +
+        items.slice(0, n).map(itemHtml).join("") + "</ul>" +
+        (items.length > n ? "<button class='more' type='button' data-more='" + esc(a.name) + "'>Show " + (items.length - n) + " more</button>" : "") + "</details>";
+    });
+    host.innerHTML = html || (tdue ? "" : "<div class='card'><div class='empty'>Nothing to fill right now. Check again after the next update.</div></div>");
+    $("sub").textContent = total + " item" + (total === 1 ? "" : "s") + " to fill from the store room, busiest first";
+    Array.prototype.forEach.call(host.querySelectorAll("button.tick"), function (b) { b.onclick = function () { var it = byPid[b.getAttribute("data-pid")]; if (it) markDone(it); }; });
+    Array.prototype.forEach.call(host.querySelectorAll("button.more"), function (b) { b.onclick = function () { shown[b.getAttribute("data-more")] = 999; render(); }; });
+    renderDone();
+  }
+  function renderDone() {
+    var map = {};
+    (FL.recent_done || []).forEach(function (x) { map[x.pid] = { pid: x.pid, name: x.name, by: x.by, qty: x.qty, t: x.t, time: x.time }; });
+    var ld = localDone();
+    Object.keys(ld).forEach(function (k) { var x = ld[k]; map[k] = { pid: k, name: x.name, by: x.by, qty: x.qty, t: x.t, time: londonTime(new Date(x.t)), local: true }; });
+    var list = Object.keys(map).map(function (k) { return map[k]; }).filter(function (x) { return !isUndone(x.pid, x.t); });
+    list.sort(function (a, b) { return String(b.t).localeCompare(String(a.t)); });
+    list = list.slice(0, 8);
+    $("doneCard").classList.toggle("hidden", !list.length); $("doneCount").textContent = String(list.length);
+    $("doneList").innerHTML = list.map(function (x) {
+      return "<li><div class='rb'><div class='rn'>" + esc(x.name) + "</div><div class='rm'>Filled " + esc(x.qty) + " by " + esc(x.by || "staff") + " at " + esc(x.time) + (x.local ? " (sending)" : "") + "</div></div><button class='undo' type='button' data-pid='" + esc(x.pid) + "' data-n='" + esc(x.name) + "'>Undo</button></li>";
+    }).join("");
+    Array.prototype.forEach.call($("doneList").querySelectorAll("button.undo"), function (b) { b.onclick = function () { undo(b.getAttribute("data-pid"), b.getAttribute("data-n")); }; });
+  }
+  function load() {
+    fetch("fillist.json").then(function (r) { if (!r.ok) throw new Error("locked"); return r.json(); }).then(function (d) {
+      FL = d;
+      var age = (Date.now() - Date.parse(d.generated_iso)) / 60000, note = "";
+      if (age > 90) note = "<div class='msg warn'>This list is " + Math.round(age / 60) + " hours old. The shop data may be late, so check with Vijay if it looks wrong.</div>";
+      $("notice").innerHTML = note;
+      $("dataNote").textContent = "Built from the till at " + d.generated_display + " (" + d.total + " items from " + d.sold_products_7d + " products sold in the last 7 days). The list refreshes about every 30 minutes.";
+      render();
+    }).catch(function () {
+      $("notice").innerHTML = "<div class='msg err'>Fill list locked or not loaded. Open this app once from the full link Vijay sent (it ends in #k=...).</div>";
+    });
+  }
+  load(); pill(); setInterval(load, 10 * 60000);
+})();
+</script>
+  <script src="../nav.js"></script>
+  <script src="../job-sync.js"></script>
+  <script src="../add-to-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17643F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Not found items - Birkhill Stores</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root { --g:#17643F; --o:#E86B2A; --bg:#F4F7F4; --ink:#18342A; --muted:#5a6d64; --line:#dde6e0; --amber:#9a5b00; --amberbg:#fff4dc; --red:#b42318; --redbg:#fdecea; --okbg:#e6f4ec; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding-bottom:40px; }
+header { position:sticky; top:0; z-index:50; background:#fff; border-bottom:3px solid var(--o); padding:calc(6px + env(safe-area-inset-top)) 12px 6px; display:flex; align-items:center; gap:10px; }
+header img { height:34px; } header .ttl { font-weight:800; font-size:1.1rem; color:var(--g); flex:1; }
+header a { color:var(--g); font-weight:700; text-decoration:none; border:2px solid var(--g); border-radius:20px; padding:6px 12px; font-size:.9rem; }
+main { padding:10px; max-width:640px; margin:0 auto; }
+.card { background:#fff; border-radius:16px; padding:14px; margin-bottom:10px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+h2 { margin:0 0 8px; font-size:1.15rem; }
+.muted { color:var(--muted); font-size:.9rem; }
+input[type=search] { width:100%; min-height:48px; font-size:16px; padding:10px; border:1px solid #bbb; border-radius:12px; background:#fff; margin-top:6px; }
+.item { display:flex; gap:12px; border-top:1px solid var(--line); padding:12px 0; }
+.item:first-child { border-top:0; }
+.pic { width:72px; height:72px; flex:0 0 72px; border-radius:10px; background:#f2f4f2; display:flex; align-items:center; justify-content:center; overflow:hidden; font-size:28px; }
+.pic img { max-width:100%; max-height:100%; }
+.nm { font-weight:800; font-size:1.02rem; }
+.kv { font-size:.92rem; margin:1px 0; } .kv b { font-weight:700; }
+.btn { display:block; width:100%; min-height:46px; border:0; border-radius:12px; padding:10px; font-size:1rem; font-weight:700; margin-top:8px; background:var(--g); color:#fff; cursor:pointer; }
+.btn.sec { background:#fff; color:var(--g); border:2px solid var(--g); }
+.msg { padding:10px; border-radius:10px; margin-top:6px; font-size:.95rem; }
+.msg.ok { background:var(--okbg); color:var(--g); } .msg.err { background:var(--redbg); color:var(--red); } .msg.warn { background:var(--amberbg); color:var(--amber); }
+.hidden { display:none !important; }
+</style>
+<script src="../sentry-init.js"></script>
+<script src="../error-report.js"></script>
+<script src="../secure-data.js"></script>
+</head>
+<body>
+<header><img src="logo.png" alt="Birkhill Stores"><div class="ttl">Not found items</div><a href="./">Stock Count</a></header>
+<main>
+  <div class="card msg err hidden" id="lockMsg">List locked. Open the Stock Count app once from the full link Vijay sent (it ends in #k=...).</div>
+  <div class="card">
+    <p>These items were counted 0 or marked not found. They are left out of stock counts and date checks until new stock arrives from a supplier. A manager can bring one back by hand here.</p>
+    <p class="muted" id="upd"></p>
+    <input type="search" id="q" placeholder="Search name or barcode" autocomplete="off">
+  </div>
+  <div class="card" id="list"></div>
+</main>
+<script src="../login.js"></script>
+<script src="../notfound.js?v=20261129nf"></script>
+<script src="../add-to-home.js"></script>
+<script>
+(function () {
+  "use strict";
+  var N = window.BirkhillNotFound, esc = N.esc, uk = N.ukDate, $ = function (id) { return document.getElementById(id); };
+  var DATA = { records: [] }, SC = null;
+  function pic(r) {
+    var i = r.i;
+    if (!i && SC) {
+      var hit = SC[String(r.pid)];
+      if (hit) i = hit.i;
+    }
+    return "<div class='pic'>" + (i ? "<img alt='' src='img/" + esc(i) + "' onerror=\"this.parentNode.textContent='&#128247;'\">" : "&#128247;") + "</div>";
+  }
+  function facts(r) {
+    var b = (r.b && r.b[0]) || "No barcode";
+    return "<div class='nm'>" + esc(r.n || "No name") + "</div>" +
+      "<div class='kv'>Barcode <b>" + esc(b) + "</b></div>" +
+      (r.dn ? "<div class='kv'>Department <b>" + esc(r.dn) + "</b></div>" : "") +
+      "<div class='kv'>Marked not found <b>" + esc(uk(r.at)) + "</b>" + (r.staff ? " by " + esc(r.staff) : "") + "</div>";
+  }
+  function render() {
+    var q = ($("q").value || "").toLowerCase().trim();
+    var recs = N.records().filter(function (r) { return r.status === "hidden"; });
+    recs.sort(function (a, b) { return String(a.n || "").localeCompare(String(b.n || "")); });
+    if (q) recs = recs.filter(function (r) {
+      return (r.n || "").toLowerCase().indexOf(q) >= 0 || (r.b || []).join(" ").indexOf(q) >= 0 || String(r.pid).indexOf(q) >= 0;
+    });
+    $("upd").textContent = recs.length + " item" + (recs.length === 1 ? "" : "s") + " hidden, until new stock arrives.";
+    if (!recs.length) { $("list").innerHTML = "<div class='muted'>No hidden items" + (q ? " match that search" : "") + ".</div>"; return; }
+    $("list").innerHTML = recs.map(function (r) {
+      return "<div class='item' data-pid='" + esc(r.pid) + "'>" + pic(r) + "<div style='flex:1'>" + facts(r) +
+        "<button class='btn sec' data-back='" + esc(r.pid) + "'>Bring back</button><div class='msg hidden' id='m" + esc(r.pid) + "'></div></div></div>";
+    }).join("");
+    Array.prototype.forEach.call($("list").querySelectorAll("[data-back]"), function (btn) {
+      btn.onclick = function () {
+        var pid = btn.getAttribute("data-back");
+        var rec = recs.filter(function (x) { return String(x.pid) === String(pid); })[0];
+        var msg = $("m" + pid);
+        if (!N.staff()) { msg.className = "msg err"; msg.textContent = "Sign in on the Stock Count app first, so your name is recorded."; msg.classList.remove("hidden"); return; }
+        if (!confirm("Bring " + (rec && rec.n ? rec.n : "this item") + " back onto stock counts and date checks?")) return;
+        N.restore(rec, { onDone: function (st, err) {
+          if (err) { msg.className = "msg err"; msg.textContent = err; msg.classList.remove("hidden"); return; }
+          render();
+        }});
+      };
+    });
+  }
+  Promise.all([
+    fetch("notfound.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    fetch("stockcount.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ]).then(function (res) {
+    if (res[0] && res[0].records) N.setServer(res[0].records);
+    if (res[1] && res[1].departments) {
+      SC = {};
+      res[1].departments.forEach(function (d) { (d.items || []).forEach(function (it) { SC[String(it.id)] = it; }); });
+    }
+    $("q").oninput = render;
+    render();
+  }).catch(function () { $("lockMsg").classList.remove("hidden"); });
+})();
+</script>
+</body>
+</html>
