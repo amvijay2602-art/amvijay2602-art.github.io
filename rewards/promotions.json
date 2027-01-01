@@ -1,54 +1,8 @@
 {
- "updated": "31 December 2026, 3:15pm",
- "updated_iso": "2026-12-31T15:15:42+00:00",
+ "updated": "1 January 2027, 7:18am",
+ "updated_iso": "2027-01-01T07:18:40+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
-  {
-   "id": "till-14362",
-   "source": "till",
-   "title": "Hz Spaghetti PM159",
-   "deal": "Now \u00a31.00",
-   "normal": "\u00a31.59 each",
-   "end": "31 December 2026",
-   "end_iso": "2026-12-31T23:59:59+00:00",
-   "start_iso": "2026-10-04T00:00:00+01:00",
-   "department": "Grocery",
-   "dept_key": "grocery",
-   "picture": "pimg/5000157150776.jpg",
-   "note": "",
-   "pack": "1",
-   "barcode": "5000157150776",
-   "barcodes": [
-    "5000157150776"
-   ],
-   "items": [],
-   "item_barcodes": [],
-   "headline": "Hz Spaghetti",
-   "promo_name": "Each \u00a31 O/d",
-   "kind": "price",
-   "qty": 1,
-   "free_qty": 0,
-   "price": "1.00",
-   "normal_price": "1.59",
-   "save": "0.59",
-   "lines": [
-    {
-     "name": "Hz Spaghetti PM159",
-     "barcode": "5000157150776",
-     "price": "1.59",
-     "size": "1",
-     "picture": "img/5000157150776.jpg",
-     "photo": "pimg/5000157150776.jpg"
-    }
-   ],
-   "pictures": [
-    "pimg/5000157150776.jpg"
-   ],
-   "picture_ratios": [
-    0.65
-   ],
-   "photo_source": "Parfetts"
-  },
   {
    "id": "till-15378",
    "source": "till",
@@ -4834,7 +4788,7 @@
      "barcode": "8714100535516",
      "price": "1.79",
      "size": "155G",
-     "picture": "",
+     "picture": "img/8714100535516.jpg",
      "photo": "pimg/8714100535516.jpg"
     },
     {
@@ -18027,7 +17981,7 @@
    "id": "till-8390",
    "source": "till",
    "title": "Jacks Min Ppdm PM85 2/1.35 and 1 more",
-   "deal": "3 for \u00a31.00",
+   "deal": "2 for \u00a31.35",
    "normal": "\u00a30.85 each",
    "end": null,
    "end_iso": null,
@@ -18051,13 +18005,13 @@
     "5063249304464"
    ],
    "headline": "Jacks",
-   "promo_name": "3 For \u00a3 1.00",
+   "promo_name": "Buy 2 For \u00a31.35",
    "kind": "multi",
-   "qty": 3,
+   "qty": 2,
    "free_qty": 0,
-   "price": "1.00",
+   "price": "1.35",
    "normal_price": "0.85",
-   "save": "1.55",
+   "save": "0.35",
    "lines": [
     {
      "name": "Jacks Min Ppdm PM85 2/1.35",
