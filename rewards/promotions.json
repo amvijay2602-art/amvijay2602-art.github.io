@@ -1,6 +1,6 @@
 {
- "updated": "1 January 2027, 9:09am",
- "updated_iso": "2027-01-01T09:09:20+00:00",
+ "updated": "1 January 2027, 10:12am",
+ "updated_iso": "2027-01-01T10:12:45+00:00",
  "source": "GloPOSNet till, read only. Ended offers are dropped automatically.",
  "promotions": [
   {
@@ -16203,6 +16203,128 @@
    ],
    "picture_ratios": [
     2.066
+   ],
+   "photo_source": "Parfetts"
+  },
+  {
+   "id": "till-15408",
+   "source": "till",
+   "title": "Es Milk Chocolate PM115",
+   "deal": "Now \u00a30.85",
+   "normal": "\u00a31.15 each",
+   "end": "28 February 2027",
+   "end_iso": "2027-02-28T23:59:59+00:00",
+   "start_iso": "2027-01-01T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/5020379184250.jpg",
+   "note": "",
+   "pack": "1",
+   "barcode": "5020379184250",
+   "barcodes": [
+    "5020379184250"
+   ],
+   "items": [],
+   "item_barcodes": [],
+   "headline": "Es Milk Chocolate",
+   "promo_name": "Now Only 85P",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.85",
+   "normal_price": "1.15",
+   "save": "0.30",
+   "lines": [
+    {
+     "name": "Es Milk Chocolate PM115",
+     "barcode": "5020379184250",
+     "price": "1.15",
+     "size": "1",
+     "picture": "img/5020379184250.jpg",
+     "photo": "pimg/5020379184250.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/5020379184250.jpg"
+   ],
+   "picture_ratios": [
+    2.059
+   ],
+   "photo_source": "Appy Shop"
+  },
+  {
+   "id": "till-15409",
+   "source": "till",
+   "title": "Starburst Original Chew and 2 more",
+   "deal": "Now \u00a30.50",
+   "normal": "\u00a30.65 each",
+   "end": "28 February 2027",
+   "end_iso": "2027-02-28T23:59:59+00:00",
+   "start_iso": "2027-01-01T00:00:00+00:00",
+   "department": "Snacks",
+   "dept_key": "snacks",
+   "picture": "pimg/4009900549837.jpg",
+   "note": "Mix and match, 3 products",
+   "pack": "1",
+   "barcode": "4009900549837",
+   "barcodes": [
+    "4009900549837",
+    "5010933012013",
+    "8013399181818"
+   ],
+   "items": [
+    "Starburst Original Chew",
+    "Chewits Xtremely Sour Apple",
+    "Chewits Cola Stick Pack"
+   ],
+   "item_barcodes": [
+    "4009900549837",
+    "5010933012013",
+    "8013399181818"
+   ],
+   "headline": "Chewits Range",
+   "promo_name": "Now Only 50 P O/d",
+   "kind": "price",
+   "qty": 1,
+   "free_qty": 0,
+   "price": "0.50",
+   "normal_price": "0.65",
+   "save": "0.15",
+   "lines": [
+    {
+     "name": "Starburst Original Chew",
+     "barcode": "4009900549837",
+     "price": "0.65",
+     "size": "1",
+     "picture": "img/4009900549837.jpg",
+     "photo": "pimg/4009900549837.jpg"
+    },
+    {
+     "name": "Chewits Xtremely Sour Apple",
+     "barcode": "5010933012013",
+     "price": "0.69",
+     "size": "36G",
+     "picture": "img/5010933012013.jpg",
+     "photo": "pimg/5010933012013.jpg"
+    },
+    {
+     "name": "Chewits Cola Stick Pack",
+     "barcode": "8013399181818",
+     "price": "0.69",
+     "size": "32G",
+     "picture": "img/8013399181818.jpg",
+     "photo": "pimg/8013399181818.jpg"
+    }
+   ],
+   "pictures": [
+    "pimg/4009900549837.jpg",
+    "pimg/5010933012013.jpg",
+    "pimg/8013399181818.jpg"
+   ],
+   "picture_ratios": [
+    1.888,
+    5.034,
+    4.183
    ],
    "photo_source": "Parfetts"
   },
